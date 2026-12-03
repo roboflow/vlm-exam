@@ -73,13 +73,15 @@ def validate_request_profile(profile: dict[str, Any], effort: str) -> None:
     if (
         not isinstance(arms, list)
         or not arms
-        or not set(arms).issubset({"minimum", "maximum", "enabled"})
+        or not set(arms).issubset({"minimum", "maximum", "enabled", "disabled"})
     ):
-        raise ValueError("Profile arms must be minimum, maximum or enabled")
+        raise ValueError("Profile arms must be minimum, maximum, enabled or disabled")
     required = {"provider", "wire", "format", "max_output_tokens", *arms}
     if not required.issubset(profile) or set(profile) - required - {
         "routing",
         "routing_exception",
+        "temperature",
+        "deployment",
         "arms",
         "minimum",
         "maximum",
@@ -95,8 +97,21 @@ def validate_request_profile(profile: dict[str, Any], effort: str) -> None:
         "anthropic",
         "openrouter",
         "xai",
+        "openai_compatible",
     }:
         raise ValueError("Unsupported provider")
+    if profile["provider"] == "openai_compatible":
+        if arms != ["disabled"] or profile.get("disabled") != "disabled":
+            raise ValueError("Self-hosted profiles require one disabled reasoning arm")
+        if profile.get("temperature") != 0:
+            raise ValueError("Self-hosted profiles require greedy temperature=0")
+        deployment = profile.get("deployment")
+        if not isinstance(deployment, dict) or not deployment:
+            raise ValueError(
+                "Self-hosted profiles require recorded deployment settings"
+            )
+    elif "temperature" in profile or "deployment" in profile:
+        raise ValueError("Deployment settings require the self-hosted provider")
     DetectionCoordinateFormat(profile["format"])
     if not isinstance(profile["wire"], str) or not profile["wire"]:
         raise ValueError("Profile requires an upstream model identifier")

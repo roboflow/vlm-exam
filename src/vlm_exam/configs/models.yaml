@@ -1,4 +1,8 @@
 labs:
+  allenai:
+    name: Ai2
+    color: "#F05239"
+    logo_url: https://unpkg.com/@lobehub/icons-static-svg@1.91.0/icons/ai2-color.svg
   anthropic:
     name: Anthropic
     color: "#D97757"

@@ -76,6 +76,10 @@ def resolve_detection_profiles(
                 "max_output_tokens",
                 "routing",
                 "enabled",
+                "disabled",
+                "arms",
+                "temperature",
+                "deployment",
             }
             effective = {
                 json.dumps(
@@ -367,7 +371,13 @@ def detection_charts(root: Path, output: Path, models: set[str] | None = None) -
     output.mkdir(parents=True, exist_ok=True)
     if models is not None:
         models = {canonical_model_id(m) for m in models}
-    for arm, effort in (("minimum", "low"), ("maximum", "high")):
+    arms = [("minimum", "low"), ("maximum", "high")]
+    arms.extend(
+        (arm, arm)
+        for arm in sorted({row["effort"] for row in data["models"]})
+        if arm not in {"minimum", "maximum"}
+    )
+    for arm, effort in arms:
         scores = {
             r["model"]: r["metrics"]["map50"] * 100
             for r in data["models"]
