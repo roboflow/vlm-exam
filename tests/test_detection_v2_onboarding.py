@@ -227,3 +227,25 @@ def test_unpinned_openrouter_registry_fails_preflight(
         workflow.resolve_detection_profiles(
             "alpha", "minimum", empty_release, load_config(path)
         )
+
+
+def test_self_hosted_profile_has_one_neutral_arm_and_recorded_deployment() -> None:
+    import json
+
+    from vlm_exam.summary_metadata import profile_details
+
+    profile = json.loads(Path("reference/molmo3/detection-v2.json").read_text())
+    detection_v2_runner.validate_request_profile(profile, "disabled")
+    details = profile_details(profile, "disabled")
+    assert details["reasoning"] == {
+        "kind": "enabled",
+        "value": False,
+        "api_parameters": {},
+    }
+    assert details["deployment"] == profile["deployment"]
+    for arm in ("minimum", "maximum", "enabled"):
+        with pytest.raises(ValueError):
+            detection_v2_runner.validate_request_profile(profile, arm)
+    for update in ({"temperature": 1}, {"deployment": {}}, {"arms": ["maximum"]}):
+        with pytest.raises(ValueError):
+            detection_v2_runner.validate_request_profile(profile | update, "disabled")

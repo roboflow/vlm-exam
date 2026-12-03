@@ -2769,3 +2769,67 @@ def test_current_token_limits_leave_other_models_unchanged() -> None:
         "max_output_tokens": 65536,
     }
     assert inference.current_request_profile(historical) == historical
+
+
+@pytest.mark.parametrize("actual_model", ["allenai/Molmo3-4B", "wrong-model"])
+def test_v2_self_hosted_wire_and_identity(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, actual_model: str
+) -> None:
+    import base64
+    import io
+    from types import SimpleNamespace
+    from unittest.mock import MagicMock
+
+    from PIL import Image
+
+    from vlm_exam import detection_v2_inference as inference
+
+    Image.new("RGB", (100, 50)).save(tmp_path / "a.png")
+    text = '[{"box_2d":[1,2,3,4],"label":"seed"}]'
+    chunk = SimpleNamespace(
+        model=actual_model,
+        usage=SimpleNamespace(prompt_tokens=20, completion_tokens=30),
+        choices=[
+            SimpleNamespace(message=SimpleNamespace(content=text), finish_reason="stop")
+        ],
+        model_dump=lambda **kwargs: {"model": actual_model, "text": text},
+    )
+    client = MagicMock()
+    client.chat.completions.create.return_value = chunk
+    monkeypatch.setattr(inference, "_client", lambda provider: client)
+    case = {
+        "id": "a",
+        "image": "a.png",
+        "width": 100,
+        "height": 50,
+        "objects": [{"box": [1, 2, 3, 4], "label": "seed"}],
+    }
+    profile = {
+        "provider": "openai_compatible",
+        "wire": "allenai/Molmo3-4B",
+        "disabled": "disabled",
+        "format": "xyxy_absolute_original_image",
+        "max_output_tokens": 8192,
+        "temperature": 0,
+    }
+    if actual_model != profile["wire"]:
+        with pytest.raises(inference.ModelIdentityError) as raised:
+            inference.infer(case, "molmo3-4b", "disabled", profile, tmp_path)
+        result = raised.value.response_record
+    else:
+        result = inference.infer(case, "molmo3-4b", "disabled", profile, tmp_path)
+    request = client.chat.completions.create.call_args.kwargs
+    assert request["temperature"] == 0
+    assert request["max_tokens"] == 8192
+    assert "extra_body" not in request
+    assert "reasoning_effort" not in request
+    url = request["messages"][0]["content"][0]["image_url"]["url"]
+    with Image.open(io.BytesIO(base64.b64decode(url.split(",")[1]))) as uploaded:
+        assert uploaded.size == (100, 50)
+        assert uploaded.format == "PNG"
+    assert result["detections"][0]["box"] == [1, 2, 3, 4]
+    assert result["input_tokens"] == 20
+    assert result["output_tokens"] == 30
+    assert result["reasoning_tokens"] == 0
+    assert result["raw"]
+    assert request["stream"] is False

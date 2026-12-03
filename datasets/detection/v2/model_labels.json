@@ -163,6 +163,10 @@
     "name": "Mistral Large 4",
     "lab": "mistral"
   },
+  "molmo3-4b": {
+    "name": "Molmo 3 4B",
+    "lab": "allenai"
+  },
   "muse-ember": {
     "name": "Muse Ember",
     "lab": "meta"

@@ -55,7 +55,10 @@ def profile_details(profile: dict[str, Any], arm: str) -> dict[str, Any]:
     kind = "unknown"
     if value is not None:
         kind = "level"
-        if provider == "google":
+        if provider == "openai_compatible":
+            kind = "enabled"
+            value = False
+        elif provider == "google":
             kind = "budget" if type(value) is int else "level"
             key = "thinking_budget" if kind == "budget" else "thinking_level"
             params = {f"thinking_config.{key}": value}
@@ -82,6 +85,9 @@ def profile_details(profile: dict[str, Any], arm: str) -> dict[str, Any]:
         "reasoning": {"kind": kind, "value": value, "api_parameters": params},
         "evidence": "recorded_request_profile",
     }
+    if provider == "openai_compatible":
+        result["deployment"] = profile["deployment"]
+        result["temperature"] = profile["temperature"]
     routing = profile.get("routing")
     if routing is not None:
         result["routing"] = {

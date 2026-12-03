@@ -1,0 +1,24 @@
+{
+  "provider": "openai_compatible",
+  "wire": "allenai/Molmo3-4B",
+  "format": "xyxy_absolute_original_image",
+  "arms": [
+    "disabled"
+  ],
+  "disabled": "disabled",
+  "max_output_tokens": 8192,
+  "temperature": 0,
+  "deployment": {
+    "model_revision": "59552be9728184f8ed4a852100119619032ee864",
+    "plugin_revision": "55304f3420ddeebeaaf2714eabde78bfcfcedf95",
+    "vllm": "0.26.0",
+    "vllm_omni": "0.26.0",
+    "gpu": "NVIDIA RTX A6000",
+    "dtype": "bfloat16",
+    "max_model_len": 16384,
+    "max_num_batched_tokens": 16384,
+    "image_limit": 1,
+    "video_limit": 0,
+    "stream": false
+  }
+}

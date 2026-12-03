@@ -209,6 +209,11 @@ def _client(provider: str) -> Any:
                     base_url="https://openrouter.ai/api/v1",
                     api_key=os.environ["OPENROUTER_API_KEY"],
                 )
+            elif provider == "openai_compatible":
+                args.update(
+                    base_url=os.environ["OPENAI_COMPATIBLE_BASE_URL"],
+                    api_key=os.environ.get("OPENAI_COMPATIBLE_API_KEY", "local"),
+                )
             else:
                 args["api_key"] = os.environ["OPENAI_API_KEY"]
             value = openai.OpenAI(**args)
@@ -234,6 +239,9 @@ def infer(
         payload, size, image_payload = _prepare_xai_image(image)
     elif provider == "openai":
         image = resize_image_to_max_edge(image, OPENAI_MAX_EDGE_PIXELS)
+        payload = _png_data_url(image)
+        size = image.size
+    elif provider == "openai_compatible":
         payload = _png_data_url(image)
         size = image.size
     elif provider == "anthropic":
@@ -366,6 +374,30 @@ def infer(
                 output_tokens = (usage.candidates_token_count or 0) + reasoning_tokens
             response_model = getattr(chunk, "model_version", None) or response_model
         text = "".join(chunks)
+    elif provider == "openai_compatible":
+        response = api.chat.completions.create(
+            model=config["wire"],
+            max_tokens=config["max_output_tokens"],
+            temperature=config["temperature"],
+            messages=[
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "image_url", "image_url": {"url": payload}},
+                        {"type": "text", "text": prompt},
+                    ],
+                }
+            ],
+            stream=False,
+        )
+        heartbeat()
+        raw = response.model_dump(mode="json")
+        text = response.choices[0].message.content or ""
+        finish = response.choices[0].finish_reason
+        response_model = response.model
+        if response.usage:
+            input_tokens = response.usage.prompt_tokens
+            output_tokens = response.usage.completion_tokens
     else:
         chunks = []
         stream = api.chat.completions.create(
@@ -470,6 +502,8 @@ def infer(
     except Exception as error:
         result["parse_error"] = error_diagnostics(error)
         raise ResponseParseError(result, error) from error
+    if provider == "openai_compatible" and response_model != config["wire"]:
+        raise ModelIdentityError(result)
     if provider == "google" and not google_response_matches(
         config["wire"], response_model
     ):
