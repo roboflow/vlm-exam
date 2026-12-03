@@ -66,7 +66,7 @@ curl -fsS "$OPENAI_COMPATIBLE_BASE_URL/models"
 set -o pipefail
 PYTHONUNBUFFERED=1 uv run vlm-exam run --task detection --models molmo3-4b \
   --effort disabled --profile reference/molmo3/detection-v2.json \
-  --max-samples 50 --concurrency 2 --output-directory working-runs/molmo3-probe \
+  --max-samples 50 --concurrency 8 --output-directory working-runs/molmo3-probe \
   2>&1 | tee working-runs/molmo3-probe.log
 ```
 
@@ -76,7 +76,7 @@ only a complete archive. Use a distinct output directory:
 ```bash
 PYTHONUNBUFFERED=1 uv run vlm-exam run --task detection --models molmo3-4b \
   --effort disabled --profile reference/molmo3/detection-v2.json \
-  --concurrency 2 --output-directory working-runs/molmo3-full \
+  --concurrency 8 --output-directory working-runs/molmo3-full \
   2>&1 | tee working-runs/molmo3-detection.log
 ```
 

@@ -124,3 +124,23 @@ def test_duplicate_aliases_do_not_launch_two_runs():
         resolve_detection_profiles(
             f"{PUBLIC},{ARCHIVE}", "minimum", {"runs": []}, load_config()
         )
+
+
+def test_neutral_detection_chart_is_not_duplicated_into_low_high(tmp_path, monkeypatch):
+    import matplotlib.pyplot as plt
+
+    from vlm_exam.visualization import charts
+
+    hydrogen_summary(tmp_path)
+    source = tmp_path / "datasets/detection/v2/summary.json"
+    data = json.loads(source.read_text())
+    for row in data["models"]:
+        row["effort"] = "disabled"
+    source.write_text(json.dumps(data))
+    saved = []
+    monkeypatch.setattr(charts, "plot_accuracy_chart", lambda *a: plt.figure())
+    monkeypatch.setattr(
+        charts, "save_leaderboard_chart", lambda figure, path: saved.append(path.name)
+    )
+    detection_charts(tmp_path, tmp_path / "charts")
+    assert saved == ["detection_map50_disabled.png"]
