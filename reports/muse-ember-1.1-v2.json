@@ -33,7 +33,12 @@
       "f1": 0.4337962962962963
     },
     "input_tokens": 121851,
-    "output_tokens": 90602
+    "output_tokens": 90602,
+    "direct_1_0": {
+      "map50": 0.5195373296737671,
+      "f1": 0.4759074506474209
+    },
+    "direct_1_0_source": "Matching 50 cases from the full Ember 1.0 direct Meta Low run"
   },
   "arms": {
     "low": {
@@ -303,11 +308,18 @@
         "configuration_sha256": "ff5f82d34ee0ec0484e91a27ba0c7c7cf53c7540417e6037fd9439fd93923786",
         "archive_sha256": "0199ac11b21cd638cbaa4c50a427d472801fcb99f614e2fa35ca67989b0f42b2",
         "ember_1_0_percent": {
-          "overall": 69.53,
-          "single_string": 61.74,
-          "transcription": 95.46,
-          "structured": 85.08,
-          "localization_recognition": 35.32
+          "overall": 67.76285,
+          "localization_recognition": 32.608888888888885,
+          "single_string": 59.56521739130435,
+          "structured": 84.08465217391304,
+          "transcription": 93.6688
+        },
+        "delta_percentage_points": {
+          "overall": 1.5702000000000105,
+          "localization_recognition": 7.391333333333333,
+          "single_string": 0.0,
+          "structured": 0.9975217391304358,
+          "transcription": 0.9493999999999891
         }
       },
       "detection": {
@@ -1537,10 +1549,16 @@
         "configuration_sha256": "d80b4e0f843739a53c19601c8b4111e373b53d5ee561cad0cd28643037e2e945",
         "archive_sha256": "17c2c9c0f8bf78ec428f3fbafa84151358d2944e5a71c9fadcaee4986d04f70a",
         "ember_1_0_percent": {
-          "map50": 32.07,
-          "f1": 27.03,
-          "precision": 50.17,
-          "recall": 18.5
+          "map50": 31.343950948042526,
+          "f1": 24.80597235568039,
+          "precision": 48.97125346563549,
+          "recall": 16.609750061865874
+        },
+        "delta_percentage_points": {
+          "map50": 2.80224283786083,
+          "f1": 2.6762541375740745,
+          "precision": 6.897041807864246,
+          "recall": 1.6134620143528844
         }
       }
     },
@@ -1812,11 +1830,18 @@
         "configuration_sha256": "ff5f82d34ee0ec0484e91a27ba0c7c7cf53c7540417e6037fd9439fd93923786",
         "archive_sha256": "0a4c711abd61649d4d34d5ba4a3c4f2a36a9b42356583d0b6e02da6accfc8496",
         "ember_1_0_percent": {
-          "overall": 70.49,
-          "single_string": 63.04,
-          "transcription": 90.23,
-          "structured": 87.19,
-          "localization_recognition": 35.87
+          "overall": 73.19903333333335,
+          "localization_recognition": 40.28322222222222,
+          "single_string": 67.3913043478261,
+          "structured": 86.85765217391305,
+          "transcription": 96.3334
+        },
+        "delta_percentage_points": {
+          "overall": 1.5293499999999849,
+          "localization_recognition": 5.6124444444444475,
+          "single_string": 0.43478260869564966,
+          "structured": 1.2360869565217314,
+          "transcription": 0.5637999999999921
         }
       },
       "detection": {
@@ -3046,21 +3071,34 @@
         "configuration_sha256": "d80b4e0f843739a53c19601c8b4111e373b53d5ee561cad0cd28643037e2e945",
         "archive_sha256": "2836c1967b559a9fb20e548a0cc53a0163392f1d8248f670ebd31a777b909ade",
         "ember_1_0_percent": {
-          "map50": 38.1,
-          "f1": 31.82,
-          "precision": 43.1,
-          "recall": 25.22
+          "map50": 38.70392158452887,
+          "f1": 32.05187586845762,
+          "precision": 42.610837438423644,
+          "recall": 25.68671121009651
+        },
+        "delta_percentage_points": {
+          "map50": 5.990922317650982,
+          "f1": 7.927446792026732,
+          "precision": 11.858174000879751,
+          "recall": 5.892105914377627
         }
       }
     }
   },
   "metric_units": {
     "metrics": "fraction from 0 to 1",
-    "ember_1_0_percent": "percent from 0 to 100"
+    "ember_1_0_percent": "percent from 0 to 100",
+    "delta_percentage_points": "Ember 1.1 minus direct Meta Ember 1.0, percentage points"
   },
   "pricing_source": "https://dev.meta.ai/docs/pricing-rate-limits",
-  "ember_1_0_reference_commit": "72479a7eb7a056a79b9d1ac92b5364f1fa44865a",
   "full_run_requests": 2400,
   "full_standard_rate_usd": 4.22279638,
-  "pilot_standard_rate_usd": 0.038818526
+  "pilot_standard_rate_usd": 0.038818526,
+  "baseline": {
+    "model": "muse-ember-1.0",
+    "provider": "meta",
+    "requested_api": "https://api.meta.ai/v1/chat/completions",
+    "report": "reports/muse-ember-1.0-v2.json",
+    "matched_responses": 2400
+  }
 }
