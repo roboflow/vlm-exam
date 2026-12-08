@@ -1,0 +1,35 @@
+labs:
+  meta:
+    name: Meta
+    color: "#0668E1"
+    logo_url: https://svgl.app/library/meta.svg
+
+models:
+  muse-ember-1.1:
+    name: Muse Ember 1.1
+    lab: meta
+    routes:
+      - provider: openrouter
+        provider_model_id: &ember_wire meta/muse-ember-1.1:free
+        options:
+          max_tokens: 128000
+          reasoning:
+            low: {effort: minimal}
+            high: {effort: max}
+          provider: &meta_routing
+            only: [meta]
+            allow_fallbacks: false
+            require_parameters: true
+            data_collection: deny
+    detection_coordinate_format: &ember_format xyxy_normalized_0_to_1000_meta_bbox
+    detection_v2:
+      provider: openrouter
+      wire: *ember_wire
+      minimum: minimal
+      maximum: max
+      max_output_tokens: 128000
+      routing: *meta_routing
+      format: *ember_format
+    pricing:
+      input_per_million_tokens: 0.0
+      output_per_million_tokens: 0.0
