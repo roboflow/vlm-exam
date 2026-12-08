@@ -59,6 +59,8 @@ def profile_details(profile: dict[str, Any], arm: str) -> dict[str, Any]:
             kind = "budget" if type(value) is int else "level"
             key = "thinking_budget" if kind == "budget" else "thinking_level"
             params = {f"thinking_config.{key}": value}
+        elif provider == "meta":
+            params = {"reasoning_effort": value}
         elif provider == "anthropic":
             params = {"thinking.type": "adaptive", "output_config.effort": value}
         elif provider == "openrouter" and value in ("enabled", "disabled"):

@@ -89,6 +89,7 @@ export DASHSCOPE_API_KEY=...
 export GOOGLE_API_KEY=...
 export OPENAI_API_KEY=...
 export OPENROUTER_API_KEY=...
+export META_API_KEY=...
 export XAI_API_KEY=...
 ```
 
@@ -522,3 +523,21 @@ define their native settings in a `detection_v2` mapping in `models.yaml`; both
 Standalone `--profile` remains a single-model override. Configuration and publication rules are in
 `AGENTS.md`. Versioned results and audit records live in `datasets/detection/v2/`
 and `results/detection/v2/`.
+
+For Muse Ember 1.1, select the endpoint before starting RF-OCRv2 or RF-ODv2.
+Pass one of these files to `--config` on `run`, `text-benchmark`, or `benchmark`.
+
+| Endpoint | Config under `src/vlm_exam/configs/` | Credential |
+| --- | --- | --- |
+| Meta Model API | `muse-ember-1.1-meta.yaml` | `META_API_KEY` |
+| OpenRouter (pinned to Meta) | `muse-ember-1.1.yaml` | `OPENROUTER_API_KEY` |
+
+Both profiles request native `minimal` and `max` reasoning and allow 128,000
+output tokens. Use a separate working directory for each route. For example,
+the following command checks the direct detection route on one case.
+
+```bash
+vlm-exam run --task detection --models muse-ember-1.1 --effort low \
+  --config src/vlm_exam/configs/muse-ember-1.1-meta.yaml \
+  --output-directory working-runs/ember-1.1-meta/detection --max-samples 1
+```
