@@ -533,11 +533,31 @@ Pass one of these files to `--config` on `run`, `text-benchmark`, or `benchmark`
 | OpenRouter (pinned to Meta) | `muse-ember-1.1.yaml` | `OPENROUTER_API_KEY` |
 
 Both profiles request native `minimal` and `max` reasoning and allow 128,000
-output tokens. Use a separate working directory for each route. For example,
-the following command checks the direct detection route on one case.
+output tokens. For **full RF-ODv2 runs**, use a separate Git checkout or
+worktree per endpoint. A full run publishes into the current checkout's release
+inventory under the model and effort. A second endpoint using the same model
+and effort supersedes the first result there, even with a different
+`--output-directory`.
+
+From the repository root, create two worktrees at the same commit:
+
+```bash
+git worktree add --detach ../vlm-exam-meta HEAD
+git worktree add --detach ../vlm-exam-openrouter HEAD
+```
+
+Run the Meta benchmark from `../vlm-exam-meta` with the Meta profile, and the
+OpenRouter benchmark from `../vlm-exam-openrouter` with the OpenRouter profile.
+
+For a one-image smoke test, either checkout works:
 
 ```bash
 vlm-exam run --task detection --models muse-ember-1.1 --effort low \
   --config src/vlm_exam/configs/muse-ember-1.1-meta.yaml \
   --output-directory working-runs/ember-1.1-meta/detection --max-samples 1
 ```
+
+CI checks the [direct Ember 1.1 comparison](reports/muse-ember-1.1-v2.json)
+against the [Ember 1.0 baseline](reports/muse-ember-1.0-v2.json) and the frozen
+dataset manifests. Run the same check offline with
+`uv run pytest -q tests/test_meta.py -k ember_report_comparison`.
