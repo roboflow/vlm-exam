@@ -12,10 +12,15 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+from pathlib import Path
 from unittest.mock import MagicMock
 
+import pytest
 from PIL import Image
 
+from vlm_exam.config import load_config
+from vlm_exam.detection_v2_runner import validate_request_profile
+from vlm_exam.providers import build_model_provider
 from vlm_exam.providers.openrouter import (
     _MAX_OUTPUT_TOKENS,
     OpenRouterProvider,
@@ -37,6 +42,44 @@ def test_qwen_disables_reasoning_at_low_effort() -> None:
 
 def test_muse_spark_keeps_reasoning_at_low_effort() -> None:
     assert _reasoning_config("low", "meta/muse-spark-1.1") == {"effort": "low"}
+
+
+@pytest.mark.parametrize(
+    ("effort", "arm", "native"),
+    [("low", "minimum", "minimal"), ("high", "maximum", "max")],
+)
+def test_ember_11_text_and_detection_request_settings(
+    effort: str, arm: str, native: str
+) -> None:
+    config_dir = Path(__file__).resolve().parents[1] / "src/vlm_exam/configs"
+    model = load_config(config_dir / "muse-ember-1.1.yaml").models["muse-ember-1.1"]
+    profile = model.detection_v2
+    assert profile is not None
+    validate_request_profile(profile, arm)
+    provider = build_model_provider("muse-ember-1.1", model, api_key="test")
+    assert isinstance(provider, OpenRouterProvider)
+    create = MagicMock()
+    create.return_value.choices = []
+    create.return_value.usage = None
+    provider._client.chat.completions.create = create
+    provider.predict(Image.new("RGB", (8, 8)), "prompt", effort)
+    request = create.call_args.kwargs
+
+    assert request["model"] == profile["wire"] == "meta/muse-ember-1.1:free"
+    assert request["max_tokens"] == profile["max_output_tokens"] == 128000
+    assert request["extra_body"]["reasoning"] == {"effort": native}
+    assert profile[arm] == native
+    assert (
+        request["extra_body"]["provider"]
+        == profile["routing"]
+        == {
+            "only": ["meta"],
+            "allow_fallbacks": False,
+            "require_parameters": True,
+            "data_collection": "deny",
+        }
+    )
+    assert model.detection_coordinate_format.value == profile["format"]
 
 
 def test_glm_5_3_flash_keeps_reasoning_at_low_effort() -> None:

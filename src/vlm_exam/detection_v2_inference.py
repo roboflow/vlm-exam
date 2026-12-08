@@ -43,6 +43,7 @@ from vlm_exam.providers.image_upload import (
     jpeg_data_url_under_max_base64_bytes,
     resize_image_to_max_edge,
 )
+from vlm_exam.providers.meta import meta_client, meta_completion_options
 from vlm_exam.providers.openai import _png_data_url
 from vlm_exam.providers.openrouter_routing import validate_openrouter_routing
 from vlm_exam.tasks.detection import (
@@ -189,6 +190,8 @@ def _client(provider: str) -> Any:
                     timeout=600000, retry_options=types.HttpRetryOptions(attempts=1)
                 ),
             )
+        elif provider == "meta":
+            value = meta_client()
         elif provider == "anthropic":
             value = anthropic.Anthropic(
                 api_key=os.environ["ANTHROPIC_API_KEY"],
@@ -244,7 +247,7 @@ def infer(
             else image
         )
         payload, media_type, image_payload = _claude_image_payload(image)
-    elif provider == "openrouter":
+    elif provider in {"openrouter", "meta"}:
         payload, size = jpeg_data_url_under_max_base64_bytes(
             image, OPENROUTER_MAX_BASE64_BYTES, quality=OPENROUTER_JPEG_QUALITY
         )
@@ -368,13 +371,26 @@ def infer(
         text = "".join(chunks)
     else:
         chunks = []
+        if provider == "meta":
+            options = meta_completion_options(effort, config.get("max_output_tokens"))
+        else:
+            options = {
+                "extra_body": {
+                    "reasoning": (
+                        {"enabled": True}
+                        if effort == "enabled"
+                        else {"enabled": False}
+                        if effort == "disabled"
+                        else {"effort": effort}
+                    ),
+                    "provider": config["routing"],
+                },
+            }
+            if config.get("max_output_tokens") is not None:
+                options["max_tokens"] = config["max_output_tokens"]
         stream = api.chat.completions.create(
             model=config["wire"],
-            **(
-                {"max_tokens": config["max_output_tokens"]}
-                if config.get("max_output_tokens") is not None
-                else {}
-            ),
+            **options,
             messages=[
                 {
                     "role": "user",
@@ -384,16 +400,6 @@ def infer(
                     ],
                 }
             ],
-            extra_body={
-                "reasoning": (
-                    {"enabled": True}
-                    if effort == "enabled"
-                    else {"enabled": False}
-                    if effort == "disabled"
-                    else {"effort": effort}
-                ),
-                "provider": config["routing"],
-            },
             stream=True,
             stream_options={"include_usage": True},
         )

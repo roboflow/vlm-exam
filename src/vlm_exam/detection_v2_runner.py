@@ -48,6 +48,7 @@ def _inference_fingerprint() -> str:
         "detection_v2_parsing.py",
         "detection_v2_runner.py",
         "providers/base.py",
+        "providers/meta.py",
         "detection_v2_upload.py",
         "detection_v2_data.py",
         "tasks/detection.py",
@@ -94,9 +95,17 @@ def validate_request_profile(profile: dict[str, Any], effort: str) -> None:
         "google",
         "anthropic",
         "openrouter",
+        "meta",
         "xai",
     }:
         raise ValueError("Unsupported provider")
+    if (
+        profile["provider"] == "meta"
+        and {"routing", "routing_exception"} & profile.keys()
+    ):
+        raise ValueError(
+            "OpenRouter routing options do not apply to direct Meta requests"
+        )
     DetectionCoordinateFormat(profile["format"])
     if not isinstance(profile["wire"], str) or not profile["wire"]:
         raise ValueError("Profile requires an upstream model identifier")

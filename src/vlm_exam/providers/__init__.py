@@ -23,6 +23,7 @@ _PROVIDER_REGISTRY: dict[str, str] = {
     "anthropic": "vlm_exam.providers.anthropic.AnthropicProvider",
     "dashscope": "vlm_exam.providers.dashscope.DashScopeProvider",
     "google": "vlm_exam.providers.google.GoogleProvider",
+    "meta": "vlm_exam.providers.meta.MetaProvider",
     "openai": "vlm_exam.providers.openai.OpenAIProvider",
     "openrouter": "vlm_exam.providers.openrouter.OpenRouterProvider",
     "xai": "vlm_exam.providers.xai.XAIProvider",
@@ -96,8 +97,8 @@ def create_provider(
     if provider_name in PRE_RESIZING_PROVIDERS:
         kwargs["resolution_tier"] = resolution_tier
     if options:
-        if provider_name not in {"openrouter", "openai", "google"}:
-            raise ValueError("Route options require OpenRouter, OpenAI or Google")
+        if provider_name not in {"openrouter", "openai", "google", "meta"}:
+            raise ValueError("Route options require OpenRouter, OpenAI, Google or Meta")
         kwargs["options"] = options
     return provider_class(**kwargs)
 
