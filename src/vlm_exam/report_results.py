@@ -56,7 +56,8 @@ def _task_result(
             "provider": report["provider"],
             "wire": report["model"],
             "max_output_tokens": report["max_completion_tokens"],
-            effort: report["reasoning_effort"][effort],
+            effort: row.get("native_effort") or report["reasoning_effort"][effort],
+            "routing": report.get("routing"),
         },
         effort,
     )
