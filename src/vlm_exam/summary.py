@@ -737,12 +737,16 @@ def build_summary(
 
     if detection_version == "v2":
         from vlm_exam.detection_v2_workflow import with_detection_results
+        from vlm_exam.report_results import with_report_results
 
         summary = with_detection_results(
             summary, results_directory, config, effort, models, all_groups
         )
         summary = replace(
             summary, historical=historical_detection(results_directory, effort, models)
+        )
+        summary = with_report_results(
+            summary, results_directory, effort, models, all_groups
         )
     return summary
 
@@ -753,6 +757,17 @@ _TEXT_METRICS = {
     "structured": "Structured Text Extraction",
     "localization_recognition": "Text Localization and Recognition",
 }
+
+
+_TEXT_TASK = TaskSummary(
+    key="text",
+    name="Text",
+    primary_metric="overall",
+    metrics=tuple(
+        MetricDefinition(key, label)
+        for key, label in {"overall": "Overall", **_TEXT_METRICS}.items()
+    ),
+)
 
 
 def _text_coverage(samples: list[SampleResult]) -> dict[str, Any]:
@@ -929,18 +944,7 @@ def _with_text_results(
                 _effort_sort_key(model.effort),
             ),
         ),
-        tasks=summary.tasks
-        + [
-            TaskSummary(
-                key="text",
-                name="Text",
-                primary_metric="overall",
-                metrics=tuple(
-                    MetricDefinition(key, label)
-                    for key, label in {"overall": "Overall", **_TEXT_METRICS}.items()
-                ),
-            )
-        ],
+        tasks=[*summary.tasks, _TEXT_TASK],
     )
 
 
@@ -1006,7 +1010,11 @@ def _task_result_dict(result: ModelTaskResult) -> dict[str, Any]:
         "timestamp": _iso_timestamp(result.timestamp) if result.timestamp else None,
         **(
             {"provenance": result.provenance}
-            if result.provenance and result.provenance.get("protocol") == "detection-v2"
+            if result.provenance
+            and (
+                result.provenance.get("protocol") == "detection-v2"
+                or "report" in result.provenance
+            )
             else {}
         ),
         "configuration_details": result.configuration_details

@@ -82,6 +82,8 @@ def _resolve_model_filter(
     config: BenchmarkConfig,
     models: str | None,
     group: str | None,
+    *,
+    report_models: tuple[str, ...] = (),
 ) -> set[str] | None:
     from vlm_exam.metrics import resolve_leaderboard_model_list
 
@@ -89,7 +91,11 @@ def _resolve_model_filter(
     labels_path = Path("datasets/detection/v2/model_labels.json")
     if models is not None and group is None and labels_path.exists():
         selected = {name.strip() for name in models.split(",")}
-        known = set(config.models) | set(json.loads(labels_path.read_text()))
+        known = (
+            set(config.models)
+            | set(json.loads(labels_path.read_text()))
+            | set(report_models)
+        )
         if selected and selected <= known:
             return selected
     try:
@@ -1010,9 +1016,14 @@ def summary(
     from vlm_exam.summary import build_summary, summary_drift, summary_to_dict
 
     config = load_config(Path(config_path) if config_path else None)
-    model_filter = _resolve_model_filter(config, models, group)
-
     results_path = Path(results_directory)
+    index = results_path.resolve().parent / "reports/leaderboard.json"
+    report_models = ()
+    if models and detection_version == "v2" and index.is_file():
+        report_models = tuple(row["key"] for row in json.loads(index.read_text()))
+    model_filter = _resolve_model_filter(
+        config, models, group, report_models=report_models
+    )
     detection_dataset = Path(dataset_directory) if dataset_directory else None
     has_detection_runs = bool(result_paths(results_path, "detection_*.jsonl"))
     if detection_version == "v1" and detection_dataset is None and has_detection_runs:

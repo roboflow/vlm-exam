@@ -27,6 +27,8 @@ from vlm_exam.detection_v2 import load_release
 from vlm_exam.detection_v2_runner import validate_request_profile
 from vlm_exam.providers import build_model_provider
 from vlm_exam.providers.meta import MetaProvider
+from vlm_exam.report_results import with_report_results
+from vlm_exam.summary import BenchmarkSummary, summary_to_dict
 from vlm_exam.summary_metadata import profile_details
 from vlm_exam.tasks.text import TEXT_CATEGORIES
 from vlm_exam.text_benchmark import inference_hash
@@ -200,3 +202,35 @@ def test_ember_report_comparison(task: str, effort: str) -> None:
         {k: 100 * v - expected_percent[k] for k, v in current["metrics"].items()},
         abs=1e-9,
     )
+
+
+@pytest.mark.parametrize("effort", ["low", "high"])
+@pytest.mark.parametrize(
+    "key,version", [("muse-ember", "1.0"), ("muse-ember-1.1", "1.1")]
+)
+def test_ember_web_results(key: str, version: str, effort: str) -> None:
+    root = Path(__file__).resolve().parents[1]
+    summary = with_report_results(
+        BenchmarkSummary(None, (), [], []), root / "results", effort, {key}, {}
+    )
+    website = summary_to_dict(summary)
+    model = next(row for row in website["models"] if row["id"] == f"{key}:{effort}")
+    report = json.loads((root / f"reports/muse-ember-{version}-v2.json").read_text())
+    if version == "1.1":
+        assert set(model["tasks"]) == {"text", "detection"}
+        assert model["protocol"]["status"] == "incomplete"
+    for task, run in report["arms"][effort].items():
+        result = model["tasks"][task]
+        assert result["metrics"] == {
+            k: round(v * 100, 2) for k, v in run["metrics"].items()
+        }
+        assert (
+            result["sample_count"]
+            == result["evaluated_sample_count"]
+            == run["responses"]
+        )
+        assert result["provenance"]["archive_sha256"] == run["archive_sha256"]
+        assert result["cost"]["total_usd"] == round(run["standard_rate_usd"], 6)
+        (profile,) = result["configuration_details"]["variants"]
+        assert profile["model_id"] == report["model"]
+        assert profile["reasoning"]["value"] == report["reasoning_effort"][effort]
