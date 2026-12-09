@@ -1,0 +1,54 @@
+[
+  {
+    "key": "muse-ember",
+    "name": "Muse Ember 1.0",
+    "lab": "meta",
+    "report": "muse-ember-1.0-v2.json",
+    "lanes": {
+      "low": {
+        "text": {
+          "timestamp": "2026-12-08T19:43:44Z",
+          "supersedes_sha256": "761f43878b0525b693d1ddd511f0e2ab61d8b591e302f147a5364144206dbd4d"
+        },
+        "detection": {
+          "timestamp": "2026-12-08T19:44:09Z",
+          "supersedes_sha256": "3ffbbb28d176534515fb1e36d7d742293d60049fd8267ddb1dccc732c93cb25a"
+        }
+      },
+      "high": {
+        "text": {
+          "timestamp": "2026-12-08T19:53:10Z",
+          "supersedes_sha256": "b7c1f31432ee656ec3f68722958f7e02baa109351cd8bbecbedf7d2e3bae9c3a"
+        },
+        "detection": {
+          "timestamp": "2026-12-08T19:55:19Z",
+          "supersedes_sha256": "f9409bbbe8888685154dd70930ec6bd2f1c72240efea03e4b3e7146ed0e943ae"
+        }
+      }
+    }
+  },
+  {
+    "key": "muse-ember-1.1",
+    "name": "Muse Ember 1.1",
+    "lab": "meta",
+    "report": "muse-ember-1.1-v2.json",
+    "lanes": {
+      "low": {
+        "text": {
+          "timestamp": "2026-12-08T18:54:20Z"
+        },
+        "detection": {
+          "timestamp": "2026-12-08T18:41:57Z"
+        }
+      },
+      "high": {
+        "text": {
+          "timestamp": "2026-12-08T19:07:06Z"
+        },
+        "detection": {
+          "timestamp": "2026-12-08T18:47:49Z"
+        }
+      }
+    }
+  }
+]

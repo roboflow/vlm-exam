@@ -8202,7 +8202,7 @@
       }
     }
   },
-  "generated_at": "2026-11-19T09:20:57Z",
+  "generated_at": "2026-12-08T19:55:19Z",
   "overview_tasks": [
     "text",
     "counting",
@@ -10795,7 +10795,7 @@
     {
       "id": "muse-ember:low",
       "key": "muse-ember",
-      "name": "Muse Ember",
+      "name": "Muse Ember 1.0",
       "lab": "meta",
       "effort": "low",
       "tasks": {
@@ -11136,200 +11136,72 @@
         "text": {
           "primary_metric": {
             "name": "overall",
-            "value": 69.53
+            "value": 67.76
           },
           "metrics": {
-            "overall": 69.53,
-            "single_string": 61.74,
-            "transcription": 95.46,
-            "structured": 85.08,
-            "localization_recognition": 35.32
+            "overall": 67.76,
+            "localization_recognition": 32.61,
+            "single_string": 59.57,
+            "structured": 84.08,
+            "transcription": 93.67
           },
           "metric_runs": {
             "overall": [
-              69.53
-            ],
-            "single_string": [
-              61.74
-            ],
-            "transcription": [
-              95.46
-            ],
-            "structured": [
-              85.08
+              67.76
             ],
             "localization_recognition": [
-              35.32
+              32.61
+            ],
+            "single_string": [
+              59.57
+            ],
+            "structured": [
+              84.08
+            ],
+            "transcription": [
+              93.67
             ]
           },
           "run_count": 1,
           "timestamps": [
-            "2026-11-10T07:44:56Z"
+            "2026-12-08T19:43:44Z"
           ],
           "sample_count": 600,
           "evaluated_sample_count": 600,
           "failed_sample_count": 0,
           "tokens": {
-            "input": 1307692,
-            "output": 899306,
-            "total": 2206998,
-            "average_per_sample": 3678.3
+            "input": 1308052,
+            "output": 354198,
+            "total": 1662250,
+            "average_per_sample": 2770.4
           },
           "cost": {
-            "total_usd": 0.580422,
-            "average_per_sample_usd": 0.000967
+            "total_usd": 0.307904,
+            "average_per_sample_usd": 0.000513
           },
           "speed": {
-            "total_seconds": 3994.283,
-            "average_seconds_per_sample": 6.657
+            "total_seconds": 2635.083,
+            "average_seconds_per_sample": 4.392
           },
-          "timestamp": "2026-11-10T07:44:56Z",
-          "configuration_details": {
-            "status": "unknown",
-            "record_count": 600,
-            "variants": [
-              {
-                "id": "4fde41a73f45f1f4cbaf72d63c2015fa6866f22869211ed69ad88f16d83e2a3a",
-                "record_count": 600,
-                "provider": null,
-                "model_id": null,
-                "max_output_tokens": {
-                  "status": "unknown",
-                  "value": null
-                },
-                "reasoning": {
-                  "kind": "unknown",
-                  "value": null,
-                  "api_parameters": {}
-                },
-                "evidence": "identity_only"
-              }
-            ]
-          },
-          "coverage": [
-            {
-              "sample_count": 600,
-              "evaluated_sample_count": 600,
-              "failed_sample_count": 0,
-              "score": 69.53479999999999,
-              "observed_score": 69.53479999999999,
-              "score_bounds": [
-                69.53479999999999,
-                69.53479999999999
-              ],
-              "by_metric": {
-                "single_string": {
-                  "sample_count": 230,
-                  "evaluated_sample_count": 230,
-                  "failed_sample_count": 0,
-                  "score": 61.73913043478261,
-                  "observed_score": 61.73913043478261,
-                  "score_bounds": [
-                    61.73913043478261,
-                    61.73913043478261
-                  ]
-                },
-                "transcription": {
-                  "sample_count": 50,
-                  "evaluated_sample_count": 50,
-                  "failed_sample_count": 0,
-                  "score": 95.46,
-                  "observed_score": 95.46,
-                  "score_bounds": [
-                    95.46,
-                    95.46
-                  ]
-                },
-                "structured": {
-                  "sample_count": 230,
-                  "evaluated_sample_count": 230,
-                  "failed_sample_count": 0,
-                  "score": 85.08269565217391,
-                  "observed_score": 85.08269565217391,
-                  "score_bounds": [
-                    85.08269565217391,
-                    85.08269565217391
-                  ]
-                },
-                "localization_recognition": {
-                  "sample_count": 90,
-                  "evaluated_sample_count": 90,
-                  "failed_sample_count": 0,
-                  "score": 35.32066666666667,
-                  "observed_score": 35.32066666666667,
-                  "score_bounds": [
-                    35.32066666666667,
-                    35.32066666666667
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        "detection": {
-          "primary_metric": {
-            "name": "map50",
-            "value": 32.07
-          },
-          "metrics": {
-            "map50": 32.07,
-            "f1": 27.03,
-            "precision": 50.17,
-            "recall": 18.5
-          },
-          "metric_runs": {
-            "map50": [
-              32.07
-            ],
-            "f1": [
-              27.03
-            ],
-            "precision": [
-              50.17
-            ],
-            "recall": [
-              18.5
-            ]
-          },
-          "run_count": 1,
-          "timestamps": [],
-          "sample_count": 600,
-          "evaluated_sample_count": 600,
-          "failed_sample_count": 49,
-          "tokens": {
-            "input": 1516185,
-            "output": 761868,
-            "total": 2278053,
-            "average_per_sample": 3796.8
-          },
-          "cost": {
-            "total_usd": 0.532552,
-            "average_per_sample_usd": 0.000888
-          },
-          "speed": {
-            "total_seconds": 2038.816,
-            "average_seconds_per_sample": 3.398
-          },
-          "timestamp": null,
+          "timestamp": "2026-12-08T19:43:44Z",
           "provenance": {
-            "protocol": "detection-v2",
-            "dataset_sha256": "366cb4e49552a6fa9640bbe1c94737e5c7c586d2f9b43ce78a6c35d8c8060c83",
-            "native_effort": "minimum",
+            "report": "reports/muse-ember-1.0-v2.json",
+            "dataset_sha256": "6a6cbeadcbf0966327cc19aacd165e9b6335d0cf4ee3584f3e0cc18e400141c7",
+            "archive_sha256": "04404278a7384c77edd449684e15b76f96136fc115c8bc26578b19e1ddd66202",
             "configurations": [
-              "462112356f6ee0526c65b0db157da77e16bd12a4304edaeaaeaf262894f7342b"
+              "130809e99c459748302c72c1acb46ce9318766b4c1d2e19f8c4e4ab81d1d53d8"
             ],
-            "complete": true,
-            "accepted_failure_count": 0
+            "selection_sha256": "3c7e4856c5e6312bbc441cb18b894467062687c27852cf78ccc230f8f8c80832"
           },
           "configuration_details": {
             "status": "uniform",
             "record_count": 600,
             "variants": [
               {
-                "id": "462112356f6ee0526c65b0db157da77e16bd12a4304edaeaaeaf262894f7342b",
+                "id": "130809e99c459748302c72c1acb46ce9318766b4c1d2e19f8c4e4ab81d1d53d8",
                 "record_count": 600,
-                "provider": "openrouter",
-                "model_id": "meta/muse-ember",
+                "provider": "meta",
+                "model_id": "muse-ember-1.0",
                 "max_output_tokens": {
                   "status": "explicit",
                   "value": 128000
@@ -11338,16 +11210,94 @@
                   "kind": "level",
                   "value": "minimal",
                   "api_parameters": {
-                    "reasoning.effort": "minimal"
+                    "reasoning_effort": "minimal"
                   }
                 },
-                "evidence": "recorded_request_profile",
-                "routing": {
-                  "requested_provider_ids": [
-                    "meta"
-                  ],
-                  "allow_fallbacks": false
-                }
+                "evidence": "recorded_request_profile"
+              }
+            ]
+          }
+        },
+        "detection": {
+          "primary_metric": {
+            "name": "map50",
+            "value": 31.34
+          },
+          "metrics": {
+            "map50": 31.34,
+            "f1": 24.81,
+            "precision": 48.97,
+            "recall": 16.61
+          },
+          "metric_runs": {
+            "map50": [
+              31.34
+            ],
+            "f1": [
+              24.81
+            ],
+            "precision": [
+              48.97
+            ],
+            "recall": [
+              16.61
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-08T19:44:09Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 57,
+          "tokens": {
+            "input": 1516185,
+            "output": 766231,
+            "total": 2282416,
+            "average_per_sample": 3804.0
+          },
+          "cost": {
+            "total_usd": 0.534734,
+            "average_per_sample_usd": 0.000891
+          },
+          "speed": {
+            "total_seconds": 3680.666,
+            "average_seconds_per_sample": 6.134
+          },
+          "timestamp": "2026-12-08T19:44:09Z",
+          "provenance": {
+            "report": "reports/muse-ember-1.0-v2.json",
+            "dataset_sha256": "366cb4e49552a6fa9640bbe1c94737e5c7c586d2f9b43ce78a6c35d8c8060c83",
+            "archive_sha256": "d01ee6c6bfb14acc3f7d926cf6b9f604cbe7658f71472393f8531243b2bc2e5d",
+            "configurations": [
+              "aafc38fea3587c588d60bbdca3ab94f9dafe33be822e102dba8cb5c8b835964a"
+            ],
+            "protocol": "detection-v2",
+            "native_effort": "minimum",
+            "complete": true,
+            "accepted_failure_count": 0
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "aafc38fea3587c588d60bbdca3ab94f9dafe33be822e102dba8cb5c8b835964a",
+                "record_count": 600,
+                "provider": "meta",
+                "model_id": "muse-ember-1.0",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "minimal",
+                  "api_parameters": {
+                    "reasoning_effort": "minimal"
+                  }
+                },
+                "evidence": "recorded_request_profile"
               }
             ]
           }
@@ -11357,18 +11307,18 @@
         "task_count": 5,
         "sample_count": 1457,
         "tokens": {
-          "input": 3174298,
-          "output": 1888539,
-          "total": 5062837,
-          "average_per_sample": 3474.8
+          "input": 3174658,
+          "output": 1347794,
+          "total": 4522452,
+          "average_per_sample": 3103.9
         },
         "cost": {
-          "total_usd": 1.261699,
-          "average_per_sample_usd": 0.000866
+          "total_usd": 0.991363,
+          "average_per_sample_usd": 0.00068
         },
         "speed": {
-          "total_seconds": 7236.743,
-          "average_seconds_per_sample": 4.967
+          "total_seconds": 7519.393,
+          "average_seconds_per_sample": 5.161
         }
       },
       "protocol": {
@@ -11381,7 +11331,7 @@
     {
       "id": "muse-ember:high",
       "key": "muse-ember",
-      "name": "Muse Ember",
+      "name": "Muse Ember 1.0",
       "lab": "meta",
       "effort": "high",
       "tasks": {
@@ -11722,200 +11672,72 @@
         "text": {
           "primary_metric": {
             "name": "overall",
-            "value": 70.49
+            "value": 73.2
           },
           "metrics": {
-            "overall": 70.49,
-            "single_string": 63.04,
-            "transcription": 90.23,
-            "structured": 87.19,
-            "localization_recognition": 35.87
+            "overall": 73.2,
+            "localization_recognition": 40.28,
+            "single_string": 67.39,
+            "structured": 86.86,
+            "transcription": 96.33
           },
           "metric_runs": {
             "overall": [
-              70.49
-            ],
-            "single_string": [
-              63.04
-            ],
-            "transcription": [
-              90.23
-            ],
-            "structured": [
-              87.19
+              73.2
             ],
             "localization_recognition": [
-              35.87
+              40.28
+            ],
+            "single_string": [
+              67.39
+            ],
+            "structured": [
+              86.86
+            ],
+            "transcription": [
+              96.33
             ]
           },
           "run_count": 1,
           "timestamps": [
-            "2026-11-10T07:44:57Z"
+            "2026-12-08T19:53:10Z"
           ],
           "sample_count": 600,
           "evaluated_sample_count": 600,
           "failed_sample_count": 0,
           "tokens": {
-            "input": 1307692,
-            "output": 1837221,
-            "total": 3144913,
-            "average_per_sample": 5241.5
+            "input": 1308052,
+            "output": 3738056,
+            "total": 5046108,
+            "average_per_sample": 8410.2
           },
           "cost": {
-            "total_usd": 1.04938,
-            "average_per_sample_usd": 0.001749
+            "total_usd": 1.999833,
+            "average_per_sample_usd": 0.003333
           },
           "speed": {
-            "total_seconds": 5812.375,
-            "average_seconds_per_sample": 9.687
+            "total_seconds": 16867.188,
+            "average_seconds_per_sample": 28.112
           },
-          "timestamp": "2026-11-10T07:44:57Z",
-          "configuration_details": {
-            "status": "unknown",
-            "record_count": 600,
-            "variants": [
-              {
-                "id": "4fde41a73f45f1f4cbaf72d63c2015fa6866f22869211ed69ad88f16d83e2a3a",
-                "record_count": 600,
-                "provider": null,
-                "model_id": null,
-                "max_output_tokens": {
-                  "status": "unknown",
-                  "value": null
-                },
-                "reasoning": {
-                  "kind": "unknown",
-                  "value": null,
-                  "api_parameters": {}
-                },
-                "evidence": "identity_only"
-              }
-            ]
-          },
-          "coverage": [
-            {
-              "sample_count": 600,
-              "evaluated_sample_count": 600,
-              "failed_sample_count": 0,
-              "score": 70.49074999999999,
-              "observed_score": 70.49074999999999,
-              "score_bounds": [
-                70.49074999999999,
-                70.49074999999999
-              ],
-              "by_metric": {
-                "single_string": {
-                  "sample_count": 230,
-                  "evaluated_sample_count": 230,
-                  "failed_sample_count": 0,
-                  "score": 63.04347826086956,
-                  "observed_score": 63.04347826086956,
-                  "score_bounds": [
-                    63.04347826086956,
-                    63.04347826086956
-                  ]
-                },
-                "transcription": {
-                  "sample_count": 50,
-                  "evaluated_sample_count": 50,
-                  "failed_sample_count": 0,
-                  "score": 90.235,
-                  "observed_score": 90.235,
-                  "score_bounds": [
-                    90.235,
-                    90.235
-                  ]
-                },
-                "structured": {
-                  "sample_count": 230,
-                  "evaluated_sample_count": 230,
-                  "failed_sample_count": 0,
-                  "score": 87.19369565217391,
-                  "observed_score": 87.19369565217391,
-                  "score_bounds": [
-                    87.19369565217391,
-                    87.19369565217391
-                  ]
-                },
-                "localization_recognition": {
-                  "sample_count": 90,
-                  "evaluated_sample_count": 90,
-                  "failed_sample_count": 0,
-                  "score": 35.86833333333333,
-                  "observed_score": 35.86833333333333,
-                  "score_bounds": [
-                    35.86833333333333,
-                    35.86833333333333
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        "detection": {
-          "primary_metric": {
-            "name": "map50",
-            "value": 38.1
-          },
-          "metrics": {
-            "map50": 38.1,
-            "f1": 31.82,
-            "precision": 43.1,
-            "recall": 25.22
-          },
-          "metric_runs": {
-            "map50": [
-              38.1
-            ],
-            "f1": [
-              31.82
-            ],
-            "precision": [
-              43.1
-            ],
-            "recall": [
-              25.22
-            ]
-          },
-          "run_count": 1,
-          "timestamps": [],
-          "sample_count": 600,
-          "evaluated_sample_count": 600,
-          "failed_sample_count": 3,
-          "tokens": {
-            "input": 1516185,
-            "output": 4274433,
-            "total": 5790618,
-            "average_per_sample": 9651.0
-          },
-          "cost": {
-            "total_usd": 2.288835,
-            "average_per_sample_usd": 0.003815
-          },
-          "speed": {
-            "total_seconds": 9242.226,
-            "average_seconds_per_sample": 15.404
-          },
-          "timestamp": null,
+          "timestamp": "2026-12-08T19:53:10Z",
           "provenance": {
-            "protocol": "detection-v2",
-            "dataset_sha256": "366cb4e49552a6fa9640bbe1c94737e5c7c586d2f9b43ce78a6c35d8c8060c83",
-            "native_effort": "maximum",
+            "report": "reports/muse-ember-1.0-v2.json",
+            "dataset_sha256": "6a6cbeadcbf0966327cc19aacd165e9b6335d0cf4ee3584f3e0cc18e400141c7",
+            "archive_sha256": "fb8cc349d486870eecc7886539d8db6f54a726d0a5341c251a70a3318276fd7e",
             "configurations": [
-              "462112356f6ee0526c65b0db157da77e16bd12a4304edaeaaeaf262894f7342b"
+              "130809e99c459748302c72c1acb46ce9318766b4c1d2e19f8c4e4ab81d1d53d8"
             ],
-            "complete": true,
-            "accepted_failure_count": 0
+            "selection_sha256": "3c7e4856c5e6312bbc441cb18b894467062687c27852cf78ccc230f8f8c80832"
           },
           "configuration_details": {
             "status": "uniform",
             "record_count": 600,
             "variants": [
               {
-                "id": "462112356f6ee0526c65b0db157da77e16bd12a4304edaeaaeaf262894f7342b",
+                "id": "130809e99c459748302c72c1acb46ce9318766b4c1d2e19f8c4e4ab81d1d53d8",
                 "record_count": 600,
-                "provider": "openrouter",
-                "model_id": "meta/muse-ember",
+                "provider": "meta",
+                "model_id": "muse-ember-1.0",
                 "max_output_tokens": {
                   "status": "explicit",
                   "value": 128000
@@ -11924,16 +11746,94 @@
                   "kind": "level",
                   "value": "max",
                   "api_parameters": {
-                    "reasoning.effort": "max"
+                    "reasoning_effort": "max"
                   }
                 },
-                "evidence": "recorded_request_profile",
-                "routing": {
-                  "requested_provider_ids": [
-                    "meta"
-                  ],
-                  "allow_fallbacks": false
-                }
+                "evidence": "recorded_request_profile"
+              }
+            ]
+          }
+        },
+        "detection": {
+          "primary_metric": {
+            "name": "map50",
+            "value": 38.7
+          },
+          "metrics": {
+            "map50": 38.7,
+            "f1": 32.05,
+            "precision": 42.61,
+            "recall": 25.69
+          },
+          "metric_runs": {
+            "map50": [
+              38.7
+            ],
+            "f1": [
+              32.05
+            ],
+            "precision": [
+              42.61
+            ],
+            "recall": [
+              25.69
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-08T19:55:19Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 0,
+          "tokens": {
+            "input": 1516185,
+            "output": 4391401,
+            "total": 5907586,
+            "average_per_sample": 9846.0
+          },
+          "cost": {
+            "total_usd": 2.346941,
+            "average_per_sample_usd": 0.003912
+          },
+          "speed": {
+            "total_seconds": 18639.655,
+            "average_seconds_per_sample": 31.066
+          },
+          "timestamp": "2026-12-08T19:55:19Z",
+          "provenance": {
+            "report": "reports/muse-ember-1.0-v2.json",
+            "dataset_sha256": "366cb4e49552a6fa9640bbe1c94737e5c7c586d2f9b43ce78a6c35d8c8060c83",
+            "archive_sha256": "817964208db75f829e21c837f2a5e9f90ab2fe2163ccbec23f44055891d2e60d",
+            "configurations": [
+              "aafc38fea3587c588d60bbdca3ab94f9dafe33be822e102dba8cb5c8b835964a"
+            ],
+            "protocol": "detection-v2",
+            "native_effort": "maximum",
+            "complete": true,
+            "accepted_failure_count": 0
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "aafc38fea3587c588d60bbdca3ab94f9dafe33be822e102dba8cb5c8b835964a",
+                "record_count": 600,
+                "provider": "meta",
+                "model_id": "muse-ember-1.0",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "max",
+                  "api_parameters": {
+                    "reasoning_effort": "max"
+                  }
+                },
+                "evidence": "recorded_request_profile"
               }
             ]
           }
@@ -11943,18 +11843,18 @@
         "task_count": 5,
         "sample_count": 1457,
         "tokens": {
-          "input": 3174298,
-          "output": 6625488,
-          "total": 9799786,
-          "average_per_sample": 6726.0
+          "input": 3174658,
+          "output": 8643291,
+          "total": 11817949,
+          "average_per_sample": 8111.2
         },
         "cost": {
-          "total_usd": 3.630174,
-          "average_per_sample_usd": 0.002492
+          "total_usd": 4.638733,
+          "average_per_sample_usd": 0.003184
         },
         "speed": {
-          "total_seconds": 16814.605,
-          "average_seconds_per_sample": 11.541
+          "total_seconds": 37266.847,
+          "average_seconds_per_sample": 25.578
         }
       },
       "protocol": {
@@ -71804,6 +71704,410 @@
         "name": "full",
         "status": "complete",
         "runs_present": 22,
+        "runs_required": 22
+      }
+    },
+    {
+      "id": "muse-ember-1.1:low",
+      "key": "muse-ember-1.1",
+      "name": "Muse Ember 1.1",
+      "lab": "meta",
+      "effort": "low",
+      "tasks": {
+        "text": {
+          "primary_metric": {
+            "name": "overall",
+            "value": 69.33
+          },
+          "metrics": {
+            "overall": 69.33,
+            "localization_recognition": 40.0,
+            "single_string": 59.57,
+            "structured": 85.08,
+            "transcription": 94.62
+          },
+          "metric_runs": {
+            "overall": [
+              69.33
+            ],
+            "localization_recognition": [
+              40.0
+            ],
+            "single_string": [
+              59.57
+            ],
+            "structured": [
+              85.08
+            ],
+            "transcription": [
+              94.62
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-08T18:54:20Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 0,
+          "tokens": {
+            "input": 1308052,
+            "output": 351263,
+            "total": 1659315,
+            "average_per_sample": 2765.5
+          },
+          "cost": {
+            "total_usd": 0.213127,
+            "average_per_sample_usd": 0.000355
+          },
+          "speed": {
+            "total_seconds": 1406.99,
+            "average_seconds_per_sample": 2.345
+          },
+          "timestamp": "2026-12-08T18:54:20Z",
+          "provenance": {
+            "report": "reports/muse-ember-1.1-v2.json",
+            "dataset_sha256": "6a6cbeadcbf0966327cc19aacd165e9b6335d0cf4ee3584f3e0cc18e400141c7",
+            "archive_sha256": "0199ac11b21cd638cbaa4c50a427d472801fcb99f614e2fa35ca67989b0f42b2",
+            "configurations": [
+              "ff5f82d34ee0ec0484e91a27ba0c7c7cf53c7540417e6037fd9439fd93923786"
+            ],
+            "selection_sha256": "3c7e4856c5e6312bbc441cb18b894467062687c27852cf78ccc230f8f8c80832"
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "ff5f82d34ee0ec0484e91a27ba0c7c7cf53c7540417e6037fd9439fd93923786",
+                "record_count": 600,
+                "provider": "meta",
+                "model_id": "muse-ember-1.1",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "minimal",
+                  "api_parameters": {
+                    "reasoning_effort": "minimal"
+                  }
+                },
+                "evidence": "recorded_request_profile"
+              }
+            ]
+          }
+        },
+        "detection": {
+          "primary_metric": {
+            "name": "map50",
+            "value": 34.15
+          },
+          "metrics": {
+            "map50": 34.15,
+            "f1": 27.48,
+            "precision": 55.87,
+            "recall": 18.22
+          },
+          "metric_runs": {
+            "map50": [
+              34.15
+            ],
+            "f1": [
+              27.48
+            ],
+            "precision": [
+              55.87
+            ],
+            "recall": [
+              18.22
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-08T18:41:57Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 91,
+          "tokens": {
+            "input": 1516185,
+            "output": 803197,
+            "total": 2319382,
+            "average_per_sample": 3865.6
+          },
+          "cost": {
+            "total_usd": 0.381082,
+            "average_per_sample_usd": 0.000635
+          },
+          "speed": {
+            "total_seconds": 2275.011,
+            "average_seconds_per_sample": 3.792
+          },
+          "timestamp": "2026-12-08T18:41:57Z",
+          "provenance": {
+            "report": "reports/muse-ember-1.1-v2.json",
+            "dataset_sha256": "366cb4e49552a6fa9640bbe1c94737e5c7c586d2f9b43ce78a6c35d8c8060c83",
+            "archive_sha256": "17c2c9c0f8bf78ec428f3fbafa84151358d2944e5a71c9fadcaee4986d04f70a",
+            "configurations": [
+              "d80b4e0f843739a53c19601c8b4111e373b53d5ee561cad0cd28643037e2e945"
+            ],
+            "protocol": "detection-v2",
+            "native_effort": "minimum",
+            "complete": true,
+            "accepted_failure_count": 0
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "d80b4e0f843739a53c19601c8b4111e373b53d5ee561cad0cd28643037e2e945",
+                "record_count": 600,
+                "provider": "meta",
+                "model_id": "muse-ember-1.1",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "minimal",
+                  "api_parameters": {
+                    "reasoning_effort": "minimal"
+                  }
+                },
+                "evidence": "recorded_request_profile"
+              }
+            ]
+          }
+        }
+      },
+      "overall": {
+        "task_count": 2,
+        "sample_count": 1200,
+        "tokens": {
+          "input": 2824237,
+          "output": 1154460,
+          "total": 3978697,
+          "average_per_sample": 3315.6
+        },
+        "cost": {
+          "total_usd": 0.594208,
+          "average_per_sample_usd": 0.000495
+        },
+        "speed": {
+          "total_seconds": 3682.001,
+          "average_seconds_per_sample": 3.068
+        }
+      },
+      "protocol": {
+        "name": "full",
+        "status": "incomplete",
+        "runs_present": 4,
+        "runs_required": 22
+      }
+    },
+    {
+      "id": "muse-ember-1.1:high",
+      "key": "muse-ember-1.1",
+      "name": "Muse Ember 1.1",
+      "lab": "meta",
+      "effort": "high",
+      "tasks": {
+        "text": {
+          "primary_metric": {
+            "name": "overall",
+            "value": 74.73
+          },
+          "metrics": {
+            "overall": 74.73,
+            "localization_recognition": 45.9,
+            "single_string": 67.83,
+            "structured": 88.09,
+            "transcription": 96.9
+          },
+          "metric_runs": {
+            "overall": [
+              74.73
+            ],
+            "localization_recognition": [
+              45.9
+            ],
+            "single_string": [
+              67.83
+            ],
+            "structured": [
+              88.09
+            ],
+            "transcription": [
+              96.9
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-08T19:07:06Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 0,
+          "tokens": {
+            "input": 1308052,
+            "output": 4918897,
+            "total": 6226949,
+            "average_per_sample": 10378.2
+          },
+          "cost": {
+            "total_usd": 1.811651,
+            "average_per_sample_usd": 0.003019
+          },
+          "speed": {
+            "total_seconds": 13145.376,
+            "average_seconds_per_sample": 21.909
+          },
+          "timestamp": "2026-12-08T19:07:06Z",
+          "provenance": {
+            "report": "reports/muse-ember-1.1-v2.json",
+            "dataset_sha256": "6a6cbeadcbf0966327cc19aacd165e9b6335d0cf4ee3584f3e0cc18e400141c7",
+            "archive_sha256": "0a4c711abd61649d4d34d5ba4a3c4f2a36a9b42356583d0b6e02da6accfc8496",
+            "configurations": [
+              "ff5f82d34ee0ec0484e91a27ba0c7c7cf53c7540417e6037fd9439fd93923786"
+            ],
+            "selection_sha256": "3c7e4856c5e6312bbc441cb18b894467062687c27852cf78ccc230f8f8c80832"
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "ff5f82d34ee0ec0484e91a27ba0c7c7cf53c7540417e6037fd9439fd93923786",
+                "record_count": 600,
+                "provider": "meta",
+                "model_id": "muse-ember-1.1",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "max",
+                  "api_parameters": {
+                    "reasoning_effort": "max"
+                  }
+                },
+                "evidence": "recorded_request_profile"
+              }
+            ]
+          }
+        },
+        "detection": {
+          "primary_metric": {
+            "name": "map50",
+            "value": 44.69
+          },
+          "metrics": {
+            "map50": 44.69,
+            "f1": 39.98,
+            "precision": 54.47,
+            "recall": 31.58
+          },
+          "metric_runs": {
+            "map50": [
+              44.69
+            ],
+            "f1": [
+              39.98
+            ],
+            "precision": [
+              54.47
+            ],
+            "recall": [
+              31.58
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-08T18:47:49Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 15,
+          "tokens": {
+            "input": 1516185,
+            "output": 4895595,
+            "total": 6411780,
+            "average_per_sample": 10686.3
+          },
+          "cost": {
+            "total_usd": 1.816937,
+            "average_per_sample_usd": 0.003028
+          },
+          "speed": {
+            "total_seconds": 12359.651,
+            "average_seconds_per_sample": 20.599
+          },
+          "timestamp": "2026-12-08T18:47:49Z",
+          "provenance": {
+            "report": "reports/muse-ember-1.1-v2.json",
+            "dataset_sha256": "366cb4e49552a6fa9640bbe1c94737e5c7c586d2f9b43ce78a6c35d8c8060c83",
+            "archive_sha256": "2836c1967b559a9fb20e548a0cc53a0163392f1d8248f670ebd31a777b909ade",
+            "configurations": [
+              "d80b4e0f843739a53c19601c8b4111e373b53d5ee561cad0cd28643037e2e945"
+            ],
+            "protocol": "detection-v2",
+            "native_effort": "maximum",
+            "complete": true,
+            "accepted_failure_count": 0
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "d80b4e0f843739a53c19601c8b4111e373b53d5ee561cad0cd28643037e2e945",
+                "record_count": 600,
+                "provider": "meta",
+                "model_id": "muse-ember-1.1",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "max",
+                  "api_parameters": {
+                    "reasoning_effort": "max"
+                  }
+                },
+                "evidence": "recorded_request_profile"
+              }
+            ]
+          }
+        }
+      },
+      "overall": {
+        "task_count": 2,
+        "sample_count": 1200,
+        "tokens": {
+          "input": 2824237,
+          "output": 9814492,
+          "total": 12638729,
+          "average_per_sample": 10532.3
+        },
+        "cost": {
+          "total_usd": 3.628588,
+          "average_per_sample_usd": 0.003024
+        },
+        "speed": {
+          "total_seconds": 25505.027,
+          "average_seconds_per_sample": 21.254
+        }
+      },
+      "protocol": {
+        "name": "full",
+        "status": "incomplete",
+        "runs_present": 4,
         "runs_required": 22
       }
     }

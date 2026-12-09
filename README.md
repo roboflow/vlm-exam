@@ -561,3 +561,11 @@ CI checks the [direct Ember 1.1 comparison](reports/muse-ember-1.1-v2.json)
 against the [Ember 1.0 baseline](reports/muse-ember-1.0-v2.json) and the frozen
 dataset manifests. Run the same check offline with
 `uv run pytest -q tests/test_meta.py -k ember_report_comparison`.
+
+The current web leaderboard uses those direct Meta reports for RF-OCRv2 and
+RF-ODv2 on both effort levels. The original Ember keeps its public key
+`muse-ember` and its saved scores on the other tasks. Ember 1.1 has results on
+these two tasks. The publication index in `reports/leaderboard.json` pins the
+earlier archives that the comparison supersedes. A newer native result takes
+precedence when its archive hash differs. To export just this comparison, run
+`vlm-exam summary --models muse-ember,muse-ember-1.1 --output-file ember.json`.
