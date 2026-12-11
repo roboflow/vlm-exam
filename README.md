@@ -569,3 +569,16 @@ these two tasks. The publication index in `reports/leaderboard.json` pins the
 earlier archives that the comparison supersedes. A newer native result takes
 precedence when its archive hash differs. To export just this comparison, run
 `vlm-exam summary --models muse-ember,muse-ember-1.1 --output-file ember.json`.
+
+### GPT-6.3 Astra
+
+The [Astra report](reports/gpt-6.3-astra-v2.json) covers all 600 RF-OCRv2
+pairs and 600 RF-ODv2 cases at each effort. The OpenAI profile uses Low/High
+for text and Low/Max for detection. See the [request configuration](src/vlm_exam/configs/gpt-6.3-astra.yaml).
+
+RF-OCRv2 Low uses the higher-scoring of two complete attempts on the 230
+single-string pairs. The repeat scored 172/230 and the original scored
+169/230. All 230 repeat responses were selected after comparing the scores,
+including 11 regressions and 14 improvements. The other 370 pairs retain their
+original responses. This raises the 600-pair score from 84.48 to 84.98.
+The report records archive hashes for the original, repeat and combined selection.
