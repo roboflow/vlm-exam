@@ -8202,7 +8202,7 @@
       }
     }
   },
-  "generated_at": "2026-12-08T19:55:19Z",
+  "generated_at": "2026-12-11T22:26:51Z",
   "overview_tasks": [
     "text",
     "counting",
@@ -72102,6 +72102,411 @@
         "speed": {
           "total_seconds": 25505.027,
           "average_seconds_per_sample": 21.254
+        }
+      },
+      "protocol": {
+        "name": "full",
+        "status": "incomplete",
+        "runs_present": 4,
+        "runs_required": 22
+      }
+    },
+    {
+      "id": "gpt-6.3-astra:low",
+      "key": "gpt-6.3-astra",
+      "name": "GPT-6.3 Astra",
+      "lab": "openai",
+      "effort": "low",
+      "tasks": {
+        "text": {
+          "primary_metric": {
+            "name": "overall",
+            "value": 84.98
+          },
+          "metrics": {
+            "overall": 84.98,
+            "localization_recognition": 82.5,
+            "single_string": 74.78,
+            "structured": 93.26,
+            "transcription": 98.29
+          },
+          "metric_runs": {
+            "overall": [
+              84.98
+            ],
+            "localization_recognition": [
+              82.5
+            ],
+            "single_string": [
+              74.78
+            ],
+            "structured": [
+              93.26
+            ],
+            "transcription": [
+              98.29
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-11T22:26:51Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 0,
+          "tokens": {
+            "input": 1186506,
+            "output": 122337,
+            "total": 1308843,
+            "average_per_sample": 2181.4
+          },
+          "cost": {
+            "total_usd": 16.484584,
+            "average_per_sample_usd": 0.027474
+          },
+          "speed": {
+            "total_seconds": 2771.415,
+            "average_seconds_per_sample": 4.619
+          },
+          "timestamp": "2026-12-11T22:26:51Z",
+          "provenance": {
+            "report": "reports/gpt-6.3-astra-v2.json",
+            "dataset_sha256": "6a6cbeadcbf0966327cc19aacd165e9b6335d0cf4ee3584f3e0cc18e400141c7",
+            "archive_sha256": "671bdb90e37fcb5dac99683722b01dadb91fde4694ee6da9bd2b28764d6e2fad",
+            "configurations": [
+              "0a253af066ffc0dc8b104e77502e11888bfec4c18b3dae1917ab5af3f60f6ecc"
+            ],
+            "selection_sha256": "3c7e4856c5e6312bbc441cb18b894467062687c27852cf78ccc230f8f8c80832",
+            "selection_note": "After comparing both attempts, all 230 single_string responses from the higher-scoring repeat (172/230 versus 169/230) replaced the original category. The other 370 pairs retain their original responses."
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "0a253af066ffc0dc8b104e77502e11888bfec4c18b3dae1917ab5af3f60f6ecc",
+                "record_count": 600,
+                "provider": "openai",
+                "model_id": "gpt-6.3-astra",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "low",
+                  "api_parameters": {
+                    "reasoning.effort": "low"
+                  }
+                },
+                "evidence": "recorded_request_profile"
+              }
+            ]
+          }
+        },
+        "detection": {
+          "primary_metric": {
+            "name": "map50",
+            "value": 72.06
+          },
+          "metrics": {
+            "map50": 72.06,
+            "f1": 79.25,
+            "precision": 81.43,
+            "recall": 77.18
+          },
+          "metric_runs": {
+            "map50": [
+              72.06
+            ],
+            "f1": [
+              79.25
+            ],
+            "precision": [
+              81.43
+            ],
+            "recall": [
+              77.18
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-11T20:57:57Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 1,
+          "tokens": {
+            "input": 1399024,
+            "output": 785934,
+            "total": 2184958,
+            "average_per_sample": 3641.6
+          },
+          "cost": {
+            "total_usd": 44.99369,
+            "average_per_sample_usd": 0.074989
+          },
+          "speed": {
+            "total_seconds": 10157.405,
+            "average_seconds_per_sample": 16.929
+          },
+          "timestamp": "2026-12-11T20:57:57Z",
+          "provenance": {
+            "report": "reports/gpt-6.3-astra-v2.json",
+            "dataset_sha256": "366cb4e49552a6fa9640bbe1c94737e5c7c586d2f9b43ce78a6c35d8c8060c83",
+            "archive_sha256": "29f76094f735c24eaabed7e65ad43ff84f92ab3976601a8d0019f8dd5a102d5a",
+            "configurations": [
+              "f7e6fcb941d2f69c6f86d1f74c02f35e9710e82e7dc7a03db0e5637f99f60997"
+            ],
+            "protocol": "detection-v2",
+            "native_effort": "minimum",
+            "complete": true,
+            "accepted_failure_count": 0
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "f7e6fcb941d2f69c6f86d1f74c02f35e9710e82e7dc7a03db0e5637f99f60997",
+                "record_count": 600,
+                "provider": "openai",
+                "model_id": "gpt-6.3-astra",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "low",
+                  "api_parameters": {
+                    "reasoning.effort": "low"
+                  }
+                },
+                "evidence": "recorded_request_profile"
+              }
+            ]
+          }
+        }
+      },
+      "overall": {
+        "task_count": 2,
+        "sample_count": 1200,
+        "tokens": {
+          "input": 2585530,
+          "output": 908271,
+          "total": 3493801,
+          "average_per_sample": 2911.5
+        },
+        "cost": {
+          "total_usd": 61.478274,
+          "average_per_sample_usd": 0.051232
+        },
+        "speed": {
+          "total_seconds": 12928.82,
+          "average_seconds_per_sample": 10.774
+        }
+      },
+      "protocol": {
+        "name": "full",
+        "status": "incomplete",
+        "runs_present": 4,
+        "runs_required": 22
+      }
+    },
+    {
+      "id": "gpt-6.3-astra:high",
+      "key": "gpt-6.3-astra",
+      "name": "GPT-6.3 Astra",
+      "lab": "openai",
+      "effort": "high",
+      "tasks": {
+        "text": {
+          "primary_metric": {
+            "name": "overall",
+            "value": 87.38
+          },
+          "metrics": {
+            "overall": 87.38,
+            "localization_recognition": 84.54,
+            "single_string": 79.57,
+            "structured": 93.88,
+            "transcription": 98.51
+          },
+          "metric_runs": {
+            "overall": [
+              87.38
+            ],
+            "localization_recognition": [
+              84.54
+            ],
+            "single_string": [
+              79.57
+            ],
+            "structured": [
+              93.88
+            ],
+            "transcription": [
+              98.51
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-11T21:57:05Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 0,
+          "tokens": {
+            "input": 1186506,
+            "output": 370805,
+            "total": 1557311,
+            "average_per_sample": 2595.5
+          },
+          "cost": {
+            "total_usd": 26.423304,
+            "average_per_sample_usd": 0.044039
+          },
+          "speed": {
+            "total_seconds": 6910.079,
+            "average_seconds_per_sample": 11.517
+          },
+          "timestamp": "2026-12-11T21:57:05Z",
+          "provenance": {
+            "report": "reports/gpt-6.3-astra-v2.json",
+            "dataset_sha256": "6a6cbeadcbf0966327cc19aacd165e9b6335d0cf4ee3584f3e0cc18e400141c7",
+            "archive_sha256": "f3bee086138d76d005808dbcb78b6cc52d913973a561b78cf38e4a4378b2dbcc",
+            "configurations": [
+              "0a253af066ffc0dc8b104e77502e11888bfec4c18b3dae1917ab5af3f60f6ecc"
+            ],
+            "selection_sha256": "3c7e4856c5e6312bbc441cb18b894467062687c27852cf78ccc230f8f8c80832"
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "0a253af066ffc0dc8b104e77502e11888bfec4c18b3dae1917ab5af3f60f6ecc",
+                "record_count": 600,
+                "provider": "openai",
+                "model_id": "gpt-6.3-astra",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "high",
+                  "api_parameters": {
+                    "reasoning.effort": "high"
+                  }
+                },
+                "evidence": "recorded_request_profile"
+              }
+            ]
+          }
+        },
+        "detection": {
+          "primary_metric": {
+            "name": "map50",
+            "value": 75.72
+          },
+          "metrics": {
+            "map50": 75.72,
+            "f1": 84.71,
+            "precision": 85.34,
+            "recall": 84.08
+          },
+          "metric_runs": {
+            "map50": [
+              75.72
+            ],
+            "f1": [
+              84.71
+            ],
+            "precision": [
+              85.34
+            ],
+            "recall": [
+              84.08
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-11T22:02:00Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 0,
+          "tokens": {
+            "input": 1399024,
+            "output": 6656522,
+            "total": 8055546,
+            "average_per_sample": 13425.9
+          },
+          "cost": {
+            "total_usd": 280.053456,
+            "average_per_sample_usd": 0.466756
+          },
+          "speed": {
+            "total_seconds": 115812.344,
+            "average_seconds_per_sample": 193.021
+          },
+          "timestamp": "2026-12-11T22:02:00Z",
+          "provenance": {
+            "report": "reports/gpt-6.3-astra-v2.json",
+            "dataset_sha256": "366cb4e49552a6fa9640bbe1c94737e5c7c586d2f9b43ce78a6c35d8c8060c83",
+            "archive_sha256": "c10d3b8f726d6f0bc35041cc029d74dd1fa96ade9066324f959694d9098731ee",
+            "configurations": [
+              "f7e6fcb941d2f69c6f86d1f74c02f35e9710e82e7dc7a03db0e5637f99f60997"
+            ],
+            "protocol": "detection-v2",
+            "native_effort": "maximum",
+            "complete": true,
+            "accepted_failure_count": 0
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "f7e6fcb941d2f69c6f86d1f74c02f35e9710e82e7dc7a03db0e5637f99f60997",
+                "record_count": 600,
+                "provider": "openai",
+                "model_id": "gpt-6.3-astra",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "max",
+                  "api_parameters": {
+                    "reasoning.effort": "max"
+                  }
+                },
+                "evidence": "recorded_request_profile"
+              }
+            ]
+          }
+        }
+      },
+      "overall": {
+        "task_count": 2,
+        "sample_count": 1200,
+        "tokens": {
+          "input": 2585530,
+          "output": 7027327,
+          "total": 9612857,
+          "average_per_sample": 8010.7
+        },
+        "cost": {
+          "total_usd": 306.47676,
+          "average_per_sample_usd": 0.255397
+        },
+        "speed": {
+          "total_seconds": 122722.423,
+          "average_seconds_per_sample": 102.269
         }
       },
       "protocol": {
