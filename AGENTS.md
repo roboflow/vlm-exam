@@ -121,9 +121,10 @@ request profile. `--max-samples` never publishes.
 Default validation checks QA repeat coverage separately from the complete v2
 release inventory, hashes, case identities, profiles and response coverage.
 `validate --detection-version v1` verifies the archived six-task protocol.
-`--format github` emits annotations and a step summary. CI also checks both
-summary artifacts, Ruff and pytest. Do not silence a failing validation check;
-fix the artifact or obtain authorization for an explicit policy change.
+`--format github` emits annotations and a step summary. CI checks the web
+summary and runs Ruff and pytest. Run `vlm-exam detection-v2 summary --check`
+manually before publishing detection results. Do not silence a failing validation
+check. Fix the artifact or obtain authorization for an explicit policy change.
 
 ## Scoring: strict and judge are two independent metrics
 
