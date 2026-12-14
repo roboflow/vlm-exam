@@ -56,7 +56,7 @@ def _task_result(
             "provider": report["provider"],
             "wire": report["model"],
             "max_output_tokens": report["max_completion_tokens"],
-            effort: report["reasoning_effort"][effort],
+            effort: row.get("native_effort") or report["reasoning_effort"][effort],
         },
         effort,
     )
@@ -75,6 +75,8 @@ def _task_result(
         )
     else:
         provenance["selection_sha256"] = row["selection_sha256"]
+        if "selection_note" in row:
+            provenance["selection_note"] = row["selection_note"]
     return ModelTaskResult(
         primary_metric=MetricValue(primary, metrics[primary]),
         metrics=metrics,

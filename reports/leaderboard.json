@@ -50,5 +50,29 @@
         }
       }
     }
+  },
+  {
+    "key": "gpt-6.3-astra",
+    "name": "GPT-6.3 Astra",
+    "lab": "openai",
+    "report": "gpt-6.3-astra-v2.json",
+    "lanes": {
+      "low": {
+        "text": {
+          "timestamp": "2026-12-11T22:26:51Z"
+        },
+        "detection": {
+          "timestamp": "2026-12-11T20:57:57Z"
+        }
+      },
+      "high": {
+        "text": {
+          "timestamp": "2026-12-11T21:57:05Z"
+        },
+        "detection": {
+          "timestamp": "2026-12-11T22:02:00Z"
+        }
+      }
+    }
   }
 ]
