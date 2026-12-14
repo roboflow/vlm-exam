@@ -582,3 +582,19 @@ single-string pairs. The repeat scored 172/230 and the original scored
 including 11 regressions and 14 improvements. The other 370 pairs retain their
 original responses. This raises the 600-pair score from 84.48 to 84.98.
 The report records archive hashes for the original, repeat and combined selection.
+
+Pass the standalone Astra profile with `--config` for both tasks. From the
+repository root, set `OPENAI_API_KEY` and make sure the datasets are available
+in `data/text/train` and `data/detection/v2`. To check one sample per task at
+Low effort, run the following commands.
+
+```bash
+config=src/vlm_exam/configs/gpt-6.3-astra.yaml
+vlm-exam text-benchmark --models gpt-6.3-astra --efforts low --config "$config" \
+  --output-directory working-runs/astra-6.3/text --max-samples 1
+vlm-exam run --task detection --models gpt-6.3-astra --effort low --config "$config" \
+  --output-directory working-runs/astra-6.3/detection --max-samples 1
+```
+
+For High, use `--efforts high` for text and `--effort high` for detection.
+The detection profile maps `high` to native `max`.
