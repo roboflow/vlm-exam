@@ -1,0 +1,39 @@
+labs:
+  zai:
+    name: Z.AI
+    color: "#3859FF"
+    logo_url: https://unpkg.com/@lobehub/icons-static-svg@1.91.0/icons/zai.svg
+
+models:
+  glm-5.4:
+    name: GLM 5.4
+    lab: zai
+    detection_coordinate_format: &glm54_format xyxy_normalized_0_to_1000
+    routes:
+      - provider: openrouter
+        provider_model_id: &glm54_wire z-ai/glm-5.4
+        options:
+          max_tokens: 128000
+          provider: &glm54_routing
+            only: ["nebius/fp8"]
+            zdr: true
+            quantizations: [fp8]
+            allow_fallbacks: false
+            require_parameters: true
+          reasoning:
+            low: {effort: low}
+            high: {effort: high}
+    detection_v2:
+      provider: openrouter
+      wire: *glm54_wire
+      format: *glm54_format
+      routing: *glm54_routing
+      routing_exception:
+        reason: "This benchmark requires ZDR. The native Z.ai FP8 endpoint was absent from OpenRouter's ZDR list."
+        evidence: "2026-12-17 GET https://openrouter.ai/api/v1/models/z-ai/glm-5.4/endpoints and https://openrouter.ai/api/v1/endpoints/zdr listed nebius/fp8 in both and z-ai/fp8 only in the model catalog. Recheck before running."
+      minimum: low
+      maximum: xhigh
+      max_output_tokens: 128000
+    pricing:
+      input_per_million_tokens: 1.40
+      output_per_million_tokens: 4.40
