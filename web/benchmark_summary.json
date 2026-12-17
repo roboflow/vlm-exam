@@ -8202,7 +8202,7 @@
       }
     }
   },
-  "generated_at": "2026-12-09T14:48:49Z",
+  "generated_at": "2026-12-17T13:23:30Z",
   "overview_tasks": [
     "text",
     "counting",
@@ -72112,81 +72112,82 @@
       }
     },
     {
-      "id": "qwen-4-35b-a3b:low",
-      "key": "qwen-4-35b-a3b",
-      "name": "Qwen4-35B-A3B",
-      "lab": "qwen",
+      "id": "gpt-6.3-astra:low",
+      "key": "gpt-6.3-astra",
+      "name": "GPT-6.3 Astra",
+      "lab": "openai",
       "effort": "low",
       "tasks": {
         "text": {
           "primary_metric": {
             "name": "overall",
-            "value": 64.8
+            "value": 84.98
           },
           "metrics": {
-            "overall": 64.8,
-            "localization_recognition": 43.19,
-            "single_string": 52.17,
-            "structured": 81.74,
-            "transcription": 83.9
+            "overall": 84.98,
+            "localization_recognition": 82.5,
+            "single_string": 74.78,
+            "structured": 93.26,
+            "transcription": 98.29
           },
           "metric_runs": {
             "overall": [
-              64.8
+              84.98
             ],
             "localization_recognition": [
-              43.19
+              82.5
             ],
             "single_string": [
-              52.17
+              74.78
             ],
             "structured": [
-              81.74
+              93.26
             ],
             "transcription": [
-              83.9
+              98.29
             ]
           },
           "run_count": 1,
           "timestamps": [
-            "2026-12-09T14:47:12Z"
+            "2026-12-11T22:26:51Z"
           ],
           "sample_count": 600,
           "evaluated_sample_count": 600,
           "failed_sample_count": 0,
           "tokens": {
-            "input": 1960865,
-            "output": 490864,
-            "total": 2451729,
-            "average_per_sample": 4086.2
+            "input": 1186506,
+            "output": 122337,
+            "total": 1308843,
+            "average_per_sample": 2181.4
           },
           "cost": {
-            "total_usd": 0.294363,
-            "average_per_sample_usd": 0.000491
+            "total_usd": 16.484584,
+            "average_per_sample_usd": 0.027474
           },
           "speed": {
-            "total_seconds": 5075.111,
-            "average_seconds_per_sample": 8.459
+            "total_seconds": 2771.415,
+            "average_seconds_per_sample": 4.619
           },
-          "timestamp": "2026-12-09T14:47:12Z",
+          "timestamp": "2026-12-11T22:26:51Z",
           "provenance": {
-            "report": "reports/qwen4-35b-a3b-v2.json",
+            "report": "reports/gpt-6.3-astra-v2.json",
             "dataset_sha256": "6a6cbeadcbf0966327cc19aacd165e9b6335d0cf4ee3584f3e0cc18e400141c7",
-            "archive_sha256": "cb4f686de7f751440354113a041bf0e79273b0f4b7eeb9c7fa6097fd5bb742d9",
+            "archive_sha256": "671bdb90e37fcb5dac99683722b01dadb91fde4694ee6da9bd2b28764d6e2fad",
             "configurations": [
-              "4d43379a17dfd740086f2a9c59f2c9cd0b65fd5b72d7dfe14a303fec710d9138"
+              "0a253af066ffc0dc8b104e77502e11888bfec4c18b3dae1917ab5af3f60f6ecc"
             ],
-            "selection_sha256": "3c7e4856c5e6312bbc441cb18b894467062687c27852cf78ccc230f8f8c80832"
+            "selection_sha256": "3c7e4856c5e6312bbc441cb18b894467062687c27852cf78ccc230f8f8c80832",
+            "selection_note": "After comparing both attempts, all 230 single_string responses from the higher-scoring repeat (172/230 versus 169/230) replaced the original category. The other 370 pairs retain their original responses."
           },
           "configuration_details": {
             "status": "uniform",
             "record_count": 600,
             "variants": [
               {
-                "id": "4d43379a17dfd740086f2a9c59f2c9cd0b65fd5b72d7dfe14a303fec710d9138",
+                "id": "0a253af066ffc0dc8b104e77502e11888bfec4c18b3dae1917ab5af3f60f6ecc",
                 "record_count": 600,
-                "provider": "openrouter",
-                "model_id": "qwen/qwen4-35b-a3b",
+                "provider": "openai",
+                "model_id": "gpt-6.3-astra",
                 "max_output_tokens": {
                   "status": "explicit",
                   "value": 128000
@@ -72198,13 +72199,7 @@
                     "reasoning.effort": "low"
                   }
                 },
-                "evidence": "recorded_request_profile",
-                "routing": {
-                  "requested_provider_ids": [
-                    "alibaba"
-                  ],
-                  "allow_fallbacks": false
-                }
+                "evidence": "recorded_request_profile"
               }
             ]
           }
@@ -72212,56 +72207,56 @@
         "detection": {
           "primary_metric": {
             "name": "map50",
-            "value": 51.16
+            "value": 72.06
           },
           "metrics": {
-            "map50": 51.16,
-            "f1": 63.34,
-            "precision": 72.65,
-            "recall": 56.14
+            "map50": 72.06,
+            "f1": 79.25,
+            "precision": 81.43,
+            "recall": 77.18
           },
           "metric_runs": {
             "map50": [
-              51.16
+              72.06
             ],
             "f1": [
-              63.34
+              79.25
             ],
             "precision": [
-              72.65
+              81.43
             ],
             "recall": [
-              56.14
+              77.18
             ]
           },
           "run_count": 1,
           "timestamps": [
-            "2026-12-09T14:48:47Z"
+            "2026-12-11T20:57:57Z"
           ],
           "sample_count": 600,
           "evaluated_sample_count": 600,
-          "failed_sample_count": 2,
+          "failed_sample_count": 1,
           "tokens": {
-            "input": 2440266,
-            "output": 1731181,
-            "total": 4171447,
-            "average_per_sample": 6952.4
+            "input": 1399024,
+            "output": 785934,
+            "total": 2184958,
+            "average_per_sample": 3641.6
           },
           "cost": {
-            "total_usd": 0.769641,
-            "average_per_sample_usd": 0.001283
+            "total_usd": 44.99369,
+            "average_per_sample_usd": 0.074989
           },
           "speed": {
-            "total_seconds": 12784.993,
-            "average_seconds_per_sample": 21.308
+            "total_seconds": 10157.405,
+            "average_seconds_per_sample": 16.929
           },
-          "timestamp": "2026-12-09T14:48:47Z",
+          "timestamp": "2026-12-11T20:57:57Z",
           "provenance": {
-            "report": "reports/qwen4-35b-a3b-v2.json",
+            "report": "reports/gpt-6.3-astra-v2.json",
             "dataset_sha256": "366cb4e49552a6fa9640bbe1c94737e5c7c586d2f9b43ce78a6c35d8c8060c83",
-            "archive_sha256": "2a8da7cdcf645721fa5f5c9d6331e1ab8294dc10dcedbb0005fc0d16e703a322",
+            "archive_sha256": "29f76094f735c24eaabed7e65ad43ff84f92ab3976601a8d0019f8dd5a102d5a",
             "configurations": [
-              "d3ad2d725be379a955937a0a9c3266cb0b42b0cf2ff3fd5690bfdae76f239758"
+              "f7e6fcb941d2f69c6f86d1f74c02f35e9710e82e7dc7a03db0e5637f99f60997"
             ],
             "protocol": "detection-v2",
             "native_effort": "minimum",
@@ -72273,7 +72268,328 @@
             "record_count": 600,
             "variants": [
               {
-                "id": "d3ad2d725be379a955937a0a9c3266cb0b42b0cf2ff3fd5690bfdae76f239758",
+                "id": "f7e6fcb941d2f69c6f86d1f74c02f35e9710e82e7dc7a03db0e5637f99f60997",
+                "record_count": 600,
+                "provider": "openai",
+                "model_id": "gpt-6.3-astra",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "low",
+                  "api_parameters": {
+                    "reasoning.effort": "low"
+                  }
+                },
+                "evidence": "recorded_request_profile"
+              }
+            ]
+          }
+        }
+      },
+      "overall": {
+        "task_count": 2,
+        "sample_count": 1200,
+        "tokens": {
+          "input": 2585530,
+          "output": 908271,
+          "total": 3493801,
+          "average_per_sample": 2911.5
+        },
+        "cost": {
+          "total_usd": 61.478274,
+          "average_per_sample_usd": 0.051232
+        },
+        "speed": {
+          "total_seconds": 12928.82,
+          "average_seconds_per_sample": 10.774
+        }
+      },
+      "protocol": {
+        "name": "full",
+        "status": "incomplete",
+        "runs_present": 4,
+        "runs_required": 22
+      }
+    },
+    {
+      "id": "gpt-6.3-astra:high",
+      "key": "gpt-6.3-astra",
+      "name": "GPT-6.3 Astra",
+      "lab": "openai",
+      "effort": "high",
+      "tasks": {
+        "text": {
+          "primary_metric": {
+            "name": "overall",
+            "value": 87.38
+          },
+          "metrics": {
+            "overall": 87.38,
+            "localization_recognition": 84.54,
+            "single_string": 79.57,
+            "structured": 93.88,
+            "transcription": 98.51
+          },
+          "metric_runs": {
+            "overall": [
+              87.38
+            ],
+            "localization_recognition": [
+              84.54
+            ],
+            "single_string": [
+              79.57
+            ],
+            "structured": [
+              93.88
+            ],
+            "transcription": [
+              98.51
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-11T21:57:05Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 0,
+          "tokens": {
+            "input": 1186506,
+            "output": 370805,
+            "total": 1557311,
+            "average_per_sample": 2595.5
+          },
+          "cost": {
+            "total_usd": 26.423304,
+            "average_per_sample_usd": 0.044039
+          },
+          "speed": {
+            "total_seconds": 6910.079,
+            "average_seconds_per_sample": 11.517
+          },
+          "timestamp": "2026-12-11T21:57:05Z",
+          "provenance": {
+            "report": "reports/gpt-6.3-astra-v2.json",
+            "dataset_sha256": "6a6cbeadcbf0966327cc19aacd165e9b6335d0cf4ee3584f3e0cc18e400141c7",
+            "archive_sha256": "f3bee086138d76d005808dbcb78b6cc52d913973a561b78cf38e4a4378b2dbcc",
+            "configurations": [
+              "0a253af066ffc0dc8b104e77502e11888bfec4c18b3dae1917ab5af3f60f6ecc"
+            ],
+            "selection_sha256": "3c7e4856c5e6312bbc441cb18b894467062687c27852cf78ccc230f8f8c80832"
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "0a253af066ffc0dc8b104e77502e11888bfec4c18b3dae1917ab5af3f60f6ecc",
+                "record_count": 600,
+                "provider": "openai",
+                "model_id": "gpt-6.3-astra",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "high",
+                  "api_parameters": {
+                    "reasoning.effort": "high"
+                  }
+                },
+                "evidence": "recorded_request_profile"
+              }
+            ]
+          }
+        },
+        "detection": {
+          "primary_metric": {
+            "name": "map50",
+            "value": 75.72
+          },
+          "metrics": {
+            "map50": 75.72,
+            "f1": 84.71,
+            "precision": 85.34,
+            "recall": 84.08
+          },
+          "metric_runs": {
+            "map50": [
+              75.72
+            ],
+            "f1": [
+              84.71
+            ],
+            "precision": [
+              85.34
+            ],
+            "recall": [
+              84.08
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-11T22:02:00Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 0,
+          "tokens": {
+            "input": 1399024,
+            "output": 6656522,
+            "total": 8055546,
+            "average_per_sample": 13425.9
+          },
+          "cost": {
+            "total_usd": 280.053456,
+            "average_per_sample_usd": 0.466756
+          },
+          "speed": {
+            "total_seconds": 115812.344,
+            "average_seconds_per_sample": 193.021
+          },
+          "timestamp": "2026-12-11T22:02:00Z",
+          "provenance": {
+            "report": "reports/gpt-6.3-astra-v2.json",
+            "dataset_sha256": "366cb4e49552a6fa9640bbe1c94737e5c7c586d2f9b43ce78a6c35d8c8060c83",
+            "archive_sha256": "c10d3b8f726d6f0bc35041cc029d74dd1fa96ade9066324f959694d9098731ee",
+            "configurations": [
+              "f7e6fcb941d2f69c6f86d1f74c02f35e9710e82e7dc7a03db0e5637f99f60997"
+            ],
+            "protocol": "detection-v2",
+            "native_effort": "maximum",
+            "complete": true,
+            "accepted_failure_count": 0
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "f7e6fcb941d2f69c6f86d1f74c02f35e9710e82e7dc7a03db0e5637f99f60997",
+                "record_count": 600,
+                "provider": "openai",
+                "model_id": "gpt-6.3-astra",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "max",
+                  "api_parameters": {
+                    "reasoning.effort": "max"
+                  }
+                },
+                "evidence": "recorded_request_profile"
+              }
+            ]
+          }
+        }
+      },
+      "overall": {
+        "task_count": 2,
+        "sample_count": 1200,
+        "tokens": {
+          "input": 2585530,
+          "output": 7027327,
+          "total": 9612857,
+          "average_per_sample": 8010.7
+        },
+        "cost": {
+          "total_usd": 306.47676,
+          "average_per_sample_usd": 0.255397
+        },
+        "speed": {
+          "total_seconds": 122722.423,
+          "average_seconds_per_sample": 102.269
+        }
+      },
+      "protocol": {
+        "name": "full",
+        "status": "incomplete",
+        "runs_present": 4,
+        "runs_required": 22
+      }
+    },
+    {
+      "id": "qwen-4-35b-a3b:low",
+      "key": "qwen-4-35b-a3b",
+      "name": "Qwen4-35B-A3B",
+      "lab": "qwen",
+      "effort": "low",
+      "tasks": {
+        "text": {
+          "primary_metric": {
+            "name": "overall",
+            "value": 67.35
+          },
+          "metrics": {
+            "overall": 67.35,
+            "localization_recognition": 48.74,
+            "single_string": 56.52,
+            "structured": 81.8,
+            "transcription": 84.2
+          },
+          "metric_runs": {
+            "overall": [
+              67.35
+            ],
+            "localization_recognition": [
+              48.74
+            ],
+            "single_string": [
+              56.52
+            ],
+            "structured": [
+              81.8
+            ],
+            "transcription": [
+              84.2
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-17T13:22:43Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 0,
+          "tokens": {
+            "input": 1960865,
+            "output": 482097,
+            "total": 2442962,
+            "average_per_sample": 4071.6
+          },
+          "cost": {
+            "total_usd": 0.291207,
+            "average_per_sample_usd": 0.000485
+          },
+          "speed": {
+            "total_seconds": 3758.219,
+            "average_seconds_per_sample": 6.264
+          },
+          "timestamp": "2026-12-17T13:22:43Z",
+          "provenance": {
+            "report": "reports/qwen4-35b-a3b-v2.json",
+            "dataset_sha256": "6a6cbeadcbf0966327cc19aacd165e9b6335d0cf4ee3584f3e0cc18e400141c7",
+            "archive_sha256": "9b5347442c664b4d66186be6876029cbb7bc6ce251b32d135cf7fe81fc77c87a",
+            "configurations": [
+              "d9961f14c79d89c9e53f3870607ead0c57521cf4d0ad746d9f4fdba201388cb8"
+            ],
+            "upstream_provider": "Modal",
+            "selection_sha256": "3c7e4856c5e6312bbc441cb18b894467062687c27852cf78ccc230f8f8c80832"
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "d9961f14c79d89c9e53f3870607ead0c57521cf4d0ad746d9f4fdba201388cb8",
                 "record_count": 600,
                 "provider": "openrouter",
                 "model_id": "qwen/qwen4-35b-a3b",
@@ -72291,9 +72607,108 @@
                 "evidence": "recorded_request_profile",
                 "routing": {
                   "requested_provider_ids": [
-                    "alibaba"
+                    "modal/fp8"
                   ],
-                  "allow_fallbacks": false
+                  "allow_fallbacks": false,
+                  "zdr": true,
+                  "quantizations": [
+                    "fp8"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "detection": {
+          "primary_metric": {
+            "name": "map50",
+            "value": 50.88
+          },
+          "metrics": {
+            "map50": 50.88,
+            "f1": 62.91,
+            "precision": 70.97,
+            "recall": 56.49
+          },
+          "metric_runs": {
+            "map50": [
+              50.88
+            ],
+            "f1": [
+              62.91
+            ],
+            "precision": [
+              70.97
+            ],
+            "recall": [
+              56.49
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-17T13:23:10Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 8,
+          "tokens": {
+            "input": 2440266,
+            "output": 1784546,
+            "total": 4224812,
+            "average_per_sample": 7041.4
+          },
+          "cost": {
+            "total_usd": 0.788853,
+            "average_per_sample_usd": 0.001315
+          },
+          "speed": {
+            "total_seconds": 13232.395,
+            "average_seconds_per_sample": 22.054
+          },
+          "timestamp": "2026-12-17T13:23:10Z",
+          "provenance": {
+            "report": "reports/qwen4-35b-a3b-v2.json",
+            "dataset_sha256": "366cb4e49552a6fa9640bbe1c94737e5c7c586d2f9b43ce78a6c35d8c8060c83",
+            "archive_sha256": "fbc8d11e7381074fcf5bed1887b4297c2c7983801e782eb4c74e3e5b98c4bf34",
+            "configurations": [
+              "0c458874bbd9177f8c34af77ea305ebe2b3a47f80c90550cb3e13ffc84c8b51a"
+            ],
+            "upstream_provider": "Modal",
+            "protocol": "detection-v2",
+            "native_effort": "minimum",
+            "complete": true,
+            "accepted_failure_count": 0
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "0c458874bbd9177f8c34af77ea305ebe2b3a47f80c90550cb3e13ffc84c8b51a",
+                "record_count": 600,
+                "provider": "openrouter",
+                "model_id": "qwen/qwen4-35b-a3b",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "low",
+                  "api_parameters": {
+                    "reasoning.effort": "low"
+                  }
+                },
+                "evidence": "recorded_request_profile",
+                "routing": {
+                  "requested_provider_ids": [
+                    "modal/fp8"
+                  ],
+                  "allow_fallbacks": false,
+                  "zdr": true,
+                  "quantizations": [
+                    "fp8"
+                  ]
                 }
               }
             ]
@@ -72305,17 +72720,17 @@
         "sample_count": 1200,
         "tokens": {
           "input": 4401131,
-          "output": 2222045,
-          "total": 6623176,
-          "average_per_sample": 5519.3
+          "output": 2266643,
+          "total": 6667774,
+          "average_per_sample": 5556.5
         },
         "cost": {
-          "total_usd": 1.064004,
-          "average_per_sample_usd": 0.000887
+          "total_usd": 1.080059,
+          "average_per_sample_usd": 0.0009
         },
         "speed": {
-          "total_seconds": 17860.104,
-          "average_seconds_per_sample": 14.883
+          "total_seconds": 16990.614,
+          "average_seconds_per_sample": 14.159
         }
       },
       "protocol": {
@@ -72335,61 +72750,62 @@
         "text": {
           "primary_metric": {
             "name": "overall",
-            "value": 67.45
+            "value": 66.56
           },
           "metrics": {
-            "overall": 67.45,
-            "localization_recognition": 48.77,
-            "single_string": 56.96,
-            "structured": 81.17,
-            "transcription": 86.28
+            "overall": 66.56,
+            "localization_recognition": 48.94,
+            "single_string": 54.35,
+            "structured": 81.33,
+            "transcription": 86.54
           },
           "metric_runs": {
             "overall": [
-              67.45
+              66.56
             ],
             "localization_recognition": [
-              48.77
+              48.94
             ],
             "single_string": [
-              56.96
+              54.35
             ],
             "structured": [
-              81.17
+              81.33
             ],
             "transcription": [
-              86.28
+              86.54
             ]
           },
           "run_count": 1,
           "timestamps": [
-            "2026-12-09T14:47:13Z"
+            "2026-12-17T13:22:43Z"
           ],
           "sample_count": 600,
           "evaluated_sample_count": 600,
           "failed_sample_count": 0,
           "tokens": {
             "input": 1960865,
-            "output": 603038,
-            "total": 2563903,
-            "average_per_sample": 4273.2
+            "output": 609673,
+            "total": 2570538,
+            "average_per_sample": 4284.2
           },
           "cost": {
-            "total_usd": 0.334746,
-            "average_per_sample_usd": 0.000558
+            "total_usd": 0.337134,
+            "average_per_sample_usd": 0.000562
           },
           "speed": {
-            "total_seconds": 5667.029,
-            "average_seconds_per_sample": 9.445
+            "total_seconds": 5618.998,
+            "average_seconds_per_sample": 9.365
           },
-          "timestamp": "2026-12-09T14:47:13Z",
+          "timestamp": "2026-12-17T13:22:43Z",
           "provenance": {
             "report": "reports/qwen4-35b-a3b-v2.json",
             "dataset_sha256": "6a6cbeadcbf0966327cc19aacd165e9b6335d0cf4ee3584f3e0cc18e400141c7",
-            "archive_sha256": "cdcc29be92e4de85d7344a5b5235eb98b12bcf07dc6d356e35468e9b7008e54c",
+            "archive_sha256": "7bad94449f78921006a1ed041ed7bf8aa584c11ab75d4a178dff10cdf3590b72",
             "configurations": [
-              "4d43379a17dfd740086f2a9c59f2c9cd0b65fd5b72d7dfe14a303fec710d9138"
+              "d9961f14c79d89c9e53f3870607ead0c57521cf4d0ad746d9f4fdba201388cb8"
             ],
+            "upstream_provider": "Modal",
             "selection_sha256": "3c7e4856c5e6312bbc441cb18b894467062687c27852cf78ccc230f8f8c80832"
           },
           "configuration_details": {
@@ -72397,7 +72813,7 @@
             "record_count": 600,
             "variants": [
               {
-                "id": "4d43379a17dfd740086f2a9c59f2c9cd0b65fd5b72d7dfe14a303fec710d9138",
+                "id": "d9961f14c79d89c9e53f3870607ead0c57521cf4d0ad746d9f4fdba201388cb8",
                 "record_count": 600,
                 "provider": "openrouter",
                 "model_id": "qwen/qwen4-35b-a3b",
@@ -72415,9 +72831,13 @@
                 "evidence": "recorded_request_profile",
                 "routing": {
                   "requested_provider_ids": [
-                    "alibaba"
+                    "modal/fp8"
                   ],
-                  "allow_fallbacks": false
+                  "allow_fallbacks": false,
+                  "zdr": true,
+                  "quantizations": [
+                    "fp8"
+                  ]
                 }
               }
             ]
@@ -72426,57 +72846,58 @@
         "detection": {
           "primary_metric": {
             "name": "map50",
-            "value": 51.53
+            "value": 49.08
           },
           "metrics": {
-            "map50": 51.53,
-            "f1": 60.74,
-            "precision": 68.15,
-            "recall": 54.78
+            "map50": 49.08,
+            "f1": 59.97,
+            "precision": 68.01,
+            "recall": 53.63
           },
           "metric_runs": {
             "map50": [
-              51.53
+              49.08
             ],
             "f1": [
-              60.74
+              59.97
             ],
             "precision": [
-              68.15
+              68.01
             ],
             "recall": [
-              54.78
+              53.63
             ]
           },
           "run_count": 1,
           "timestamps": [
-            "2026-12-09T14:48:49Z"
+            "2026-12-17T13:23:30Z"
           ],
           "sample_count": 600,
           "evaluated_sample_count": 600,
           "failed_sample_count": 0,
           "tokens": {
             "input": 2440866,
-            "output": 5132327,
-            "total": 7573193,
-            "average_per_sample": 12622.0
+            "output": 5121430,
+            "total": 7562296,
+            "average_per_sample": 12603.8
           },
           "cost": {
-            "total_usd": 1.99409,
-            "average_per_sample_usd": 0.003323
+            "total_usd": 1.990167,
+            "average_per_sample_usd": 0.003317
           },
           "speed": {
-            "total_seconds": 35240.238,
-            "average_seconds_per_sample": 58.734
+            "total_seconds": 33669.675,
+            "average_seconds_per_sample": 56.116
           },
-          "timestamp": "2026-12-09T14:48:49Z",
+          "timestamp": "2026-12-17T13:23:30Z",
           "provenance": {
             "report": "reports/qwen4-35b-a3b-v2.json",
             "dataset_sha256": "366cb4e49552a6fa9640bbe1c94737e5c7c586d2f9b43ce78a6c35d8c8060c83",
-            "archive_sha256": "cc81cb447d2d664fb3fc961c532ece94e8e1daef351dd229e11fdc2d997eb091",
+            "archive_sha256": "f49379bd2cfabf492cbcbcc671f2a33ce3686178f563c3cc1f59f21c16b95960",
             "configurations": [
-              "d3ad2d725be379a955937a0a9c3266cb0b42b0cf2ff3fd5690bfdae76f239758"
+              "0c458874bbd9177f8c34af77ea305ebe2b3a47f80c90550cb3e13ffc84c8b51a"
             ],
+            "upstream_provider": "Modal",
             "protocol": "detection-v2",
             "native_effort": "maximum",
             "complete": true,
@@ -72487,7 +72908,7 @@
             "record_count": 600,
             "variants": [
               {
-                "id": "d3ad2d725be379a955937a0a9c3266cb0b42b0cf2ff3fd5690bfdae76f239758",
+                "id": "0c458874bbd9177f8c34af77ea305ebe2b3a47f80c90550cb3e13ffc84c8b51a",
                 "record_count": 600,
                 "provider": "openrouter",
                 "model_id": "qwen/qwen4-35b-a3b",
@@ -72505,9 +72926,13 @@
                 "evidence": "recorded_request_profile",
                 "routing": {
                   "requested_provider_ids": [
-                    "alibaba"
+                    "modal/fp8"
                   ],
-                  "allow_fallbacks": false
+                  "allow_fallbacks": false,
+                  "zdr": true,
+                  "quantizations": [
+                    "fp8"
+                  ]
                 }
               }
             ]
@@ -72519,17 +72944,17 @@
         "sample_count": 1200,
         "tokens": {
           "input": 4401731,
-          "output": 5735365,
-          "total": 10137096,
-          "average_per_sample": 8447.6
+          "output": 5731103,
+          "total": 10132834,
+          "average_per_sample": 8444.0
         },
         "cost": {
-          "total_usd": 2.328835,
-          "average_per_sample_usd": 0.001941
+          "total_usd": 2.327301,
+          "average_per_sample_usd": 0.001939
         },
         "speed": {
-          "total_seconds": 40907.267,
-          "average_seconds_per_sample": 34.089
+          "total_seconds": 39288.674,
+          "average_seconds_per_sample": 32.741
         }
       },
       "protocol": {

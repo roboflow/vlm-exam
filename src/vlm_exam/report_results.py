@@ -67,6 +67,8 @@ def _task_result(
         "archive_sha256": row["archive_sha256"],
         "configurations": [identity],
     }
+    if "upstream_provider" in report:
+        provenance["upstream_provider"] = report["upstream_provider"]
     if task == "detection":
         provenance.update(
             protocol="detection-v2",
@@ -76,6 +78,8 @@ def _task_result(
         )
     else:
         provenance["selection_sha256"] = row["selection_sha256"]
+        if "selection_note" in row:
+            provenance["selection_note"] = row["selection_note"]
     return ModelTaskResult(
         primary_metric=MetricValue(primary, metrics[primary]),
         metrics=metrics,

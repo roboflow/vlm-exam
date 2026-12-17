@@ -15,7 +15,9 @@ models:
         options:
           max_tokens: 128000
           provider: &qwen4_35b_routing
-            only: [alibaba]
+            only: ["modal/fp8"]
+            zdr: true
+            quantizations: [fp8]
             allow_fallbacks: false
             require_parameters: true
           reasoning:
@@ -26,6 +28,9 @@ models:
       wire: *qwen4_35b_wire
       format: *qwen4_35b_format
       routing: *qwen4_35b_routing
+      routing_exception:
+        reason: "This benchmark requires ZDR. The native Alibaba endpoint was absent from the OpenRouter ZDR list for qwen/qwen4-35b-a3b."
+        evidence: "2026-12-17 GET https://openrouter.ai/api/v1/models/qwen/qwen4-35b-a3b/endpoints vs https://openrouter.ai/api/v1/endpoints/zdr — alibaba listed only in the model catalog, modal/fp8 listed in both. Recheck before running."
       minimum: low
       maximum: xhigh
       max_output_tokens: 128000

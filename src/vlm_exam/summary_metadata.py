@@ -89,6 +89,7 @@ def profile_details(profile: dict[str, Any], arm: str) -> dict[str, Any]:
         result["routing"] = {
             "requested_provider_ids": routing.get("only"),
             "allow_fallbacks": routing.get("allow_fallbacks"),
+            **{key: routing[key] for key in ("zdr", "quantizations") if key in routing},
         }
     return result
 

@@ -12,8 +12,10 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import hashlib
 import json
 from pathlib import Path
+from statistics import mean
 
 import pytest
 
@@ -33,7 +35,10 @@ MODEL = "qwen-4-35b-a3b"
     ("lane", "arm", "detection_effort"),
     [("low", "minimum", "low"), ("high", "maximum", "xhigh")],
 )
-def test_qwen4_35b_run_and_export_profiles(lane, arm, detection_effort):
+def test_qwen4_35b_run_and_export_profiles(
+    lane: str, arm: str, detection_effort: str
+) -> None:
+    """Verify that both tasks use the same pinned Modal profile and report."""
     model = load_config(ROOT / "src/vlm_exam/configs/qwen4-35b-a3b.yaml").models[MODEL]
     detection = model.detection_v2
     validate_request_profile(detection, arm)
@@ -44,7 +49,9 @@ def test_qwen4_35b_run_and_export_profiles(lane, arm, detection_effort):
         options["provider"]
         == detection["routing"]
         == {
-            "only": ["alibaba"],
+            "only": ["modal/fp8"],
+            "zdr": True,
+            "quantizations": ["fp8"],
             "allow_fallbacks": False,
             "require_parameters": True,
         }
@@ -59,6 +66,12 @@ def test_qwen4_35b_run_and_export_profiles(lane, arm, detection_effort):
     assert model.provider_model_id == detection["wire"] == "qwen/qwen4-35b-a3b"
 
     report = json.loads((ROOT / "reports/qwen4-35b-a3b-v2.json").read_text())
+    assert report["routing"] == options["provider"]
+    assert report["upstream_provider"] == "Modal"
+    digest = hashlib.sha256(
+        json.dumps(detection, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
+    assert report["arms"][lane]["detection"]["configuration_sha256"] == digest
     assert report["arms"][lane]["text"]["configuration_sha256"] == inference_hash(model)
     summary = with_report_results(
         BenchmarkSummary(None, (), [], []), ROOT / "results", lane, {MODEL}, {}
@@ -69,5 +82,53 @@ def test_qwen4_35b_run_and_export_profiles(lane, arm, detection_effort):
         assert run.evaluated_sample_count == run.sample_count == 600
         (variant,) = run.configuration_details["variants"]
         assert variant["reasoning"]["value"] == native
-        assert variant["routing"]["requested_provider_ids"] == ["alibaba"]
+        assert variant["routing"]["requested_provider_ids"] == ["modal/fp8"]
+        assert variant["routing"]["allow_fallbacks"] is False
+        assert variant["routing"]["zdr"] is True
+        assert variant["routing"]["quantizations"] == ["fp8"]
+        assert run.provenance["upstream_provider"] == "Modal"
+        source = report["arms"][lane][task]
+        assert run.provenance["archive_sha256"] == source["archive_sha256"]
+        assert run.metrics == pytest.approx(
+            {key: value * 100 for key, value in source["metrics"].items()}
+        )
         assert variant["model_id"] == model.provider_model_id
+
+
+def test_qwen4_35b_reference_is_separate() -> None:
+    """Keep Alibaba as a same-sample reference outside the leaderboard index."""
+    reports = ROOT / "reports"
+    reference = json.loads(
+        (reports / "reference/qwen4-35b-a3b-alibaba-v2.json").read_text()
+    )
+    assert reference["upstream_provider"] == "Alibaba"
+    index = json.loads((reports / "leaderboard.json").read_text())
+    (entry,) = [row for row in index if row["key"] == MODEL]
+    assert entry["report"] == "qwen4-35b-a3b-v2.json"
+    report = json.loads((reports / entry["report"]).read_text())
+    for lane in ("low", "high"):
+        for task in ("text", "detection"):
+            source = report["arms"][lane][task]
+            other = reference["arms"][lane][task]
+            assert source["responses"] == other["responses"] == 600
+            assert source["dataset_sha256"] == other["dataset_sha256"]
+            assert source["native_effort"] == other["native_effort"]
+            assert source["archive_sha256"] != other["archive_sha256"]
+            assert entry["lanes"][lane][task]["timestamp"] == source["timestamp"]
+        text = report["arms"][lane]["text"]
+        assert (
+            text["selection_sha256"]
+            == reference["arms"][lane]["text"]["selection_sha256"]
+        )
+        subsets = text["subsets"].values()
+        assert sum(s["pairs"] for s in subsets) == 600
+        assert text["metrics"]["overall"] == pytest.approx(
+            sum(s["pairs"] * s["score"] for s in subsets) / 600
+        )
+        detection = report["arms"][lane]["detection"]
+        groups = detection["subsets"].values()
+        assert len(groups) == 120
+        assert all(g["images"] == 5 and not g["missing"] for g in groups)
+        assert detection["metrics"]["map50"] == pytest.approx(
+            mean(g["map50"] for g in groups)
+        )

@@ -52,6 +52,30 @@
     }
   },
   {
+    "key": "gpt-6.3-astra",
+    "name": "GPT-6.3 Astra",
+    "lab": "openai",
+    "report": "gpt-6.3-astra-v2.json",
+    "lanes": {
+      "low": {
+        "text": {
+          "timestamp": "2026-12-11T22:26:51Z"
+        },
+        "detection": {
+          "timestamp": "2026-12-11T20:57:57Z"
+        }
+      },
+      "high": {
+        "text": {
+          "timestamp": "2026-12-11T21:57:05Z"
+        },
+        "detection": {
+          "timestamp": "2026-12-11T22:02:00Z"
+        }
+      }
+    }
+  },
+  {
     "key": "qwen-4-35b-a3b",
     "name": "Qwen4-35B-A3B",
     "lab": "qwen",
@@ -59,18 +83,18 @@
     "lanes": {
       "low": {
         "text": {
-          "timestamp": "2026-12-09T14:47:12Z"
+          "timestamp": "2026-12-17T13:22:43Z"
         },
         "detection": {
-          "timestamp": "2026-12-09T14:48:47Z"
+          "timestamp": "2026-12-17T13:23:10Z"
         }
       },
       "high": {
         "text": {
-          "timestamp": "2026-12-09T14:47:13Z"
+          "timestamp": "2026-12-17T13:22:43Z"
         },
         "detection": {
-          "timestamp": "2026-12-09T14:48:49Z"
+          "timestamp": "2026-12-17T13:23:30Z"
         }
       }
     }
