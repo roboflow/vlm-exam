@@ -74,5 +74,29 @@
         }
       }
     }
+  },
+  {
+    "key": "qwen-4-35b-a3b",
+    "name": "Qwen4-35B-A3B",
+    "lab": "qwen",
+    "report": "qwen4-35b-a3b-v2.json",
+    "lanes": {
+      "low": {
+        "text": {
+          "timestamp": "2026-12-17T13:22:43Z"
+        },
+        "detection": {
+          "timestamp": "2026-12-17T13:23:10Z"
+        }
+      },
+      "high": {
+        "text": {
+          "timestamp": "2026-12-17T13:22:43Z"
+        },
+        "detection": {
+          "timestamp": "2026-12-17T13:23:30Z"
+        }
+      }
+    }
   }
 ]

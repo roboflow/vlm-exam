@@ -524,6 +524,33 @@ Standalone `--profile` remains a single-model override. Configuration and public
 `AGENTS.md`. Versioned results and audit records live in `datasets/detection/v2/`
 and `results/detection/v2/`.
 
+### Qwen4-35B-A3B
+
+The leaderboard uses the [Modal FP8 results](reports/qwen4-35b-a3b-v2.json).
+The [Alibaba Cloud results](reports/reference/qwen4-35b-a3b-alibaba-v2.json)
+are a separate reference run on the same samples. Only the Modal report is
+indexed in `reports/leaderboard.json`.
+
+The profile pins OpenRouter to `modal/fp8`, requires zero data retention
+(ZDR), disables provider fallbacks and requests 128,000
+completion tokens, including reasoning. RF-OCRv2 uses native `low` and `high`.
+RF-ODv2 uses native `low` and `xhigh`, matching the Qwen4-Max comparison.
+Each task and effort covers 600 cases. The detection Low score includes
+eight responses with invalid JSON.
+
+Before running, verify that [OpenRouter lists the endpoint for ZDR](https://openrouter.ai/api/v1/endpoints/zdr).
+Set `OPENROUTER_API_KEY` and run the following from the repository root with
+the RF-OCRv2 snapshot in `data/text/train` and RF-ODv2 images in `data/detection/v2`.
+
+```bash
+profile=src/vlm_exam/configs/qwen4-35b-a3b.yaml
+vlm-exam text-benchmark --models qwen-4-35b-a3b --config "$profile" --output-directory working-runs/qwen4-35b-a3b/text
+vlm-exam run --task detection --models qwen-4-35b-a3b --config "$profile" --effort low
+vlm-exam run --task detection --models qwen-4-35b-a3b --config "$profile" --effort high
+```
+
+### Muse Ember 1.1
+
 For Muse Ember 1.1, select the endpoint before starting RF-OCRv2 or RF-ODv2.
 Pass one of these files to `--config` on `run`, `text-benchmark`, or `benchmark`.
 

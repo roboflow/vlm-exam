@@ -1,0 +1,39 @@
+labs:
+  qwen:
+    name: Qwen
+    color: "#8A3FFC"
+    logo_url: https://unpkg.com/@lobehub/icons-static-svg@1.91.0/icons/qwen-color.svg
+
+models:
+  qwen-4-35b-a3b:
+    name: Qwen4-35B-A3B
+    lab: qwen
+    detection_coordinate_format: &qwen4_35b_format xyxy_normalized_0_to_1000
+    routes:
+      - provider: openrouter
+        provider_model_id: &qwen4_35b_wire qwen/qwen4-35b-a3b
+        options:
+          max_tokens: 128000
+          provider: &qwen4_35b_routing
+            only: ["modal/fp8"]
+            zdr: true
+            quantizations: [fp8]
+            allow_fallbacks: false
+            require_parameters: true
+          reasoning:
+            low: {effort: low}
+            high: {effort: high}
+    detection_v2:
+      provider: openrouter
+      wire: *qwen4_35b_wire
+      format: *qwen4_35b_format
+      routing: *qwen4_35b_routing
+      routing_exception:
+        reason: "This benchmark requires ZDR. The native Alibaba endpoint was absent from the OpenRouter ZDR list for qwen/qwen4-35b-a3b."
+        evidence: "2026-12-17 GET https://openrouter.ai/api/v1/models/qwen/qwen4-35b-a3b/endpoints vs https://openrouter.ai/api/v1/endpoints/zdr — alibaba listed only in the model catalog, modal/fp8 listed in both. Recheck before running."
+      minimum: low
+      maximum: xhigh
+      max_output_tokens: 128000
+    pricing:
+      input_per_million_tokens: 0.06
+      output_per_million_tokens: 0.36

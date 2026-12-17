@@ -57,6 +57,7 @@ def _task_result(
             "wire": report["model"],
             "max_output_tokens": report["max_completion_tokens"],
             effort: row.get("native_effort") or report["reasoning_effort"][effort],
+            "routing": report.get("routing"),
         },
         effort,
     )
@@ -66,6 +67,8 @@ def _task_result(
         "archive_sha256": row["archive_sha256"],
         "configurations": [identity],
     }
+    if "upstream_provider" in report:
+        provenance["upstream_provider"] = report["upstream_provider"]
     if task == "detection":
         provenance.update(
             protocol="detection-v2",

@@ -8202,7 +8202,7 @@
       }
     }
   },
-  "generated_at": "2026-12-11T22:26:51Z",
+  "generated_at": "2026-12-17T13:23:30Z",
   "overview_tasks": [
     "text",
     "counting",
@@ -72507,6 +72507,454 @@
         "speed": {
           "total_seconds": 122722.423,
           "average_seconds_per_sample": 102.269
+        }
+      },
+      "protocol": {
+        "name": "full",
+        "status": "incomplete",
+        "runs_present": 4,
+        "runs_required": 22
+      }
+    },
+    {
+      "id": "qwen-4-35b-a3b:low",
+      "key": "qwen-4-35b-a3b",
+      "name": "Qwen4-35B-A3B",
+      "lab": "qwen",
+      "effort": "low",
+      "tasks": {
+        "text": {
+          "primary_metric": {
+            "name": "overall",
+            "value": 67.35
+          },
+          "metrics": {
+            "overall": 67.35,
+            "localization_recognition": 48.74,
+            "single_string": 56.52,
+            "structured": 81.8,
+            "transcription": 84.2
+          },
+          "metric_runs": {
+            "overall": [
+              67.35
+            ],
+            "localization_recognition": [
+              48.74
+            ],
+            "single_string": [
+              56.52
+            ],
+            "structured": [
+              81.8
+            ],
+            "transcription": [
+              84.2
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-17T13:22:43Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 0,
+          "tokens": {
+            "input": 1960865,
+            "output": 482097,
+            "total": 2442962,
+            "average_per_sample": 4071.6
+          },
+          "cost": {
+            "total_usd": 0.291207,
+            "average_per_sample_usd": 0.000485
+          },
+          "speed": {
+            "total_seconds": 3758.219,
+            "average_seconds_per_sample": 6.264
+          },
+          "timestamp": "2026-12-17T13:22:43Z",
+          "provenance": {
+            "report": "reports/qwen4-35b-a3b-v2.json",
+            "dataset_sha256": "6a6cbeadcbf0966327cc19aacd165e9b6335d0cf4ee3584f3e0cc18e400141c7",
+            "archive_sha256": "9b5347442c664b4d66186be6876029cbb7bc6ce251b32d135cf7fe81fc77c87a",
+            "configurations": [
+              "d9961f14c79d89c9e53f3870607ead0c57521cf4d0ad746d9f4fdba201388cb8"
+            ],
+            "upstream_provider": "Modal",
+            "selection_sha256": "3c7e4856c5e6312bbc441cb18b894467062687c27852cf78ccc230f8f8c80832"
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "d9961f14c79d89c9e53f3870607ead0c57521cf4d0ad746d9f4fdba201388cb8",
+                "record_count": 600,
+                "provider": "openrouter",
+                "model_id": "qwen/qwen4-35b-a3b",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "low",
+                  "api_parameters": {
+                    "reasoning.effort": "low"
+                  }
+                },
+                "evidence": "recorded_request_profile",
+                "routing": {
+                  "requested_provider_ids": [
+                    "modal/fp8"
+                  ],
+                  "allow_fallbacks": false,
+                  "zdr": true,
+                  "quantizations": [
+                    "fp8"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "detection": {
+          "primary_metric": {
+            "name": "map50",
+            "value": 50.88
+          },
+          "metrics": {
+            "map50": 50.88,
+            "f1": 62.91,
+            "precision": 70.97,
+            "recall": 56.49
+          },
+          "metric_runs": {
+            "map50": [
+              50.88
+            ],
+            "f1": [
+              62.91
+            ],
+            "precision": [
+              70.97
+            ],
+            "recall": [
+              56.49
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-17T13:23:10Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 8,
+          "tokens": {
+            "input": 2440266,
+            "output": 1784546,
+            "total": 4224812,
+            "average_per_sample": 7041.4
+          },
+          "cost": {
+            "total_usd": 0.788853,
+            "average_per_sample_usd": 0.001315
+          },
+          "speed": {
+            "total_seconds": 13232.395,
+            "average_seconds_per_sample": 22.054
+          },
+          "timestamp": "2026-12-17T13:23:10Z",
+          "provenance": {
+            "report": "reports/qwen4-35b-a3b-v2.json",
+            "dataset_sha256": "366cb4e49552a6fa9640bbe1c94737e5c7c586d2f9b43ce78a6c35d8c8060c83",
+            "archive_sha256": "fbc8d11e7381074fcf5bed1887b4297c2c7983801e782eb4c74e3e5b98c4bf34",
+            "configurations": [
+              "0c458874bbd9177f8c34af77ea305ebe2b3a47f80c90550cb3e13ffc84c8b51a"
+            ],
+            "upstream_provider": "Modal",
+            "protocol": "detection-v2",
+            "native_effort": "minimum",
+            "complete": true,
+            "accepted_failure_count": 0
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "0c458874bbd9177f8c34af77ea305ebe2b3a47f80c90550cb3e13ffc84c8b51a",
+                "record_count": 600,
+                "provider": "openrouter",
+                "model_id": "qwen/qwen4-35b-a3b",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "low",
+                  "api_parameters": {
+                    "reasoning.effort": "low"
+                  }
+                },
+                "evidence": "recorded_request_profile",
+                "routing": {
+                  "requested_provider_ids": [
+                    "modal/fp8"
+                  ],
+                  "allow_fallbacks": false,
+                  "zdr": true,
+                  "quantizations": [
+                    "fp8"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      "overall": {
+        "task_count": 2,
+        "sample_count": 1200,
+        "tokens": {
+          "input": 4401131,
+          "output": 2266643,
+          "total": 6667774,
+          "average_per_sample": 5556.5
+        },
+        "cost": {
+          "total_usd": 1.080059,
+          "average_per_sample_usd": 0.0009
+        },
+        "speed": {
+          "total_seconds": 16990.614,
+          "average_seconds_per_sample": 14.159
+        }
+      },
+      "protocol": {
+        "name": "full",
+        "status": "incomplete",
+        "runs_present": 4,
+        "runs_required": 22
+      }
+    },
+    {
+      "id": "qwen-4-35b-a3b:high",
+      "key": "qwen-4-35b-a3b",
+      "name": "Qwen4-35B-A3B",
+      "lab": "qwen",
+      "effort": "high",
+      "tasks": {
+        "text": {
+          "primary_metric": {
+            "name": "overall",
+            "value": 66.56
+          },
+          "metrics": {
+            "overall": 66.56,
+            "localization_recognition": 48.94,
+            "single_string": 54.35,
+            "structured": 81.33,
+            "transcription": 86.54
+          },
+          "metric_runs": {
+            "overall": [
+              66.56
+            ],
+            "localization_recognition": [
+              48.94
+            ],
+            "single_string": [
+              54.35
+            ],
+            "structured": [
+              81.33
+            ],
+            "transcription": [
+              86.54
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-17T13:22:43Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 0,
+          "tokens": {
+            "input": 1960865,
+            "output": 609673,
+            "total": 2570538,
+            "average_per_sample": 4284.2
+          },
+          "cost": {
+            "total_usd": 0.337134,
+            "average_per_sample_usd": 0.000562
+          },
+          "speed": {
+            "total_seconds": 5618.998,
+            "average_seconds_per_sample": 9.365
+          },
+          "timestamp": "2026-12-17T13:22:43Z",
+          "provenance": {
+            "report": "reports/qwen4-35b-a3b-v2.json",
+            "dataset_sha256": "6a6cbeadcbf0966327cc19aacd165e9b6335d0cf4ee3584f3e0cc18e400141c7",
+            "archive_sha256": "7bad94449f78921006a1ed041ed7bf8aa584c11ab75d4a178dff10cdf3590b72",
+            "configurations": [
+              "d9961f14c79d89c9e53f3870607ead0c57521cf4d0ad746d9f4fdba201388cb8"
+            ],
+            "upstream_provider": "Modal",
+            "selection_sha256": "3c7e4856c5e6312bbc441cb18b894467062687c27852cf78ccc230f8f8c80832"
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "d9961f14c79d89c9e53f3870607ead0c57521cf4d0ad746d9f4fdba201388cb8",
+                "record_count": 600,
+                "provider": "openrouter",
+                "model_id": "qwen/qwen4-35b-a3b",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "high",
+                  "api_parameters": {
+                    "reasoning.effort": "high"
+                  }
+                },
+                "evidence": "recorded_request_profile",
+                "routing": {
+                  "requested_provider_ids": [
+                    "modal/fp8"
+                  ],
+                  "allow_fallbacks": false,
+                  "zdr": true,
+                  "quantizations": [
+                    "fp8"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "detection": {
+          "primary_metric": {
+            "name": "map50",
+            "value": 49.08
+          },
+          "metrics": {
+            "map50": 49.08,
+            "f1": 59.97,
+            "precision": 68.01,
+            "recall": 53.63
+          },
+          "metric_runs": {
+            "map50": [
+              49.08
+            ],
+            "f1": [
+              59.97
+            ],
+            "precision": [
+              68.01
+            ],
+            "recall": [
+              53.63
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-17T13:23:30Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 0,
+          "tokens": {
+            "input": 2440866,
+            "output": 5121430,
+            "total": 7562296,
+            "average_per_sample": 12603.8
+          },
+          "cost": {
+            "total_usd": 1.990167,
+            "average_per_sample_usd": 0.003317
+          },
+          "speed": {
+            "total_seconds": 33669.675,
+            "average_seconds_per_sample": 56.116
+          },
+          "timestamp": "2026-12-17T13:23:30Z",
+          "provenance": {
+            "report": "reports/qwen4-35b-a3b-v2.json",
+            "dataset_sha256": "366cb4e49552a6fa9640bbe1c94737e5c7c586d2f9b43ce78a6c35d8c8060c83",
+            "archive_sha256": "f49379bd2cfabf492cbcbcc671f2a33ce3686178f563c3cc1f59f21c16b95960",
+            "configurations": [
+              "0c458874bbd9177f8c34af77ea305ebe2b3a47f80c90550cb3e13ffc84c8b51a"
+            ],
+            "upstream_provider": "Modal",
+            "protocol": "detection-v2",
+            "native_effort": "maximum",
+            "complete": true,
+            "accepted_failure_count": 0
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "0c458874bbd9177f8c34af77ea305ebe2b3a47f80c90550cb3e13ffc84c8b51a",
+                "record_count": 600,
+                "provider": "openrouter",
+                "model_id": "qwen/qwen4-35b-a3b",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "xhigh",
+                  "api_parameters": {
+                    "reasoning.effort": "xhigh"
+                  }
+                },
+                "evidence": "recorded_request_profile",
+                "routing": {
+                  "requested_provider_ids": [
+                    "modal/fp8"
+                  ],
+                  "allow_fallbacks": false,
+                  "zdr": true,
+                  "quantizations": [
+                    "fp8"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      "overall": {
+        "task_count": 2,
+        "sample_count": 1200,
+        "tokens": {
+          "input": 4401731,
+          "output": 5731103,
+          "total": 10132834,
+          "average_per_sample": 8444.0
+        },
+        "cost": {
+          "total_usd": 2.327301,
+          "average_per_sample_usd": 0.001939
+        },
+        "speed": {
+          "total_seconds": 39288.674,
+          "average_seconds_per_sample": 32.741
         }
       },
       "protocol": {
