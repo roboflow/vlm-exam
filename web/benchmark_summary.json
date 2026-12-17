@@ -8202,7 +8202,7 @@
       }
     }
   },
-  "generated_at": "2026-12-17T13:23:30Z",
+  "generated_at": "2026-12-17T15:27:56Z",
   "overview_tasks": [
     "text",
     "counting",
@@ -72955,6 +72955,454 @@
         "speed": {
           "total_seconds": 39288.674,
           "average_seconds_per_sample": 32.741
+        }
+      },
+      "protocol": {
+        "name": "full",
+        "status": "incomplete",
+        "runs_present": 4,
+        "runs_required": 22
+      }
+    },
+    {
+      "id": "glm-5.4:low",
+      "key": "glm-5.4",
+      "name": "GLM 5.4",
+      "lab": "zai",
+      "effort": "low",
+      "tasks": {
+        "text": {
+          "primary_metric": {
+            "name": "overall",
+            "value": 52.2
+          },
+          "metrics": {
+            "overall": 52.2,
+            "localization_recognition": 27.12,
+            "single_string": 40.87,
+            "structured": 67.8,
+            "transcription": 77.66
+          },
+          "metric_runs": {
+            "overall": [
+              52.2
+            ],
+            "localization_recognition": [
+              27.12
+            ],
+            "single_string": [
+              40.87
+            ],
+            "structured": [
+              67.8
+            ],
+            "transcription": [
+              77.66
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-17T15:25:56Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 0,
+          "tokens": {
+            "input": 1783496,
+            "output": 498461,
+            "total": 2281957,
+            "average_per_sample": 3803.3
+          },
+          "cost": {
+            "total_usd": 4.690123,
+            "average_per_sample_usd": 0.007817
+          },
+          "speed": {
+            "total_seconds": 11254.362,
+            "average_seconds_per_sample": 18.757
+          },
+          "timestamp": "2026-12-17T15:25:56Z",
+          "provenance": {
+            "report": "reports/glm-5.4-v2.json",
+            "dataset_sha256": "6a6cbeadcbf0966327cc19aacd165e9b6335d0cf4ee3584f3e0cc18e400141c7",
+            "archive_sha256": "95c7c7aa5f78a70e4ea31751322fdf5cc96eeea62256014e3de2e282a98fa9d9",
+            "configurations": [
+              "78f9ae97f0c0a7d5c3d37f135719ac59390975fdacffd341a286f1a3669ded86"
+            ],
+            "upstream_provider": "Nebius",
+            "selection_sha256": "3c7e4856c5e6312bbc441cb18b894467062687c27852cf78ccc230f8f8c80832"
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "78f9ae97f0c0a7d5c3d37f135719ac59390975fdacffd341a286f1a3669ded86",
+                "record_count": 600,
+                "provider": "openrouter",
+                "model_id": "z-ai/glm-5.4",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "low",
+                  "api_parameters": {
+                    "reasoning.effort": "low"
+                  }
+                },
+                "evidence": "recorded_request_profile",
+                "routing": {
+                  "requested_provider_ids": [
+                    "nebius/fp8"
+                  ],
+                  "allow_fallbacks": false,
+                  "zdr": true,
+                  "quantizations": [
+                    "fp8"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "detection": {
+          "primary_metric": {
+            "name": "map50",
+            "value": 15.63
+          },
+          "metrics": {
+            "map50": 15.63,
+            "f1": 15.19,
+            "precision": 21.87,
+            "recall": 11.63
+          },
+          "metric_runs": {
+            "map50": [
+              15.63
+            ],
+            "f1": [
+              15.19
+            ],
+            "precision": [
+              21.87
+            ],
+            "recall": [
+              11.63
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-17T15:27:56Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 54,
+          "tokens": {
+            "input": 2189260,
+            "output": 1497889,
+            "total": 3687149,
+            "average_per_sample": 6145.2
+          },
+          "cost": {
+            "total_usd": 9.655676,
+            "average_per_sample_usd": 0.016093
+          },
+          "speed": {
+            "total_seconds": 26618.719,
+            "average_seconds_per_sample": 44.365
+          },
+          "timestamp": "2026-12-17T15:27:56Z",
+          "provenance": {
+            "report": "reports/glm-5.4-v2.json",
+            "dataset_sha256": "366cb4e49552a6fa9640bbe1c94737e5c7c586d2f9b43ce78a6c35d8c8060c83",
+            "archive_sha256": "cc1bd0090fd4cf5d399c8b80f2c474ef09d1cb85b491e9dde4aef131ac0544e0",
+            "configurations": [
+              "0960d3bd41d5ff537501462bb549e8743c687e2552b23b34ac33f6583a0b1312"
+            ],
+            "upstream_provider": "Nebius",
+            "protocol": "detection-v2",
+            "native_effort": "minimum",
+            "complete": true,
+            "accepted_failure_count": 0
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "0960d3bd41d5ff537501462bb549e8743c687e2552b23b34ac33f6583a0b1312",
+                "record_count": 600,
+                "provider": "openrouter",
+                "model_id": "z-ai/glm-5.4",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "low",
+                  "api_parameters": {
+                    "reasoning.effort": "low"
+                  }
+                },
+                "evidence": "recorded_request_profile",
+                "routing": {
+                  "requested_provider_ids": [
+                    "nebius/fp8"
+                  ],
+                  "allow_fallbacks": false,
+                  "zdr": true,
+                  "quantizations": [
+                    "fp8"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      "overall": {
+        "task_count": 2,
+        "sample_count": 1200,
+        "tokens": {
+          "input": 3972756,
+          "output": 1996350,
+          "total": 5969106,
+          "average_per_sample": 4974.3
+        },
+        "cost": {
+          "total_usd": 14.345798,
+          "average_per_sample_usd": 0.011955
+        },
+        "speed": {
+          "total_seconds": 37873.08,
+          "average_seconds_per_sample": 31.561
+        }
+      },
+      "protocol": {
+        "name": "full",
+        "status": "incomplete",
+        "runs_present": 4,
+        "runs_required": 22
+      }
+    },
+    {
+      "id": "glm-5.4:high",
+      "key": "glm-5.4",
+      "name": "GLM 5.4",
+      "lab": "zai",
+      "effort": "high",
+      "tasks": {
+        "text": {
+          "primary_metric": {
+            "name": "overall",
+            "value": 55.99
+          },
+          "metrics": {
+            "overall": 55.99,
+            "localization_recognition": 35.3,
+            "single_string": 41.3,
+            "structured": 73.33,
+            "transcription": 81.08
+          },
+          "metric_runs": {
+            "overall": [
+              55.99
+            ],
+            "localization_recognition": [
+              35.3
+            ],
+            "single_string": [
+              41.3
+            ],
+            "structured": [
+              73.33
+            ],
+            "transcription": [
+              81.08
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-17T15:25:56Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 0,
+          "tokens": {
+            "input": 1783496,
+            "output": 1068967,
+            "total": 2852463,
+            "average_per_sample": 4754.1
+          },
+          "cost": {
+            "total_usd": 7.200349,
+            "average_per_sample_usd": 0.012001
+          },
+          "speed": {
+            "total_seconds": 21809.84,
+            "average_seconds_per_sample": 36.35
+          },
+          "timestamp": "2026-12-17T15:25:56Z",
+          "provenance": {
+            "report": "reports/glm-5.4-v2.json",
+            "dataset_sha256": "6a6cbeadcbf0966327cc19aacd165e9b6335d0cf4ee3584f3e0cc18e400141c7",
+            "archive_sha256": "f58532badfd5531f3260f0c3a8e808f3e78f90f6d567358266bff3ecb0ed1c76",
+            "configurations": [
+              "78f9ae97f0c0a7d5c3d37f135719ac59390975fdacffd341a286f1a3669ded86"
+            ],
+            "upstream_provider": "Nebius",
+            "selection_sha256": "3c7e4856c5e6312bbc441cb18b894467062687c27852cf78ccc230f8f8c80832"
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "78f9ae97f0c0a7d5c3d37f135719ac59390975fdacffd341a286f1a3669ded86",
+                "record_count": 600,
+                "provider": "openrouter",
+                "model_id": "z-ai/glm-5.4",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "high",
+                  "api_parameters": {
+                    "reasoning.effort": "high"
+                  }
+                },
+                "evidence": "recorded_request_profile",
+                "routing": {
+                  "requested_provider_ids": [
+                    "nebius/fp8"
+                  ],
+                  "allow_fallbacks": false,
+                  "zdr": true,
+                  "quantizations": [
+                    "fp8"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "detection": {
+          "primary_metric": {
+            "name": "map50",
+            "value": 19.95
+          },
+          "metrics": {
+            "map50": 19.95,
+            "f1": 17.55,
+            "precision": 22.55,
+            "recall": 14.37
+          },
+          "metric_runs": {
+            "map50": [
+              19.95
+            ],
+            "f1": [
+              17.55
+            ],
+            "precision": [
+              22.55
+            ],
+            "recall": [
+              14.37
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-17T15:27:13Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 1,
+          "tokens": {
+            "input": 2189260,
+            "output": 2317960,
+            "total": 4507220,
+            "average_per_sample": 7512.0
+          },
+          "cost": {
+            "total_usd": 13.263988,
+            "average_per_sample_usd": 0.022107
+          },
+          "speed": {
+            "total_seconds": 37705.172,
+            "average_seconds_per_sample": 62.842
+          },
+          "timestamp": "2026-12-17T15:27:13Z",
+          "provenance": {
+            "report": "reports/glm-5.4-v2.json",
+            "dataset_sha256": "366cb4e49552a6fa9640bbe1c94737e5c7c586d2f9b43ce78a6c35d8c8060c83",
+            "archive_sha256": "982b6f7d3ea3d750fc5d67d7560836f658d3da6491d4c1f33620cf71b45490d9",
+            "configurations": [
+              "0960d3bd41d5ff537501462bb549e8743c687e2552b23b34ac33f6583a0b1312"
+            ],
+            "upstream_provider": "Nebius",
+            "protocol": "detection-v2",
+            "native_effort": "maximum",
+            "complete": true,
+            "accepted_failure_count": 0
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "0960d3bd41d5ff537501462bb549e8743c687e2552b23b34ac33f6583a0b1312",
+                "record_count": 600,
+                "provider": "openrouter",
+                "model_id": "z-ai/glm-5.4",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "xhigh",
+                  "api_parameters": {
+                    "reasoning.effort": "xhigh"
+                  }
+                },
+                "evidence": "recorded_request_profile",
+                "routing": {
+                  "requested_provider_ids": [
+                    "nebius/fp8"
+                  ],
+                  "allow_fallbacks": false,
+                  "zdr": true,
+                  "quantizations": [
+                    "fp8"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      "overall": {
+        "task_count": 2,
+        "sample_count": 1200,
+        "tokens": {
+          "input": 3972756,
+          "output": 3386927,
+          "total": 7359683,
+          "average_per_sample": 6133.1
+        },
+        "cost": {
+          "total_usd": 20.464337,
+          "average_per_sample_usd": 0.017054
+        },
+        "speed": {
+          "total_seconds": 59515.012,
+          "average_seconds_per_sample": 49.596
         }
       },
       "protocol": {

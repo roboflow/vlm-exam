@@ -98,5 +98,29 @@
         }
       }
     }
+  },
+  {
+    "key": "glm-5.4",
+    "name": "GLM 5.4",
+    "lab": "zai",
+    "report": "glm-5.4-v2.json",
+    "lanes": {
+      "low": {
+        "text": {
+          "timestamp": "2026-12-17T15:25:56Z"
+        },
+        "detection": {
+          "timestamp": "2026-12-17T15:27:56Z"
+        }
+      },
+      "high": {
+        "text": {
+          "timestamp": "2026-12-17T15:25:56Z"
+        },
+        "detection": {
+          "timestamp": "2026-12-17T15:27:13Z"
+        }
+      }
+    }
   }
 ]
