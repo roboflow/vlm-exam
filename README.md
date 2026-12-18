@@ -625,3 +625,21 @@ vlm-exam run --task detection --models gpt-6.3-astra --effort low --config "$con
 
 For High, use `--efforts high` for text and `--effort high` for detection.
 The detection profile maps `high` to native `max`.
+
+### Gemini Helium
+
+The [Helium report](reports/gemini-helium-v2.json) covers 600 RF-OCRv2 pairs
+and 600 RF-ODv2 images at each effort. We measured the early access model
+`gemini-4-helium-eap` on December 18, 2026. The [profile for future runs](src/vlm_exam/configs/gemini-helium.yaml)
+uses the public ID `gemini-helium`. Pass it with `--config` for either task.
+
+| Native effort | RF-OCRv2 overall | RF-ODv2 mAP@50 |
+| --- | ---: | ---: |
+| Low | 80.91% | 60.25% |
+| High | 55.83% | 63.21% |
+
+Both tasks used a 128,000-token output budget including thinking tokens.
+At High, 155 text responses and seven detection responses reached the limit.
+The report lists API finish reasons separately from scoring outcomes.
+We retained all returned responses and retried one request per task at Low
+after a transport error left it without a response.
