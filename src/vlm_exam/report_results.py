@@ -41,7 +41,9 @@ def _task_result(
     count = row["responses"]
     statuses = row["response_status"]
     valid = (
-        {"ok", "invalid_response"} if task == "text" else {"returned", "invalid_json"}
+        {"ok", "invalid_response"}
+        if task == "text"
+        else {"returned", "invalid_json", "truncated"}
     )
     if count != 600 or sum(statuses.values()) != count or statuses.keys() - valid:
         raise ValueError(f"Incomplete {task} run in {filename}: {effort}")

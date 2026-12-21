@@ -98,5 +98,29 @@
         }
       }
     }
+  },
+  {
+    "key": "gemini-helium",
+    "name": "Gemini Helium",
+    "lab": "google",
+    "report": "gemini-helium-v2.json",
+    "lanes": {
+      "low": {
+        "text": {
+          "timestamp": "2026-12-18T14:30:05Z"
+        },
+        "detection": {
+          "timestamp": "2026-12-18T14:30:30Z"
+        }
+      },
+      "high": {
+        "text": {
+          "timestamp": "2026-12-18T14:37:50Z"
+        },
+        "detection": {
+          "timestamp": "2026-12-18T14:31:23Z"
+        }
+      }
+    }
   }
 ]

@@ -8202,7 +8202,7 @@
       }
     }
   },
-  "generated_at": "2026-12-17T13:23:30Z",
+  "generated_at": "2026-12-18T14:37:50Z",
   "overview_tasks": [
     "text",
     "counting",
@@ -72955,6 +72955,411 @@
         "speed": {
           "total_seconds": 39288.674,
           "average_seconds_per_sample": 32.741
+        }
+      },
+      "protocol": {
+        "name": "full",
+        "status": "incomplete",
+        "runs_present": 4,
+        "runs_required": 22
+      }
+    },
+    {
+      "id": "gemini-helium:low",
+      "key": "gemini-helium",
+      "name": "Gemini Helium",
+      "lab": "google",
+      "effort": "low",
+      "tasks": {
+        "text": {
+          "primary_metric": {
+            "name": "overall",
+            "value": 80.91
+          },
+          "metrics": {
+            "overall": 80.91,
+            "localization_recognition": 52.46,
+            "single_string": 79.57,
+            "structured": 89.99,
+            "transcription": 96.54
+          },
+          "metric_runs": {
+            "overall": [
+              80.91
+            ],
+            "localization_recognition": [
+              52.46
+            ],
+            "single_string": [
+              79.57
+            ],
+            "structured": [
+              89.99
+            ],
+            "transcription": [
+              96.54
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-18T14:30:05Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 0,
+          "tokens": {
+            "input": 1561285,
+            "output": 2112487,
+            "total": 3673772,
+            "average_per_sample": 6123.0
+          },
+          "cost": {
+            "total_usd": 18.18558,
+            "average_per_sample_usd": 0.030309
+          },
+          "speed": {
+            "total_seconds": 7517.779,
+            "average_seconds_per_sample": 12.53
+          },
+          "timestamp": "2026-12-18T14:30:05Z",
+          "provenance": {
+            "report": "reports/gemini-helium-v2.json",
+            "dataset_sha256": "6a6cbeadcbf0966327cc19aacd165e9b6335d0cf4ee3584f3e0cc18e400141c7",
+            "archive_sha256": "a503cd41f9bb2c7b67757409e657ea11abebb3c46d696c3f494ecec150008124",
+            "configurations": [
+              "2ad91f03c0b15222a30d0816375952d8f185150dec643f314d76d0cbecaee6c8"
+            ],
+            "selection_sha256": "3c7e4856c5e6312bbc441cb18b894467062687c27852cf78ccc230f8f8c80832",
+            "selection_note": "One transport failure with no model response was retried. The retry replaced the missing response. All returned responses, including invalid outputs, retained their original scores."
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "2ad91f03c0b15222a30d0816375952d8f185150dec643f314d76d0cbecaee6c8",
+                "record_count": 600,
+                "provider": "google",
+                "model_id": "gemini-4-helium-eap",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "low",
+                  "api_parameters": {
+                    "thinking_config.thinking_level": "low"
+                  }
+                },
+                "evidence": "recorded_request_profile"
+              }
+            ]
+          }
+        },
+        "detection": {
+          "primary_metric": {
+            "name": "map50",
+            "value": 60.25
+          },
+          "metrics": {
+            "map50": 60.25,
+            "f1": 59.79,
+            "precision": 84.69,
+            "recall": 46.2
+          },
+          "metric_runs": {
+            "map50": [
+              60.25
+            ],
+            "f1": [
+              59.79
+            ],
+            "precision": [
+              84.69
+            ],
+            "recall": [
+              46.2
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-18T14:30:30Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 3,
+          "tokens": {
+            "input": 740229,
+            "output": 1602938,
+            "total": 2343167,
+            "average_per_sample": 3905.3
+          },
+          "cost": {
+            "total_usd": 13.132378,
+            "average_per_sample_usd": 0.021887
+          },
+          "speed": {
+            "total_seconds": 6862.272,
+            "average_seconds_per_sample": 11.437
+          },
+          "timestamp": "2026-12-18T14:30:30Z",
+          "provenance": {
+            "report": "reports/gemini-helium-v2.json",
+            "dataset_sha256": "366cb4e49552a6fa9640bbe1c94737e5c7c586d2f9b43ce78a6c35d8c8060c83",
+            "archive_sha256": "249a48425acb4a0f3bf7f94d666df27b87f232200cf0b64cd520cfff4823334f",
+            "configurations": [
+              "ececbd22e607101d7907a0ea0263d49b58147ddc63ffa673abd0e7a56921d90b"
+            ],
+            "protocol": "detection-v2",
+            "native_effort": "minimum",
+            "complete": true,
+            "accepted_failure_count": 0
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "ececbd22e607101d7907a0ea0263d49b58147ddc63ffa673abd0e7a56921d90b",
+                "record_count": 600,
+                "provider": "google",
+                "model_id": "gemini-4-helium-eap",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "low",
+                  "api_parameters": {
+                    "thinking_config.thinking_level": "low"
+                  }
+                },
+                "evidence": "recorded_request_profile"
+              }
+            ]
+          }
+        }
+      },
+      "overall": {
+        "task_count": 2,
+        "sample_count": 1200,
+        "tokens": {
+          "input": 2301514,
+          "output": 3715425,
+          "total": 6016939,
+          "average_per_sample": 5014.1
+        },
+        "cost": {
+          "total_usd": 31.317959,
+          "average_per_sample_usd": 0.026098
+        },
+        "speed": {
+          "total_seconds": 14380.052,
+          "average_seconds_per_sample": 11.983
+        }
+      },
+      "protocol": {
+        "name": "full",
+        "status": "incomplete",
+        "runs_present": 4,
+        "runs_required": 22
+      }
+    },
+    {
+      "id": "gemini-helium:high",
+      "key": "gemini-helium",
+      "name": "Gemini Helium",
+      "lab": "google",
+      "effort": "high",
+      "tasks": {
+        "text": {
+          "primary_metric": {
+            "name": "overall",
+            "value": 55.83
+          },
+          "metrics": {
+            "overall": 55.83,
+            "localization_recognition": 37.33,
+            "single_string": 67.39,
+            "structured": 44.18,
+            "transcription": 89.54
+          },
+          "metric_runs": {
+            "overall": [
+              55.83
+            ],
+            "localization_recognition": [
+              37.33
+            ],
+            "single_string": [
+              67.39
+            ],
+            "structured": [
+              44.18
+            ],
+            "transcription": [
+              89.54
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-18T14:37:50Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 0,
+          "tokens": {
+            "input": 11220262,
+            "output": 22301998,
+            "total": 33522260,
+            "average_per_sample": 55870.4
+          },
+          "cost": {
+            "total_usd": 184.095378,
+            "average_per_sample_usd": 0.306826
+          },
+          "speed": {
+            "total_seconds": 65557.938,
+            "average_seconds_per_sample": 109.263
+          },
+          "timestamp": "2026-12-18T14:37:50Z",
+          "provenance": {
+            "report": "reports/gemini-helium-v2.json",
+            "dataset_sha256": "6a6cbeadcbf0966327cc19aacd165e9b6335d0cf4ee3584f3e0cc18e400141c7",
+            "archive_sha256": "f1ce1617b0215e1b380bd824fb686faddf3b7916a86bcc181b05babc28ba9f49",
+            "configurations": [
+              "2ad91f03c0b15222a30d0816375952d8f185150dec643f314d76d0cbecaee6c8"
+            ],
+            "selection_sha256": "3c7e4856c5e6312bbc441cb18b894467062687c27852cf78ccc230f8f8c80832"
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "2ad91f03c0b15222a30d0816375952d8f185150dec643f314d76d0cbecaee6c8",
+                "record_count": 600,
+                "provider": "google",
+                "model_id": "gemini-4-helium-eap",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "high",
+                  "api_parameters": {
+                    "thinking_config.thinking_level": "high"
+                  }
+                },
+                "evidence": "recorded_request_profile"
+              }
+            ]
+          }
+        },
+        "detection": {
+          "primary_metric": {
+            "name": "map50",
+            "value": 63.21
+          },
+          "metrics": {
+            "map50": 63.21,
+            "f1": 69.1,
+            "precision": 78.82,
+            "recall": 61.51
+          },
+          "metric_runs": {
+            "map50": [
+              63.21
+            ],
+            "f1": [
+              69.1
+            ],
+            "precision": [
+              78.82
+            ],
+            "recall": [
+              61.51
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-18T14:31:23Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 44,
+          "tokens": {
+            "input": 1339555,
+            "output": 5466225,
+            "total": 6805780,
+            "average_per_sample": 11343.0
+          },
+          "cost": {
+            "total_usd": 43.00602,
+            "average_per_sample_usd": 0.071677
+          },
+          "speed": {
+            "total_seconds": 18056.75,
+            "average_seconds_per_sample": 30.095
+          },
+          "timestamp": "2026-12-18T14:31:23Z",
+          "provenance": {
+            "report": "reports/gemini-helium-v2.json",
+            "dataset_sha256": "366cb4e49552a6fa9640bbe1c94737e5c7c586d2f9b43ce78a6c35d8c8060c83",
+            "archive_sha256": "0524c4b1b0832b3f4740650fa840c368fa8f271ae2950792880682022c34c53b",
+            "configurations": [
+              "ececbd22e607101d7907a0ea0263d49b58147ddc63ffa673abd0e7a56921d90b"
+            ],
+            "protocol": "detection-v2",
+            "native_effort": "maximum",
+            "complete": true,
+            "accepted_failure_count": 0
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "ececbd22e607101d7907a0ea0263d49b58147ddc63ffa673abd0e7a56921d90b",
+                "record_count": 600,
+                "provider": "google",
+                "model_id": "gemini-4-helium-eap",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "high",
+                  "api_parameters": {
+                    "thinking_config.thinking_level": "high"
+                  }
+                },
+                "evidence": "recorded_request_profile"
+              }
+            ]
+          }
+        }
+      },
+      "overall": {
+        "task_count": 2,
+        "sample_count": 1200,
+        "tokens": {
+          "input": 12559817,
+          "output": 27768223,
+          "total": 40328040,
+          "average_per_sample": 33606.7
+        },
+        "cost": {
+          "total_usd": 227.101398,
+          "average_per_sample_usd": 0.189251
+        },
+        "speed": {
+          "total_seconds": 83614.688,
+          "average_seconds_per_sample": 69.679
         }
       },
       "protocol": {
