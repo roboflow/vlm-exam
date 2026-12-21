@@ -643,3 +643,43 @@ At High, 155 text responses and seven detection responses reached the limit.
 The report lists API finish reasons separately from scoring outcomes.
 We retained all returned responses and retried one request per task at Low
 after a transport error left it without a response.
+
+### Mistral Large 4 and Mistral 5
+
+The December 21, 2026 reports use the [Mistral Cookbook bounding box example](https://github.com/mistralai/cookbook/blob/34edeec9f83c1e8ee155a7c2f7d8878c7f0d002b/mistral/image_understanding/bbox_getstarted.ipynb)
+for RF-ODv2. The example targets Large 4. We applied the same instructions to
+Nano and Flash across all measured efforts, including runs where the standard
+prompt scored higher. Each score covers 600 cases.
+
+| Report | Native effort (OCR / detection) | RF-OCRv2 overall | RF-ODv2 mAP@50 | RF-ODv2 F1@50 |
+| --- | --- | ---: | ---: | ---: |
+| [Large 4](reports/mistral-large-4-v2.json) | N/A / High | unchanged | 46.71% | 49.18% |
+| [5 Nano](reports/mistral-5-nano-v2.json) | Low / Low | 52.79% | 39.99% | 46.16% |
+| 5 Nano | High / Max | 54.73% | 32.94% | 30.06% |
+| [5 Flash](reports/mistral-5-flash-v2.json) | Low / Low | 61.29% | 28.65% | 32.02% |
+| 5 Flash | High / Max | 64.21% | 38.40% | 36.09% |
+
+The `mistral_cookbook_v1` profile sends the notebook's system message, a
+multi-class instruction with sorted labels, then the image. Each dictionary
+contains `label` and `box_2d` in XYXY order. We follow the example code and
+divide by 1000 even though the prose mentions 0 to 999. The adapter accepts
+`None` for no objects and recovers complete dictionaries independently.
+The shared V2 decoder scales coordinates to the original image size.
+
+OpenRouter routed all requests to `mistral/zdr` with a 128,000-token output
+budget including reasoning. Large 4 used temperature zero. Nano and Flash
+omitted temperature. Ten detection responses hit the limit, one ended with
+an error (Nano Max, `OLD023-003`) and one was empty despite a normal stop.
+Two OCR responses ended with errors (Nano Low and Flash High). All remain
+in the scores. The website replaces only Large 4's previous High detection
+result, pinned by archive hash. The frozen release and V1 remain unchanged.
+
+Use the [Mistral 5 profiles](src/vlm_exam/configs/mistral-5.yaml) for Nano
+and Flash. Large 4 uses the default registry and has only a High detection
+measurement. For example, to run one detection case per model at High, use
+
+```bash
+vlm-exam run --task detection --effort high --max-samples 1 \
+  --models mistral-5-nano,mistral-5-flash --config src/vlm_exam/configs/mistral-5.yaml
+vlm-exam run --task detection --effort high --max-samples 1 --models mistral-large-4
+```

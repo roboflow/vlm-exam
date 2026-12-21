@@ -122,5 +122,68 @@
         }
       }
     }
+  },
+  {
+    "key": "mistral-5-nano",
+    "name": "Mistral 5 Nano",
+    "lab": "mistral",
+    "report": "mistral-5-nano-v2.json",
+    "lanes": {
+      "low": {
+        "text": {
+          "timestamp": "2026-12-21T12:33:01Z"
+        },
+        "detection": {
+          "timestamp": "2026-12-21T13:47:15Z"
+        }
+      },
+      "high": {
+        "text": {
+          "timestamp": "2026-12-21T12:43:10Z"
+        },
+        "detection": {
+          "timestamp": "2026-12-21T13:47:15Z"
+        }
+      }
+    }
+  },
+  {
+    "key": "mistral-5-flash",
+    "name": "Mistral 5 Flash",
+    "lab": "mistral",
+    "report": "mistral-5-flash-v2.json",
+    "lanes": {
+      "low": {
+        "text": {
+          "timestamp": "2026-12-21T12:33:01Z"
+        },
+        "detection": {
+          "timestamp": "2026-12-21T13:47:15Z"
+        }
+      },
+      "high": {
+        "text": {
+          "timestamp": "2026-12-21T12:45:14Z"
+        },
+        "detection": {
+          "timestamp": "2026-12-21T13:47:15Z"
+        }
+      }
+    }
+  },
+  {
+    "key": "mistral-large-4",
+    "name": "Mistral Large 4",
+    "lab": "mistral",
+    "report": "mistral-large-4-v2.json",
+    "lanes": {
+      "low": {},
+      "high": {
+        "detection": {
+          "timestamp": "2026-12-21T13:47:15Z",
+          "supersedes_sha256": "f0d266c43a8e7c0b9f1475afff2dd56aa75890045368d4680243ac4d4c04531c"
+        }
+      }
+    }
   }
 ]

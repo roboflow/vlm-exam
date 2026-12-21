@@ -32,6 +32,7 @@ from google.genai import types
 from PIL import Image, ImageOps
 from supervision import Detections
 
+from vlm_exam import detection_v2_mistral as mistral
 from vlm_exam.detection_v2_parsing import ParserMode, effective_format, parse_response
 from vlm_exam.detection_v2_upload import _prepare_xai_image
 from vlm_exam.providers.anthropic import compute_resize_dimensions
@@ -229,6 +230,8 @@ def infer(
 ) -> dict[str, Any]:
     """Generate one response with explicit native effort, format and token settings."""
     validate_openrouter_routing(config)
+    if "prompt_style" in config:
+        mistral.validate_profile(config)
     effort = config[arm]
     provider = config["provider"]
     started = time.time()
@@ -257,7 +260,13 @@ def infer(
         payload = buffer.getvalue()
         size = image.size
     task = DetectionTask(prompt_classes="image", coordinate_format=config["format"])
-    prompt = task.build_prompt(_sample(case), uploaded_size=size)
+    sample = _sample(case)
+    cookbook = config.get("prompt_style") == mistral.STYLE
+    prompt = (
+        mistral.prompt(sample.classes)
+        if cookbook
+        else task.build_prompt(sample, uploaded_size=size)
+    )
     api = _client(provider)
     raw = []
     text = ""
@@ -388,18 +397,21 @@ def infer(
             }
             if config.get("max_output_tokens") is not None:
                 options["max_tokens"] = config["max_output_tokens"]
+        content = [
+            {"type": "image_url", "image_url": {"url": payload}},
+            {"type": "text", "text": prompt},
+        ]
+        messages: list[dict[str, Any]] = []
+        if cookbook:
+            messages.append({"role": "system", "content": mistral.SYSTEM})
+            content.reverse()
+            if config["wire"] == "mistralai/mistral-large-4-0":
+                options["temperature"] = 0
+        messages.append({"role": "user", "content": content})
         stream = api.chat.completions.create(
             model=config["wire"],
             **options,
-            messages=[
-                {
-                    "role": "user",
-                    "content": [
-                        {"type": "image_url", "image_url": {"url": payload}},
-                        {"type": "text", "text": prompt},
-                    ],
-                }
-            ],
+            messages=messages,
             stream=True,
             stream_options={"include_usage": True},
         )
@@ -456,6 +468,8 @@ def infer(
     }
     if provider in ["anthropic", "xai"]:
         result["image_payload"] = image_payload
+    if cookbook:
+        result.update(prompt_style=mistral.STYLE, system_prompt=mistral.SYSTEM)
     result["routing"] = config.get("routing")
     result["upstream_providers"] = (
         sorted(
@@ -512,8 +526,13 @@ def parse_objects(
 ) -> list[dict[str, Any]]:
     """Decode boxes while retaining unknown labels as potential false positives."""
     parser_mode = ParserMode(parser_mode)
+    prediction = result["predicted"]
+    if result.get("prompt_style") == mistral.STYLE:
+        prediction = mistral.as_array(
+            prediction, strict=parser_mode == ParserMode.STRICT
+        )
     parsed = parse_response(
-        result["predicted"],
+        prediction,
         (case["width"], case["height"]),
         [],
         coordinate_format=effective_format(coordinate_format, result.get("prompt", "")),

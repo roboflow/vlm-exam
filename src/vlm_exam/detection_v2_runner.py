@@ -24,6 +24,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
+from vlm_exam import detection_v2_mistral as mistral
 from vlm_exam.detection_v2 import (
     _summarize_run,
     load_release,
@@ -45,6 +46,7 @@ def _inference_fingerprint() -> str:
     package = Path(__file__).parent
     sources = [
         "detection_v2_inference.py",
+        "detection_v2_mistral.py",
         "detection_v2_parsing.py",
         "detection_v2_runner.py",
         "providers/base.py",
@@ -81,6 +83,7 @@ def validate_request_profile(profile: dict[str, Any], effort: str) -> None:
     if not required.issubset(profile) or set(profile) - required - {
         "routing",
         "routing_exception",
+        "prompt_style",
         "arms",
         "minimum",
         "maximum",
@@ -107,6 +110,8 @@ def validate_request_profile(profile: dict[str, Any], effort: str) -> None:
             "OpenRouter routing options do not apply to direct Meta requests"
         )
     DetectionCoordinateFormat(profile["format"])
+    if "prompt_style" in profile:
+        mistral.validate_profile(profile)
     if not isinstance(profile["wire"], str) or not profile["wire"]:
         raise ValueError("Profile requires an upstream model identifier")
     limit = profile["max_output_tokens"]

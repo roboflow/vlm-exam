@@ -17,6 +17,7 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
+from vlm_exam import detection_v2_mistral as mistral
 from vlm_exam.metrics import RunGroups
 from vlm_exam.summary import (
     _TEXT_TASK,
@@ -45,6 +46,15 @@ def _task_result(
         if task == "text"
         else {"returned", "invalid_json", "truncated"}
     )
+    if task == "detection" and report.get("detection_prompt_style") == mistral.STYLE:
+        valid.update({"empty", "error"})
+        finishes = row["finish_reasons"]
+        if (
+            sum(finishes.values()) != count
+            or statuses.get("error", 0) != finishes.get("error", 0)
+            or statuses.get("truncated", 0) != finishes.get("length", 0)
+        ):
+            raise ValueError(f"Inconsistent finish reasons in {filename}: {effort}")
     if count != 600 or sum(statuses.values()) != count or statuses.keys() - valid:
         raise ValueError(f"Incomplete {task} run in {filename}: {effort}")
     metrics = {key: value * 100 for key, value in row["metrics"].items()}
@@ -71,7 +81,14 @@ def _task_result(
     }
     if "upstream_provider" in report:
         provenance["upstream_provider"] = report["upstream_provider"]
+    if row.get("finish_reasons", {}).get("error"):
+        provenance["finish_reasons"] = row["finish_reasons"]
     if task == "detection":
+        if "detection_prompt_style" in report:
+            provenance.update(
+                prompt_style=report["detection_prompt_style"],
+                coordinate_format=report["coordinate_format"],
+            )
         provenance.update(
             protocol="detection-v2",
             native_effort={"low": "minimum", "high": "maximum"}[effort],
@@ -150,7 +167,7 @@ def with_report_results(
             summary.protocol.runs_per_model,
         )
         for lane, published in entry["lanes"].items():
-            if effort not in (None, lane):
+            if not published or effort not in (None, lane):
                 continue
             model = entries.get((key, lane))
             native = {"low": "minimum", "high": "maximum"}[lane]

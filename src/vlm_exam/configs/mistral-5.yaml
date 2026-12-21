@@ -1,0 +1,66 @@
+labs:
+  mistral:
+    name: Mistral
+    color: "#F7D046"
+    logo_url: https://svgl.app/library/mistral-ai_logo.svg
+
+models:
+  mistral-5-nano:
+    name: Mistral 5 Nano
+    lab: mistral
+    detection_coordinate_format: xyxy_normalized_0_to_1000
+    routes:
+      - provider: openrouter
+        provider_model_id: mistralai/mistral-5-nano
+        options:
+          max_tokens: 128000
+          provider: &nano_route
+            only: ["mistral/zdr"]
+            zdr: true
+            allow_fallbacks: false
+            require_parameters: true
+          reasoning:
+            low: {effort: low}
+            high: {effort: high}
+    detection_v2:
+      provider: openrouter
+      wire: mistralai/mistral-5-nano
+      format: xyxy_normalized_0_to_1000
+      routing: *nano_route
+      prompt_style: mistral_cookbook_v1
+      minimum: low
+      maximum: max
+      max_output_tokens: 128000
+    pricing:
+      input_per_million_tokens: 0.0525
+      output_per_million_tokens: 0.15
+
+  mistral-5-flash:
+    name: Mistral 5 Flash
+    lab: mistral
+    detection_coordinate_format: xyxy_normalized_0_to_1000
+    routes:
+      - provider: openrouter
+        provider_model_id: mistralai/mistral-5-flash
+        options:
+          max_tokens: 128000
+          provider: &flash_route
+            only: ["mistral/zdr"]
+            zdr: true
+            allow_fallbacks: false
+            require_parameters: true
+          reasoning:
+            low: {effort: low}
+            high: {effort: high}
+    detection_v2:
+      provider: openrouter
+      wire: mistralai/mistral-5-flash
+      format: xyxy_normalized_0_to_1000
+      routing: *flash_route
+      prompt_style: mistral_cookbook_v1
+      minimum: low
+      maximum: max
+      max_output_tokens: 128000
+    pricing:
+      input_per_million_tokens: 0.105
+      output_per_million_tokens: 0.3
