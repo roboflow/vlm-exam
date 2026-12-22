@@ -29,6 +29,7 @@ from vlm_exam.detection_v2 import _record_problems, load_release, response_statu
 from vlm_exam.detection_v2_runner import validate_request_profile
 from vlm_exam.report_results import _task_result, with_report_results
 from vlm_exam.summary import BenchmarkSummary, summary_to_dict
+from vlm_exam.text_benchmark import inference_hash
 
 _ROOT = Path(__file__).resolve().parents[1]
 _CONFIGS = _ROOT / "src/vlm_exam/configs"
@@ -100,22 +101,45 @@ def test_dictionary_stream() -> None:
     box = dict(label="unknown", box=[20, 10, 180, 40], confidence=1.0)
     assert response_status(row) == "returned"
     assert inference.parse_objects(case, row, _FORMAT, "strict") == [box, box]
+    assert inference.parse_objects(case, row, _FORMAT) == [box, box]
     assert response_status(dict(row, predicted="None")) == "returned"
     assert inference.parse_objects(case, dict(row, predicted="None"), _FORMAT) == []
     assert response_status(dict(row, predicted="", finish_reason="error")) == "error"
     assert response_status(dict(row, predicted="", truncated=True)) == "truncated"
     assert response_status(dict(row, predicted="")) == "empty"
     assert response_status(dict(row, prompt_style=None)) == "invalid_json"
-    row["predicted"] = "Found: " + _BOX + '{"box_2d":[1,2, "label":"a"}' + _BOX + '{"bo'
-    assert inference.parse_objects(case, row, _FORMAT) == [box, box]
-    assert not inference.parse_objects(case, row, _FORMAT, "strict")
     for text in (
         '{"point_2d":[4,5],"label":"a"}',
         '{"wrapper":' + _BOX + "}",
         _BOX.replace("250", "true"),
         _BOX.replace("250", "NaN"),
+        _BOX.replace('"label":', '"label":"other","label":'),
     ):
-        assert not inference.parse_objects(case, dict(row, predicted=text), _FORMAT)
+        invalid = dict(row, predicted=text)
+        assert response_status(invalid) == "invalid_json"
+        assert not inference.parse_objects(case, invalid, _FORMAT, "strict")
+        assert not inference.parse_objects(case, invalid, _FORMAT)
+
+
+@pytest.mark.parametrize(
+    ("text", "count"),
+    [
+        ("Found: " + _BOX + " and " + _BOX, 0),
+        ("[" + _BOX + "][" + _BOX + "]", 0),
+        (_BOX + '\n{"box_2d":[1,2, "label":"a"}\n' + _BOX, 1),
+        (_BOX + '\n{"box_2d":[1,2', 1),
+        ("[" + _BOX + "]", 1),
+    ],
+)
+def test_cookbook_uses_shared_recovery(text: str, count: int) -> None:
+    """Keep the same recovery boundaries as other V2 requests."""
+    case = dict(width=200, height=40)
+    row = dict(predicted=text, uploaded_size=[100, 20])
+    cookbook = dict(row, prompt_style=mistral.STYLE)
+    expected = inference.parse_objects(case, row, _FORMAT)
+    assert len(expected) == count
+    assert inference.parse_objects(case, cookbook, _FORMAT) == expected
+    assert not inference.parse_objects(case, cookbook, _FORMAT, "strict")
 
 
 @pytest.mark.parametrize("key", _MODELS)
@@ -157,6 +181,9 @@ def test_mistral_reports(key: str) -> None:
         )
         if key != _LARGE:
             text = tasks["text"]
+            model = load_config(_CONFIGS / "mistral-5.yaml").models[key]
+            assert inference_hash(model) == text["configuration_sha256"]
+            assert model.detection_v2["format"] == profile["format"]
             policy = json.loads((_CONFIGS / "text_release.json").read_text())
             assert text["selection_sha256"] == policy["selection_hash"]
             assert text["dataset_sha256"] == policy["dataset_hash"]

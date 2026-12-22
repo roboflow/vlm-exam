@@ -13,11 +13,13 @@
 # limitations under the License.
 
 import json
-import re
 from typing import Any
 
 STYLE = "mistral_cookbook_v1"
 """Mistral Cookbook bounding box instructions and dictionary stream."""
+
+FORMAT = "xyxy_normalized_0_to_1000"
+"""Coordinate format used by the Cookbook detection prompt."""
 
 SYSTEM = (
     "You are an object detection vision model tasked with identifying objects "
@@ -55,8 +57,6 @@ USER_TEMPLATE = (
 )
 """Multi-class request used in the RF-ODv2 runs."""
 
-_OBJECT = re.compile(r"\{(?=[^{}]*\b(?:box_2d|point_2d)\b)(?=[^{}]*\blabel\b)[^{}]*\}")
-
 
 def prompt(labels: tuple[str, ...]) -> str:
     """Render the canonical image-level label list."""
@@ -65,40 +65,30 @@ def prompt(labels: tuple[str, ...]) -> str:
     )
 
 
-def as_array(text: str, *, strict: bool) -> str:
-    """Adapt separate Cookbook dictionaries for the shared V2 geometry decoder."""
+def parser_input(text: str, *, strict: bool) -> str:
+    """Keep recovery input intact and frame complete Cookbook objects for strict V2."""
     if text.strip() == "None":
         return "[]"
+    if not strict:
+        return text
+
+    text = text.strip()
+    decoder = json.JSONDecoder()
     entries = []
-    end = 0
-    for match in _OBJECT.finditer(text):
-        gap = text[end : match.start()]
-        if strict and gap.strip():
+    start = 0
+    while start < len(text):
+        if text[start] != "{":
             return ""
-        if "{" in gap and gap.count("{") > gap.count("}"):
-            return ""
-        end = match.end()
-        raw = match.group()
         try:
-            obj = json.loads(raw)
+            _, end = decoder.raw_decode(text, start)
         except ValueError:
-            if strict:
-                return ""
-            continue
-        box = obj.get("box_2d")
-        if not (
-            isinstance(obj.get("label"), str)
-            and isinstance(box, list)
-            and len(box) == 4
-            and all(type(v) in (int, float) for v in box)
-        ):
-            if strict:
-                return ""
-            continue
-        entries.append(raw)
-    if strict and (not entries or text[end:].strip()):
-        return ""
-    return "[" + ",".join(entries) + "]"
+            return ""
+        # Preserve duplicate keys and numeric literals for shared strict validation.
+        entries.append(text[start:end])
+        start = end
+        while start < len(text) and text[start].isspace():
+            start += 1
+    return "[" + ",".join(entries) + "]" if entries else ""
 
 
 def validate_profile(profile: dict[str, Any]) -> None:
@@ -107,7 +97,7 @@ def validate_profile(profile: dict[str, Any]) -> None:
     if (
         profile["prompt_style"] != STYLE
         or profile["provider"] != "openrouter"
-        or profile["format"] != "xyxy_normalized_0_to_1000"
+        or profile["format"] != FORMAT
         or wire
         not in {
             "mistralai/mistral-large-4-0",

@@ -693,7 +693,7 @@ prompt scored higher. Each score covers 600 cases.
 | Report | Native effort (OCR / detection) | RF-OCRv2 overall | RF-ODv2 mAP@50 | RF-ODv2 F1@50 |
 | --- | --- | ---: | ---: | ---: |
 | [Large 4](reports/mistral-large-4-v2.json) | N/A / High | unchanged | 46.71% | 49.18% |
-| [5 Nano](reports/mistral-5-nano-v2.json) | Low / Low | 52.79% | 39.99% | 46.16% |
+| [5 Nano](reports/mistral-5-nano-v2.json) | Low / Low | 52.79% | 39.89% | 48.58% |
 | 5 Nano | High / Max | 54.73% | 32.94% | 30.06% |
 | [5 Flash](reports/mistral-5-flash-v2.json) | Low / Low | 61.29% | 28.65% | 32.02% |
 | 5 Flash | High / Max | 64.21% | 38.40% | 36.09% |
@@ -701,9 +701,13 @@ prompt scored higher. Each score covers 600 cases.
 The `mistral_cookbook_v1` profile sends the notebook's system message, a
 multi-class instruction with sorted labels, then the image. Each dictionary
 contains `label` and `box_2d` in XYXY order. We follow the example code and
-divide by 1000 even though the prose mentions 0 to 999. The adapter accepts
-`None` for no objects and recovers complete dictionaries independently.
-The shared V2 decoder scales coordinates to the original image size.
+divide by 1000 even though the prose mentions 0 to 999. A reply of `None`
+means no objects. The shared V2 recovery parser reads all other responses
+directly and scales boxes to the original image size.
+
+Nano and Flash used XYXY coordinates from 0 to 999 for RF-OCRv2 localization.
+The profiles preserve this scale in `detection_coordinate_format` and set
+`detection_v2.format` separately for the Cookbook detection runs.
 
 OpenRouter routed all requests to `mistral/zdr` with a 128,000-token output
 budget including reasoning. Large 4 used temperature zero. Nano and Flash

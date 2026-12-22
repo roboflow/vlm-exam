@@ -74268,26 +74268,26 @@
         "detection": {
           "primary_metric": {
             "name": "map50",
-            "value": 39.99
+            "value": 39.89
           },
           "metrics": {
-            "map50": 39.99,
-            "f1": 46.16,
-            "precision": 45.5,
-            "recall": 46.84
+            "map50": 39.89,
+            "f1": 48.58,
+            "precision": 50.54,
+            "recall": 46.77
           },
           "metric_runs": {
             "map50": [
-              39.99
+              39.89
             ],
             "f1": [
-              46.16
+              48.58
             ],
             "precision": [
-              45.5
+              50.54
             ],
             "recall": [
-              46.84
+              46.77
             ]
           },
           "run_count": 1,

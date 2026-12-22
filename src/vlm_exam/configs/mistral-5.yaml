@@ -8,7 +8,7 @@ models:
   mistral-5-nano:
     name: Mistral 5 Nano
     lab: mistral
-    detection_coordinate_format: xyxy_normalized_0_to_1000
+    detection_coordinate_format: xyxy_normalized_0_to_999
     routes:
       - provider: openrouter
         provider_model_id: mistralai/mistral-5-nano
@@ -38,7 +38,7 @@ models:
   mistral-5-flash:
     name: Mistral 5 Flash
     lab: mistral
-    detection_coordinate_format: xyxy_normalized_0_to_1000
+    detection_coordinate_format: xyxy_normalized_0_to_999
     routes:
       - provider: openrouter
         provider_model_id: mistralai/mistral-5-flash

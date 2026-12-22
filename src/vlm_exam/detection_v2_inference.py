@@ -528,7 +528,7 @@ def parse_objects(
     parser_mode = ParserMode(parser_mode)
     prediction = result["predicted"]
     if result.get("prompt_style") == mistral.STYLE:
-        prediction = mistral.as_array(
+        prediction = mistral.parser_input(
             prediction, strict=parser_mode == ParserMode.STRICT
         )
     parsed = parse_response(

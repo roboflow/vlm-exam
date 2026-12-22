@@ -238,7 +238,12 @@ def response_status(result: dict[str, Any]) -> str:
         if result.get("truncated"):
             return "truncated"
         if text:
-            return "returned" if mistral.as_array(text, strict=True) else "invalid_json"
+            from vlm_exam.detection_v2_parsing import strict_format_error
+
+            error = strict_format_error(
+                mistral.parser_input(text, strict=True), mistral.FORMAT
+            )
+            return "returned" if error is None else "invalid_json"
     if not text:
         return "empty"
     if result.get("truncated"):
@@ -411,7 +416,7 @@ def _compare_parser_run(
             continue
         prediction = row["predicted"]
         if row.get("prompt_style") == mistral.STYLE:
-            prediction = mistral.as_array(prediction, strict=True)
+            prediction = mistral.parser_input(prediction, strict=True)
         error = strict_format_error(
             prediction,
             effective_format(row["coordinate_format"], row.get("prompt", "")),
