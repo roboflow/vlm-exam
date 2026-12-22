@@ -63358,67 +63358,72 @@
         "detection": {
           "primary_metric": {
             "name": "map50",
-            "value": 44.78
+            "value": 46.71
           },
           "metrics": {
-            "map50": 44.78,
-            "f1": 53.35,
-            "precision": 61.3,
-            "recall": 47.22
+            "map50": 46.71,
+            "f1": 49.18,
+            "precision": 46.63,
+            "recall": 52.03
           },
           "metric_runs": {
             "map50": [
-              44.78
+              46.71
             ],
             "f1": [
-              53.35
+              49.18
             ],
             "precision": [
-              61.3
+              46.63
             ],
             "recall": [
-              47.22
+              52.03
             ]
           },
           "run_count": 1,
-          "timestamps": [],
+          "timestamps": [
+            "2026-12-21T13:47:15Z"
+          ],
           "sample_count": 600,
           "evaluated_sample_count": 600,
-          "failed_sample_count": 86,
+          "failed_sample_count": 8,
           "tokens": {
-            "input": 1068314,
-            "output": 1712966,
-            "total": 2781280,
-            "average_per_sample": 4635.5
+            "input": 1179067,
+            "output": 2561010,
+            "total": 3740077,
+            "average_per_sample": 6233.5
           },
           "cost": {
-            "total_usd": 4.306552,
-            "average_per_sample_usd": 0.007178
+            "total_usd": 6.203468,
+            "average_per_sample_usd": 0.010339
           },
           "speed": {
-            "total_seconds": 18590.053,
-            "average_seconds_per_sample": 30.983
+            "total_seconds": 18479.301,
+            "average_seconds_per_sample": 30.799
           },
-          "timestamp": null,
+          "timestamp": "2026-12-21T13:47:15Z",
           "provenance": {
-            "protocol": "detection-v2",
+            "report": "reports/mistral-large-4-v2.json",
             "dataset_sha256": "366cb4e49552a6fa9640bbe1c94737e5c7c586d2f9b43ce78a6c35d8c8060c83",
-            "native_effort": "maximum",
+            "archive_sha256": "959ae34964ce9fc77b7a902367fd330a9a9a7ad18494e08a152788a08e8e1eab",
             "configurations": [
-              "b0e4fa649bf609829d68e7d33728b60f1c9e1686a5237045529b1c9b101b426a",
-              "cb9bcde172b6e5a17791a192445e70ff7dd1707c649e0b3c11ff784b0a9ee321",
-              "e0f2eab404441aac616c516fd41f4bec24cd0e0d3c70cf6affed356f6ca0c48b"
+              "3a31cd85b059dcf5e3f2c56d1b2d585ad8aaafb65fe1a7cf7f192dcf5c3f1d7b"
             ],
+            "upstream_provider": "Mistral",
+            "prompt_style": "mistral_cookbook_v1",
+            "coordinate_format": "xyxy_normalized_0_to_1000",
+            "protocol": "detection-v2",
+            "native_effort": "maximum",
             "complete": true,
             "accepted_failure_count": 0
           },
           "configuration_details": {
-            "status": "mixed",
+            "status": "uniform",
             "record_count": 600,
             "variants": [
               {
-                "id": "b0e4fa649bf609829d68e7d33728b60f1c9e1686a5237045529b1c9b101b426a",
-                "record_count": 1,
+                "id": "3a31cd85b059dcf5e3f2c56d1b2d585ad8aaafb65fe1a7cf7f192dcf5c3f1d7b",
+                "record_count": 600,
                 "provider": "openrouter",
                 "model_id": "mistralai/mistral-large-4-0",
                 "max_output_tokens": {
@@ -63432,43 +63437,14 @@
                     "reasoning.effort": "high"
                   }
                 },
-                "evidence": "recorded_request_profile"
-              },
-              {
-                "id": "cb9bcde172b6e5a17791a192445e70ff7dd1707c649e0b3c11ff784b0a9ee321",
-                "record_count": 534,
-                "provider": "openrouter",
-                "model_id": "mistralai/mistral-large-4-0",
-                "max_output_tokens": {
-                  "status": "unknown",
-                  "value": null
-                },
-                "reasoning": {
-                  "kind": "level",
-                  "value": "high",
-                  "api_parameters": {
-                    "reasoning.effort": "high"
-                  }
-                },
-                "evidence": "recorded_request_profile"
-              },
-              {
-                "id": "e0f2eab404441aac616c516fd41f4bec24cd0e0d3c70cf6affed356f6ca0c48b",
-                "record_count": 65,
-                "provider": "openrouter",
-                "model_id": "mistralai/mistral-large-4-0",
-                "max_output_tokens": {
-                  "status": "unknown",
-                  "value": null
-                },
-                "reasoning": {
-                  "kind": "level",
-                  "value": "high",
-                  "api_parameters": {
-                    "reasoning.effort": "high"
-                  }
-                },
-                "evidence": "recorded_request_profile"
+                "evidence": "recorded_request_profile",
+                "routing": {
+                  "requested_provider_ids": [
+                    "mistral/zdr"
+                  ],
+                  "allow_fallbacks": false,
+                  "zdr": true
+                }
               }
             ]
           }
@@ -63478,18 +63454,18 @@
         "task_count": 5,
         "sample_count": 1457,
         "tokens": {
-          "input": 2409757,
-          "output": 8667562,
-          "total": 11077319,
-          "average_per_sample": 7602.8
+          "input": 2520510,
+          "output": 9515606,
+          "total": 12036116,
+          "average_per_sample": 8260.9
         },
         "cost": {
-          "total_usd": 19.753839,
-          "average_per_sample_usd": 0.013558
+          "total_usd": 21.650755,
+          "average_per_sample_usd": 0.01486
         },
         "speed": {
-          "total_seconds": 150404.849,
-          "average_seconds_per_sample": 103.229
+          "total_seconds": 150294.097,
+          "average_seconds_per_sample": 103.153
         }
       },
       "protocol": {
@@ -74176,6 +74152,899 @@
         "speed": {
           "total_seconds": 23983.417,
           "average_seconds_per_sample": 19.986
+        }
+      },
+      "protocol": {
+        "name": "full",
+        "status": "incomplete",
+        "runs_present": 4,
+        "runs_required": 22
+      }
+    },
+    {
+      "id": "mistral-5-nano:low",
+      "key": "mistral-5-nano",
+      "name": "Mistral 5 Nano",
+      "lab": "mistral",
+      "effort": "low",
+      "tasks": {
+        "text": {
+          "primary_metric": {
+            "name": "overall",
+            "value": 52.79
+          },
+          "metrics": {
+            "overall": 52.79,
+            "localization_recognition": 36.15,
+            "single_string": 32.17,
+            "structured": 74.03,
+            "transcription": 79.83
+          },
+          "metric_runs": {
+            "overall": [
+              52.79
+            ],
+            "localization_recognition": [
+              36.15
+            ],
+            "single_string": [
+              32.17
+            ],
+            "structured": [
+              74.03
+            ],
+            "transcription": [
+              79.83
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-21T12:33:01Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 0,
+          "tokens": {
+            "input": 987599,
+            "output": 1969905,
+            "total": 2957504,
+            "average_per_sample": 4929.2
+          },
+          "cost": {
+            "total_usd": 0.347335,
+            "average_per_sample_usd": 0.000579
+          },
+          "speed": {
+            "total_seconds": 7739.796,
+            "average_seconds_per_sample": 12.9
+          },
+          "timestamp": "2026-12-21T12:33:01Z",
+          "provenance": {
+            "report": "reports/mistral-5-nano-v2.json",
+            "dataset_sha256": "6a6cbeadcbf0966327cc19aacd165e9b6335d0cf4ee3584f3e0cc18e400141c7",
+            "archive_sha256": "0fbe39b9fe3d3873c4c05337e76dda60a26a690a6a22f9b59dbbcbf6f0a1213b",
+            "configurations": [
+              "21e01d3a2f728072267bf627ca001291e5cfa5968164474e9e6303557c18d645"
+            ],
+            "upstream_provider": "Mistral",
+            "finish_reasons": {
+              "stop": 599,
+              "error": 1
+            },
+            "selection_sha256": "3c7e4856c5e6312bbc441cb18b894467062687c27852cf78ccc230f8f8c80832"
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "21e01d3a2f728072267bf627ca001291e5cfa5968164474e9e6303557c18d645",
+                "record_count": 600,
+                "provider": "openrouter",
+                "model_id": "mistralai/mistral-5-nano",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "low",
+                  "api_parameters": {
+                    "reasoning.effort": "low"
+                  }
+                },
+                "evidence": "recorded_request_profile",
+                "routing": {
+                  "requested_provider_ids": [
+                    "mistral/zdr"
+                  ],
+                  "allow_fallbacks": false,
+                  "zdr": true
+                }
+              }
+            ]
+          }
+        },
+        "detection": {
+          "primary_metric": {
+            "name": "map50",
+            "value": 39.89
+          },
+          "metrics": {
+            "map50": 39.89,
+            "f1": 48.58,
+            "precision": 50.54,
+            "recall": 46.77
+          },
+          "metric_runs": {
+            "map50": [
+              39.89
+            ],
+            "f1": [
+              48.58
+            ],
+            "precision": [
+              50.54
+            ],
+            "recall": [
+              46.77
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-21T13:47:15Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 6,
+          "tokens": {
+            "input": 1177743,
+            "output": 2546760,
+            "total": 3724503,
+            "average_per_sample": 6207.5
+          },
+          "cost": {
+            "total_usd": 0.443846,
+            "average_per_sample_usd": 0.00074
+          },
+          "speed": {
+            "total_seconds": 10046.106,
+            "average_seconds_per_sample": 16.744
+          },
+          "timestamp": "2026-12-21T13:47:15Z",
+          "provenance": {
+            "report": "reports/mistral-5-nano-v2.json",
+            "dataset_sha256": "366cb4e49552a6fa9640bbe1c94737e5c7c586d2f9b43ce78a6c35d8c8060c83",
+            "archive_sha256": "dcf32c26a0884fdc9861a947f44f187e66e9bac22eef87ae6b2bfb3a6cba15b8",
+            "configurations": [
+              "281ff63553a0bb8d05d6924d0c2d74c455ed9c563323a6a4ab1eaee38f40bdfe"
+            ],
+            "upstream_provider": "Mistral",
+            "prompt_style": "mistral_cookbook_v1",
+            "coordinate_format": "xyxy_normalized_0_to_1000",
+            "protocol": "detection-v2",
+            "native_effort": "minimum",
+            "complete": true,
+            "accepted_failure_count": 0
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "281ff63553a0bb8d05d6924d0c2d74c455ed9c563323a6a4ab1eaee38f40bdfe",
+                "record_count": 600,
+                "provider": "openrouter",
+                "model_id": "mistralai/mistral-5-nano",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "low",
+                  "api_parameters": {
+                    "reasoning.effort": "low"
+                  }
+                },
+                "evidence": "recorded_request_profile",
+                "routing": {
+                  "requested_provider_ids": [
+                    "mistral/zdr"
+                  ],
+                  "allow_fallbacks": false,
+                  "zdr": true
+                }
+              }
+            ]
+          }
+        }
+      },
+      "overall": {
+        "task_count": 2,
+        "sample_count": 1200,
+        "tokens": {
+          "input": 2165342,
+          "output": 4516665,
+          "total": 6682007,
+          "average_per_sample": 5568.3
+        },
+        "cost": {
+          "total_usd": 0.79118,
+          "average_per_sample_usd": 0.000659
+        },
+        "speed": {
+          "total_seconds": 17785.902,
+          "average_seconds_per_sample": 14.822
+        }
+      },
+      "protocol": {
+        "name": "full",
+        "status": "incomplete",
+        "runs_present": 4,
+        "runs_required": 22
+      }
+    },
+    {
+      "id": "mistral-5-nano:high",
+      "key": "mistral-5-nano",
+      "name": "Mistral 5 Nano",
+      "lab": "mistral",
+      "effort": "high",
+      "tasks": {
+        "text": {
+          "primary_metric": {
+            "name": "overall",
+            "value": 54.73
+          },
+          "metrics": {
+            "overall": 54.73,
+            "localization_recognition": 45.48,
+            "single_string": 29.57,
+            "structured": 76.88,
+            "transcription": 85.21
+          },
+          "metric_runs": {
+            "overall": [
+              54.73
+            ],
+            "localization_recognition": [
+              45.48
+            ],
+            "single_string": [
+              29.57
+            ],
+            "structured": [
+              76.88
+            ],
+            "transcription": [
+              85.21
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-21T12:43:10Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 0,
+          "tokens": {
+            "input": 989162,
+            "output": 4128331,
+            "total": 5117493,
+            "average_per_sample": 8529.2
+          },
+          "cost": {
+            "total_usd": 0.671181,
+            "average_per_sample_usd": 0.001119
+          },
+          "speed": {
+            "total_seconds": 14816.975,
+            "average_seconds_per_sample": 24.695
+          },
+          "timestamp": "2026-12-21T12:43:10Z",
+          "provenance": {
+            "report": "reports/mistral-5-nano-v2.json",
+            "dataset_sha256": "6a6cbeadcbf0966327cc19aacd165e9b6335d0cf4ee3584f3e0cc18e400141c7",
+            "archive_sha256": "e58298656a6ad8115c45624c7c03baee38f52265530c4e11b1d3c20e110cadcf",
+            "configurations": [
+              "21e01d3a2f728072267bf627ca001291e5cfa5968164474e9e6303557c18d645"
+            ],
+            "upstream_provider": "Mistral",
+            "selection_sha256": "3c7e4856c5e6312bbc441cb18b894467062687c27852cf78ccc230f8f8c80832"
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "21e01d3a2f728072267bf627ca001291e5cfa5968164474e9e6303557c18d645",
+                "record_count": 600,
+                "provider": "openrouter",
+                "model_id": "mistralai/mistral-5-nano",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "high",
+                  "api_parameters": {
+                    "reasoning.effort": "high"
+                  }
+                },
+                "evidence": "recorded_request_profile",
+                "routing": {
+                  "requested_provider_ids": [
+                    "mistral/zdr"
+                  ],
+                  "allow_fallbacks": false,
+                  "zdr": true
+                }
+              }
+            ]
+          }
+        },
+        "detection": {
+          "primary_metric": {
+            "name": "map50",
+            "value": 32.94
+          },
+          "metrics": {
+            "map50": 32.94,
+            "f1": 30.06,
+            "precision": 39.0,
+            "recall": 24.45
+          },
+          "metric_runs": {
+            "map50": [
+              32.94
+            ],
+            "f1": [
+              30.06
+            ],
+            "precision": [
+              39.0
+            ],
+            "recall": [
+              24.45
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-21T13:47:15Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 21,
+          "tokens": {
+            "input": 1177743,
+            "output": 16731843,
+            "total": 17909586,
+            "average_per_sample": 29849.3
+          },
+          "cost": {
+            "total_usd": 2.571608,
+            "average_per_sample_usd": 0.004286
+          },
+          "speed": {
+            "total_seconds": 63485.281,
+            "average_seconds_per_sample": 105.809
+          },
+          "timestamp": "2026-12-21T13:47:15Z",
+          "provenance": {
+            "report": "reports/mistral-5-nano-v2.json",
+            "dataset_sha256": "366cb4e49552a6fa9640bbe1c94737e5c7c586d2f9b43ce78a6c35d8c8060c83",
+            "archive_sha256": "01f88b13734d1511cac8b7da1071d01e79267c9248f7d14294edd2166269d0b4",
+            "configurations": [
+              "c1d93c79ae30290b2e1043ee29b3aba6e18e5ced5735c7195012774eaee7adae"
+            ],
+            "upstream_provider": "Mistral",
+            "finish_reasons": {
+              "stop": 597,
+              "error": 1,
+              "length": 2
+            },
+            "prompt_style": "mistral_cookbook_v1",
+            "coordinate_format": "xyxy_normalized_0_to_1000",
+            "protocol": "detection-v2",
+            "native_effort": "maximum",
+            "complete": true,
+            "accepted_failure_count": 0
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "c1d93c79ae30290b2e1043ee29b3aba6e18e5ced5735c7195012774eaee7adae",
+                "record_count": 600,
+                "provider": "openrouter",
+                "model_id": "mistralai/mistral-5-nano",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "max",
+                  "api_parameters": {
+                    "reasoning.effort": "max"
+                  }
+                },
+                "evidence": "recorded_request_profile",
+                "routing": {
+                  "requested_provider_ids": [
+                    "mistral/zdr"
+                  ],
+                  "allow_fallbacks": false,
+                  "zdr": true
+                }
+              }
+            ]
+          }
+        }
+      },
+      "overall": {
+        "task_count": 2,
+        "sample_count": 1200,
+        "tokens": {
+          "input": 2166905,
+          "output": 20860174,
+          "total": 23027079,
+          "average_per_sample": 19189.2
+        },
+        "cost": {
+          "total_usd": 3.242789,
+          "average_per_sample_usd": 0.002702
+        },
+        "speed": {
+          "total_seconds": 78302.256,
+          "average_seconds_per_sample": 65.252
+        }
+      },
+      "protocol": {
+        "name": "full",
+        "status": "incomplete",
+        "runs_present": 4,
+        "runs_required": 22
+      }
+    },
+    {
+      "id": "mistral-5-flash:low",
+      "key": "mistral-5-flash",
+      "name": "Mistral 5 Flash",
+      "lab": "mistral",
+      "effort": "low",
+      "tasks": {
+        "text": {
+          "primary_metric": {
+            "name": "overall",
+            "value": 61.29
+          },
+          "metrics": {
+            "overall": 61.29,
+            "localization_recognition": 38.15,
+            "single_string": 44.35,
+            "structured": 80.66,
+            "transcription": 91.75
+          },
+          "metric_runs": {
+            "overall": [
+              61.29
+            ],
+            "localization_recognition": [
+              38.15
+            ],
+            "single_string": [
+              44.35
+            ],
+            "structured": [
+              80.66
+            ],
+            "transcription": [
+              91.75
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-21T12:33:01Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 0,
+          "tokens": {
+            "input": 989162,
+            "output": 1190064,
+            "total": 2179226,
+            "average_per_sample": 3632.0
+          },
+          "cost": {
+            "total_usd": 0.460881,
+            "average_per_sample_usd": 0.000768
+          },
+          "speed": {
+            "total_seconds": 9034.66,
+            "average_seconds_per_sample": 15.058
+          },
+          "timestamp": "2026-12-21T12:33:01Z",
+          "provenance": {
+            "report": "reports/mistral-5-flash-v2.json",
+            "dataset_sha256": "6a6cbeadcbf0966327cc19aacd165e9b6335d0cf4ee3584f3e0cc18e400141c7",
+            "archive_sha256": "4ebd12757ca7dcd176b602aa90ef14c687852c3b4913492d1d276f74f49865eb",
+            "configurations": [
+              "0a8e85f28645568aef1a14c7989d457001224c7ff20468ec4137835174b9bffa"
+            ],
+            "upstream_provider": "Mistral",
+            "selection_sha256": "3c7e4856c5e6312bbc441cb18b894467062687c27852cf78ccc230f8f8c80832"
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "0a8e85f28645568aef1a14c7989d457001224c7ff20468ec4137835174b9bffa",
+                "record_count": 600,
+                "provider": "openrouter",
+                "model_id": "mistralai/mistral-5-flash",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "low",
+                  "api_parameters": {
+                    "reasoning.effort": "low"
+                  }
+                },
+                "evidence": "recorded_request_profile",
+                "routing": {
+                  "requested_provider_ids": [
+                    "mistral/zdr"
+                  ],
+                  "allow_fallbacks": false,
+                  "zdr": true
+                }
+              }
+            ]
+          }
+        },
+        "detection": {
+          "primary_metric": {
+            "name": "map50",
+            "value": 28.65
+          },
+          "metrics": {
+            "map50": 28.65,
+            "f1": 32.02,
+            "precision": 34.67,
+            "recall": 29.74
+          },
+          "metric_runs": {
+            "map50": [
+              28.65
+            ],
+            "f1": [
+              32.02
+            ],
+            "precision": [
+              34.67
+            ],
+            "recall": [
+              29.74
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-21T13:47:15Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 6,
+          "tokens": {
+            "input": 1177743,
+            "output": 4083264,
+            "total": 5261007,
+            "average_per_sample": 8768.3
+          },
+          "cost": {
+            "total_usd": 1.348642,
+            "average_per_sample_usd": 0.002248
+          },
+          "speed": {
+            "total_seconds": 29611.693,
+            "average_seconds_per_sample": 49.353
+          },
+          "timestamp": "2026-12-21T13:47:15Z",
+          "provenance": {
+            "report": "reports/mistral-5-flash-v2.json",
+            "dataset_sha256": "366cb4e49552a6fa9640bbe1c94737e5c7c586d2f9b43ce78a6c35d8c8060c83",
+            "archive_sha256": "22a12074bcd885085b16ca7fbddf2dd969cb06d7a3e6635bc86a9df3c9856b69",
+            "configurations": [
+              "a8b37444db9ddfc6f06dacf5f48adafa2a44bd8ef047d5e57de64d8814c533c8"
+            ],
+            "upstream_provider": "Mistral",
+            "prompt_style": "mistral_cookbook_v1",
+            "coordinate_format": "xyxy_normalized_0_to_1000",
+            "protocol": "detection-v2",
+            "native_effort": "minimum",
+            "complete": true,
+            "accepted_failure_count": 0
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "a8b37444db9ddfc6f06dacf5f48adafa2a44bd8ef047d5e57de64d8814c533c8",
+                "record_count": 600,
+                "provider": "openrouter",
+                "model_id": "mistralai/mistral-5-flash",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "low",
+                  "api_parameters": {
+                    "reasoning.effort": "low"
+                  }
+                },
+                "evidence": "recorded_request_profile",
+                "routing": {
+                  "requested_provider_ids": [
+                    "mistral/zdr"
+                  ],
+                  "allow_fallbacks": false,
+                  "zdr": true
+                }
+              }
+            ]
+          }
+        }
+      },
+      "overall": {
+        "task_count": 2,
+        "sample_count": 1200,
+        "tokens": {
+          "input": 2166905,
+          "output": 5273328,
+          "total": 7440233,
+          "average_per_sample": 6200.2
+        },
+        "cost": {
+          "total_usd": 1.809523,
+          "average_per_sample_usd": 0.001508
+        },
+        "speed": {
+          "total_seconds": 38646.353,
+          "average_seconds_per_sample": 32.205
+        }
+      },
+      "protocol": {
+        "name": "full",
+        "status": "incomplete",
+        "runs_present": 4,
+        "runs_required": 22
+      }
+    },
+    {
+      "id": "mistral-5-flash:high",
+      "key": "mistral-5-flash",
+      "name": "Mistral 5 Flash",
+      "lab": "mistral",
+      "effort": "high",
+      "tasks": {
+        "text": {
+          "primary_metric": {
+            "name": "overall",
+            "value": 64.21
+          },
+          "metrics": {
+            "overall": 64.21,
+            "localization_recognition": 50.69,
+            "single_string": 44.78,
+            "structured": 82.76,
+            "transcription": 92.57
+          },
+          "metric_runs": {
+            "overall": [
+              64.21
+            ],
+            "localization_recognition": [
+              50.69
+            ],
+            "single_string": [
+              44.78
+            ],
+            "structured": [
+              82.76
+            ],
+            "transcription": [
+              92.57
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-21T12:45:14Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 0,
+          "tokens": {
+            "input": 990244,
+            "output": 3050601,
+            "total": 4040845,
+            "average_per_sample": 6734.7
+          },
+          "cost": {
+            "total_usd": 1.019156,
+            "average_per_sample_usd": 0.001699
+          },
+          "speed": {
+            "total_seconds": 23652.934,
+            "average_seconds_per_sample": 39.422
+          },
+          "timestamp": "2026-12-21T12:45:14Z",
+          "provenance": {
+            "report": "reports/mistral-5-flash-v2.json",
+            "dataset_sha256": "6a6cbeadcbf0966327cc19aacd165e9b6335d0cf4ee3584f3e0cc18e400141c7",
+            "archive_sha256": "cccd85da6ceede1481a272719e8370733d45a5c03b3f789180b19f8905374e09",
+            "configurations": [
+              "0a8e85f28645568aef1a14c7989d457001224c7ff20468ec4137835174b9bffa"
+            ],
+            "upstream_provider": "Mistral",
+            "finish_reasons": {
+              "stop": 599,
+              "error": 1
+            },
+            "selection_sha256": "3c7e4856c5e6312bbc441cb18b894467062687c27852cf78ccc230f8f8c80832"
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "0a8e85f28645568aef1a14c7989d457001224c7ff20468ec4137835174b9bffa",
+                "record_count": 600,
+                "provider": "openrouter",
+                "model_id": "mistralai/mistral-5-flash",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "high",
+                  "api_parameters": {
+                    "reasoning.effort": "high"
+                  }
+                },
+                "evidence": "recorded_request_profile",
+                "routing": {
+                  "requested_provider_ids": [
+                    "mistral/zdr"
+                  ],
+                  "allow_fallbacks": false,
+                  "zdr": true
+                }
+              }
+            ]
+          }
+        },
+        "detection": {
+          "primary_metric": {
+            "name": "map50",
+            "value": 38.4
+          },
+          "metrics": {
+            "map50": 38.4,
+            "f1": 36.09,
+            "precision": 40.35,
+            "recall": 32.64
+          },
+          "metric_runs": {
+            "map50": [
+              38.4
+            ],
+            "f1": [
+              36.09
+            ],
+            "precision": [
+              40.35
+            ],
+            "recall": [
+              32.64
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-21T13:47:15Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 15,
+          "tokens": {
+            "input": 1177743,
+            "output": 14681960,
+            "total": 15859703,
+            "average_per_sample": 26432.8
+          },
+          "cost": {
+            "total_usd": 4.528251,
+            "average_per_sample_usd": 0.007547
+          },
+          "speed": {
+            "total_seconds": 113101.483,
+            "average_seconds_per_sample": 188.502
+          },
+          "timestamp": "2026-12-21T13:47:15Z",
+          "provenance": {
+            "report": "reports/mistral-5-flash-v2.json",
+            "dataset_sha256": "366cb4e49552a6fa9640bbe1c94737e5c7c586d2f9b43ce78a6c35d8c8060c83",
+            "archive_sha256": "0693aded7395a22d6013dc9fbd04104be0e82a4edbef90d3e84c4581bc9c1747",
+            "configurations": [
+              "f3314b56eb1d0383fe3d055c6c9ff3fd1b92daa4572ffefb77785024df755eca"
+            ],
+            "upstream_provider": "Mistral",
+            "prompt_style": "mistral_cookbook_v1",
+            "coordinate_format": "xyxy_normalized_0_to_1000",
+            "protocol": "detection-v2",
+            "native_effort": "maximum",
+            "complete": true,
+            "accepted_failure_count": 0
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "f3314b56eb1d0383fe3d055c6c9ff3fd1b92daa4572ffefb77785024df755eca",
+                "record_count": 600,
+                "provider": "openrouter",
+                "model_id": "mistralai/mistral-5-flash",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "max",
+                  "api_parameters": {
+                    "reasoning.effort": "max"
+                  }
+                },
+                "evidence": "recorded_request_profile",
+                "routing": {
+                  "requested_provider_ids": [
+                    "mistral/zdr"
+                  ],
+                  "allow_fallbacks": false,
+                  "zdr": true
+                }
+              }
+            ]
+          }
+        }
+      },
+      "overall": {
+        "task_count": 2,
+        "sample_count": 1200,
+        "tokens": {
+          "input": 2167987,
+          "output": 17732561,
+          "total": 19900548,
+          "average_per_sample": 16583.8
+        },
+        "cost": {
+          "total_usd": 5.547407,
+          "average_per_sample_usd": 0.004623
+        },
+        "speed": {
+          "total_seconds": 136754.418,
+          "average_seconds_per_sample": 113.962
         }
       },
       "protocol": {
