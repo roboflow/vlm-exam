@@ -34,7 +34,7 @@ from supervision import Detections
 
 from vlm_exam.detection_v2_parsing import ParserMode, effective_format, parse_response
 from vlm_exam.detection_v2_upload import _prepare_xai_image
-from vlm_exam.providers.anthropic import compute_resize_dimensions
+from vlm_exam.providers.anthropic import compute_resize_dimensions, stream_message
 from vlm_exam.providers.base import error_diagnostics
 from vlm_exam.providers.image_upload import (
     OPENAI_MAX_EDGE_PIXELS,
@@ -303,7 +303,9 @@ def infer(
                 or 0
             )
     elif provider == "anthropic":
-        with api.messages.stream(
+        response = stream_message(
+            api,
+            heartbeat=heartbeat,
             model=config["wire"],
             max_tokens=config["max_output_tokens"],
             thinking={"type": "adaptive"},
@@ -324,10 +326,7 @@ def infer(
                     ],
                 }
             ],
-        ) as stream:
-            for event in stream:
-                heartbeat()
-            response = stream.get_final_message()
+        )
         raw = response.model_dump(mode="json")
         text = "".join(block.text for block in response.content if block.type == "text")
         finish = response.stop_reason

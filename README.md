@@ -658,8 +658,25 @@ including invalid outputs and refusals.
 | Claude Sonnet 5.6 | Low / Low | 86.72% | 68.82% |
 | Claude Sonnet 5.6 | High / Max | 89.47% | 72.76% |
 
-Both tasks used Anthropic's streaming Messages API with adaptive thinking,
-a 128,000-token output budget and XYXY pixel coordinates on the uploaded image.
-Pass the [standalone profile](src/vlm_exam/configs/claude-5-6.yaml) with
-`--config` and select `claude-opus-5-6` or `claude-sonnet-5-6`. The High
-leaderboard setting maps to native `high` for text and `max` for detection.
+Both tasks used Anthropic's streaming Messages API with adaptive thinking.
+The [128,000-token output budget includes thinking tokens](https://platform.claude.com/docs/en/build-with-claude/effort).
+Detection and OCR localization use `box_2d` with
+[absolute XYXY pixel coordinates](https://platform.claude.com/docs/en/build-with-claude/vision-coordinates)
+on the image after resizing for upload.
+
+Use the [standalone profile](src/vlm_exam/configs/claude-5-6.yaml) with
+`ANTHROPIC_API_KEY` set for the direct Anthropic API. To check one sample
+per task without publishing results, run these commands from the repository root.
+
+```bash
+config=src/vlm_exam/configs/claude-5-6.yaml
+model=claude-opus-5-6
+vlm-exam text-benchmark --models "$model" --efforts low --config "$config" \
+  --output-directory working-runs/claude-5-6/text --max-samples 1
+vlm-exam run --task detection --models "$model" --effort low --config "$config" \
+  --output-directory working-runs/claude-5-6/detection --max-samples 1
+```
+
+For Sonnet, set `model=claude-sonnet-5-6`. For High, use `--efforts high` for
+text and `--effort high` for detection. These select native `high` and `max`,
+respectively. Keep new OCR runs outside the frozen `results/` inventory.

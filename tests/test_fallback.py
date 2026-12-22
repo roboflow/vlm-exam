@@ -16,13 +16,15 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import anthropic
+import httpx
 import openai
 import pytest
 from PIL import Image
 
 from vlm_exam.config import ModelConfig, PricingConfig, RouteConfig, load_config
 from vlm_exam.providers import build_model_provider
-from vlm_exam.providers.base import Provider, RetryStats, Usage
+from vlm_exam.providers.anthropic import stream_message
+from vlm_exam.providers.base import Provider, RetryStats, Usage, is_retryable_error
 from vlm_exam.providers.fallback import FallbackProvider, is_rate_limit_error
 from vlm_exam.tasks.detection import DetectionCoordinateFormat
 
@@ -171,6 +173,7 @@ class TestBuildModelProvider:
         path = Path(__file__).resolve().parents[1] / "src/vlm_exam/configs"
         config = load_config(path / "claude-5-6.yaml").models[model]
         with patch("anthropic.Anthropic") as client:
+            client.return_value.base_url = "https://api.anthropic.com/"
             provider = build_model_provider(model, config)
             messages = client.return_value.messages
             stream = messages.stream.return_value.__enter__.return_value
@@ -197,6 +200,44 @@ class TestBuildModelProvider:
         assert text == {"type": "text", "text": "read"}
         assert answer == "abcd"
         assert usage == Usage(42, 7, {"stop_reason": "end_turn"})
+
+    def test_claude_interrupted_stream(self) -> None:
+        """Keep partial text from an interrupted stream out of the scorer."""
+        client = MagicMock(base_url="https://api.anthropic.com")
+        stream = client.messages.stream.return_value.__enter__.return_value
+        message = stream.get_final_message.return_value
+        message.content = [MagicMock(type="text", text="partial")]
+        message.stop_reason = None
+        with pytest.raises(httpx.RemoteProtocolError) as error:
+            stream_message(client, model="claude-opus-5-6")
+        assert is_retryable_error(error.value)
+
+    def test_claude_stream_refusal(self) -> None:
+        """Keep terminal refusals as scored responses without retrying."""
+        model = "claude-sonnet-5-6"
+        path = Path(__file__).resolve().parents[1] / "src/vlm_exam/configs"
+        config = load_config(path / "claude-5-6.yaml").models[model]
+        with patch("anthropic.Anthropic") as client:
+            client.return_value.base_url = "https://api.anthropic.com"
+            messages = client.return_value.messages
+            stream = messages.stream.return_value.__enter__.return_value
+            message = stream.get_final_message.return_value
+            message.stop_reason = "refusal"
+            message.content = []
+            answer, usage, _ = build_model_provider(model, config).predict(
+                Image.new("RGB", (10, 10)), "read", "low"
+            )
+        messages.stream.assert_called_once()
+        assert answer == "[model refused to answer]"
+        assert usage.metadata == {"stop_reason": "refusal"}
+
+    @pytest.mark.parametrize("model", ["claude-opus-5-6", "claude-sonnet-5-6"])
+    def test_claude_direct_route(self, model: str) -> None:
+        """Reject a conflicting endpoint before submitting benchmark images."""
+        client = MagicMock(base_url="https://gateway.invalid")
+        with pytest.raises(ValueError, match="ANTHROPIC_BASE_URL"):
+            stream_message(client, model=model)
+        client.messages.stream.assert_not_called()
 
     def test_claude_legacy_request(self) -> None:
         """Keep existing Claude routes on their original request settings."""

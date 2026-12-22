@@ -35,17 +35,26 @@ TEXT_BENCHMARK_PROTOCOL = BenchmarkProtocol(tasks=("text",), repeats=1)
 """Text benchmark: one complete run per model at each of low/high effort."""
 
 
-def inference_hash(model: ModelConfig) -> str:
+def inference_hash(model: ModelConfig, effort: str | None = None) -> str:
     """Fingerprint inference settings without display names or token prices."""
-    settings = {
-        "routes": [
+    routes = []
+    for route in model.routes:
+        options = route.options
+        if route.provider == "anthropic" and options.get("stream") is True:
+            from vlm_exam.providers.anthropic import streaming_profile
+
+            if effort is None:
+                raise ValueError("Streaming Claude text profiles require an effort")
+            options = streaming_profile(options, model.resolution_tier, effort)
+        routes.append(
             {
                 "provider": route.provider,
                 "provider_model_id": route.provider_model_id,
-                **({"options": route.options} if route.options else {}),
+                **({"options": options} if options else {}),
             }
-            for route in model.routes
-        ],
+        )
+    settings = {
+        "routes": routes,
         "resolution_tier": model.resolution_tier,
         "coordinate_format": model.detection_coordinate_format.value,
     }
@@ -61,7 +70,7 @@ def validate_resume(
     }
     if len(current) != len(previous.samples):
         raise ValueError("Resume requires the same complete sample selection")
-    expected_inference = inference_hash(model)
+    expected_inference = inference_hash(model, previous.effort)
     for result in previous.samples:
         sample = current.get(result.metadata.get("sample_id"))
         if (
