@@ -643,3 +643,23 @@ At High, 155 text responses and seven detection responses reached the limit.
 The report lists API finish reasons separately from scoring outcomes.
 We retained all returned responses and retried one request per task at Low
 after a transport error left it without a response.
+
+### Claude Opus 5.6 and Sonnet 5.6
+
+The [Opus report](reports/claude-opus-5-6-v2.json) and
+[Sonnet report](reports/claude-sonnet-5-6-v2.json) cover 600 RF-OCRv2 pairs
+and 600 RF-ODv2 images at each effort. We scored every first response,
+including invalid outputs and refusals.
+
+| Model | Native OCR / detection effort | RF-OCRv2 overall | RF-ODv2 mAP@50 |
+| --- | --- | ---: | ---: |
+| Claude Opus 5.6 | Low / Low | 89.52% | 70.76% |
+| Claude Opus 5.6 | High / Max | 90.16% | 75.59% |
+| Claude Sonnet 5.6 | Low / Low | 86.72% | 68.82% |
+| Claude Sonnet 5.6 | High / Max | 89.47% | 72.76% |
+
+Both tasks used Anthropic's streaming Messages API with adaptive thinking,
+a 128,000-token output budget and XYXY pixel coordinates on the uploaded image.
+Pass the [standalone profile](src/vlm_exam/configs/claude-5-6.yaml) with
+`--config` and select `claude-opus-5-6` or `claude-sonnet-5-6`. The High
+leaderboard setting maps to native `high` for text and `max` for detection.

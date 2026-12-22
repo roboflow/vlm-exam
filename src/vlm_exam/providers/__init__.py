@@ -97,8 +97,8 @@ def create_provider(
     if provider_name in PRE_RESIZING_PROVIDERS:
         kwargs["resolution_tier"] = resolution_tier
     if options:
-        if provider_name not in {"openrouter", "openai", "google", "meta"}:
-            raise ValueError("Route options require OpenRouter, OpenAI, Google or Meta")
+        if provider_name not in {"anthropic", "openrouter", "openai", "google", "meta"}:
+            raise ValueError(f"Route options unsupported for {provider_name}")
         kwargs["options"] = options
     return provider_class(**kwargs)
 

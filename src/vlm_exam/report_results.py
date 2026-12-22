@@ -45,6 +45,12 @@ def _task_result(
         if task == "text"
         else {"returned", "invalid_json", "truncated"}
     )
+    if task == "detection" and report.get("provider") == "anthropic":
+        finishes = row.get("finish_reasons", {})
+        refusals = finishes.get("refusal", 0)
+        if sum(finishes.values()) != count or statuses.get("empty", 0) != refusals:
+            raise ValueError(f"Inconsistent finish reasons in {filename}: {effort}")
+        valid.add("empty")
     if count != 600 or sum(statuses.values()) != count or statuses.keys() - valid:
         raise ValueError(f"Incomplete {task} run in {filename}: {effort}")
     metrics = {key: value * 100 for key, value in row["metrics"].items()}
