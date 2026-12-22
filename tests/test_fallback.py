@@ -12,6 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import anthropic
@@ -19,7 +20,7 @@ import openai
 import pytest
 from PIL import Image
 
-from vlm_exam.config import ModelConfig, PricingConfig, RouteConfig
+from vlm_exam.config import ModelConfig, PricingConfig, RouteConfig, load_config
 from vlm_exam.providers import build_model_provider
 from vlm_exam.providers.base import Provider, RetryStats, Usage
 from vlm_exam.providers.fallback import FallbackProvider, is_rate_limit_error
@@ -163,6 +164,72 @@ class TestFallbackProvider:
 
 
 class TestBuildModelProvider:
+    @pytest.mark.parametrize("model", ["claude-opus-5-6", "claude-sonnet-5-6"])
+    @pytest.mark.parametrize("effort", ["low", "high"])
+    def test_claude_text_stream(self, model: str, effort: str) -> None:
+        """Check that the 5.6 profiles reproduce the direct Messages request."""
+        path = Path(__file__).resolve().parents[1] / "src/vlm_exam/configs"
+        config = load_config(path / "claude-5-6.yaml").models[model]
+        with patch("anthropic.Anthropic") as client:
+            provider = build_model_provider(model, config)
+            assert "base_url" not in client.call_args.kwargs
+            messages = client.return_value.messages
+            stream = messages.stream.return_value.__enter__.return_value
+            message = stream.get_final_message.return_value
+            message.content = [
+                MagicMock(type="thinking"),
+                MagicMock(type="text", text="ab"),
+                MagicMock(type="text", text="cd"),
+            ]
+            message.stop_reason = "end_turn"
+            message.usage = MagicMock(input_tokens=42, output_tokens=7)
+            answer, usage, _ = provider.predict(
+                Image.new("RGB", (10, 10)), "read", effort
+            )
+        messages.create.assert_not_called()
+        messages.stream.assert_called_once()
+        request = messages.stream.call_args.kwargs
+        assert request["model"] == model
+        assert request["max_tokens"] == 128000
+        assert request["thinking"] == {"type": "adaptive"}
+        assert request["output_config"] == {"effort": effort}
+        image, text = request["messages"][0]["content"]
+        assert image["source"]["media_type"] == "image/png"
+        assert text == {"type": "text", "text": "read"}
+        assert answer == "abcd"
+        assert usage == Usage(42, 7, {"stop_reason": "end_turn"})
+
+    def test_claude_stream_refusal(self) -> None:
+        """Keep terminal refusals as scored responses without retrying."""
+        model = "claude-sonnet-5-6"
+        path = Path(__file__).resolve().parents[1] / "src/vlm_exam/configs"
+        config = load_config(path / "claude-5-6.yaml").models[model]
+        with patch("anthropic.Anthropic") as client:
+            messages = client.return_value.messages
+            stream = messages.stream.return_value.__enter__.return_value
+            message = stream.get_final_message.return_value
+            message.stop_reason = "refusal"
+            message.content = []
+            answer, usage, _ = build_model_provider(model, config).predict(
+                Image.new("RGB", (10, 10)), "read", "low"
+            )
+        messages.stream.assert_called_once()
+        assert answer == "[model refused to answer]"
+        assert usage.metadata == {"stop_reason": "refusal"}
+
+    def test_claude_legacy_request(self) -> None:
+        """Keep existing Claude routes on their original request settings."""
+        model = "claude-opus-5-5"
+        with patch("anthropic.Anthropic") as client:
+            provider = build_model_provider(model, load_config().models[model])
+            messages = client.return_value.messages
+            messages.create.return_value.content = []
+            answer, _, _ = provider.predict(Image.new("RGB", (10, 10)), "read", "low")
+        messages.stream.assert_not_called()
+        assert messages.create.call_args.kwargs["max_tokens"] == 16384
+        assert "thinking" not in messages.create.call_args.kwargs
+        assert answer == "[model refused to answer]"
+
     def test_single_route_returns_concrete_provider(self) -> None:
         model_config = ModelConfig(
             name="GPT",

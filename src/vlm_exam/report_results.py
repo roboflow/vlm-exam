@@ -44,10 +44,10 @@ def _task_result(
     valid = (
         {"ok", "invalid_response"}
         if task == "text"
-        else {"returned", "invalid_json", "truncated"}
+        else {"returned", "invalid_json", "truncated", "empty"}
     )
     if task == "detection" and report.get("detection_prompt_style") == mistral.STYLE:
-        valid.update({"empty", "error"})
+        valid.add("error")
         finishes = row["finish_reasons"]
         if (
             sum(finishes.values()) != count

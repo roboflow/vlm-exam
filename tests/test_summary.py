@@ -12,7 +12,12 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import hashlib
+import json
+from collections import Counter
+from dataclasses import replace
 from pathlib import Path
+from statistics import mean
 from typing import Any
 
 import pytest
@@ -23,16 +28,23 @@ from vlm_exam.config import (
     ModelConfig,
     PricingConfig,
     RouteConfig,
+    load_config,
 )
+from vlm_exam.detection_v2 import load_release
+from vlm_exam.detection_v2_runner import validate_request_profile
 from vlm_exam.metrics import BENCHMARK_TASK_NAMES
+from vlm_exam.report_results import _task_result, with_report_results
 from vlm_exam.results import RunResult, SampleResult, save_results
 from vlm_exam.summary import (
     _TASK_DEFINITIONS,
+    BenchmarkSummary,
     build_summary,
     summary_drift,
     summary_to_dict,
 )
 from vlm_exam.tasks.detection import DetectionCoordinateFormat
+from vlm_exam.tasks.text import TEXT_CATEGORIES
+from vlm_exam.text_benchmark import inference_hash
 
 
 def _model(model_id: str, benchmark_protocol: str = "full") -> ModelConfig:
@@ -994,3 +1006,144 @@ def test_standard_run_dispatches_to_v2(monkeypatch) -> None:
     assert result.exit_code == 0, result.output
     assert calls[0][:3] == ("alpha", "low", Path("data/detection/v2"))
     assert calls[0][4] == 30
+
+
+_ROOT = Path(__file__).resolve().parents[1]
+_CONFIGS = _ROOT / "src/vlm_exam/configs"
+_CLAUDE_MODELS = ("claude-opus-5-6", "claude-sonnet-5-6")
+
+
+@pytest.mark.parametrize("key", _CLAUDE_MODELS)
+@pytest.mark.parametrize("lane", ["low", "high"])
+def test_claude_56_coverage_and_scores(key: str, lane: str) -> None:
+    """Check all scored pairs and recompute detection metrics from the subsets."""
+    report = json.loads((_ROOT / "reports" / f"{key}-v2.json").read_text())
+    text = report["arms"][lane]["text"]
+    policy = json.loads((_CONFIGS / "text_release.json").read_text())
+    assert text["dataset_sha256"] == policy["dataset_hash"]
+    assert text["selection_sha256"] == policy["selection_hash"]
+    assert set(text["metrics"]) == {"overall", *TEXT_CATEGORIES}
+    groups = text["subsets"].values()
+    assert sum(s["pairs"] for s in groups) == text["responses"] == policy["pairs"]
+    weighted = sum(s["pairs"] * s["score"] for s in groups)
+    assert text["metrics"]["overall"] == pytest.approx(weighted / policy["pairs"])
+
+    release, cases = load_release(_ROOT)
+    detection = report["arms"][lane]["detection"]
+    assert detection["dataset_sha256"] == release["dataset_sha256"]
+    assert detection["responses"] == release["images"]
+    subsets = detection["subsets"]
+    assert {k: s["images"] for k, s in subsets.items()} == Counter(
+        case["subset"] for case in cases
+    )
+    assert all(s["missing"] == 0 for s in subsets.values())
+    tp, fp, fn = (sum(s[k] for s in subsets.values()) for k in ("tp", "fp", "fn"))
+    assert detection["metrics"] == pytest.approx(
+        {
+            "map50": mean(s["map50"] for s in subsets.values()),
+            "precision": tp / (tp + fp),
+            "recall": tp / (tp + fn),
+            "f1": 2 * tp / (2 * tp + fp + fn),
+        }
+    )
+
+
+@pytest.mark.parametrize("key", _CLAUDE_MODELS)
+@pytest.mark.parametrize(("lane", "arm"), [("low", "minimum"), ("high", "maximum")])
+def test_claude_56_profiles_and_export(key: str, lane: str, arm: str) -> None:
+    """Verify recorded configuration hashes, prices and task-specific efforts."""
+    report = json.loads((_ROOT / "reports" / f"{key}-v2.json").read_text())
+    model = load_config(_CONFIGS / "claude-5-6.yaml").models[key]
+    assert model.provider_model_id == report["model"] == key
+    assert model.detection_v2 == report["request_profile"]
+    assert model.detection_v2 is not None
+    validate_request_profile(model.detection_v2, arm)
+    runs = report["arms"][lane]
+    (route,) = model.routes
+    assert route.options["stream"] is True
+    assert (
+        route.options["max_tokens"] == model.detection_v2["max_output_tokens"] == 128000
+    )
+    recorded = {
+        "base_url": "https://api.anthropic.com",
+        "endpoint": "messages.stream",
+        "max_tokens": route.options["max_tokens"],
+        "thinking": route.options["thinking"],
+        "output_config": {"effort": lane},
+        "upload": f"anthropic_{model.resolution_tier}_lossless",
+    }
+    assert runs["text"]["route_options"] == recorded
+    measured = replace(model, routes=(replace(route, options=recorded),))
+    assert runs["text"]["configuration_sha256"] == inference_hash(measured)
+    assert (
+        model.detection_coordinate_format.value
+        == model.detection_v2["format"]
+        == report["coordinate_format"]
+        == "xyxy_absolute_resized_image"
+    )
+    assert model.detection_v2[arm] == runs["detection"]["native_effort"]
+    encoded = json.dumps(model.detection_v2, sort_keys=True, separators=(",", ":"))
+    assert (
+        runs["detection"]["configuration_sha256"]
+        == hashlib.sha256(encoded.encode()).hexdigest()
+    )
+    summary = with_report_results(
+        BenchmarkSummary(None, (), [], []), _ROOT / "results", lane, {key}, {}
+    )
+    (row,) = summary_to_dict(summary)["models"]
+    assert set(row["tasks"]) == {"text", "detection"}
+    for task, result in row["tasks"].items():
+        run = runs[task]
+        assert (
+            result["evaluated_sample_count"]
+            == sum(run["finish_reasons"].values())
+            == 600
+        )
+        assert result["metrics"] == {
+            k: round(v * 100, 2) for k, v in run["metrics"].items()
+        }
+        (variant,) = result["configuration_details"]["variants"]
+        native = lane if task == "text" or lane == "low" else "max"
+        assert variant["model_id"] == key
+        assert report["max_completion_tokens"] == 128000
+        assert variant["max_output_tokens"] == {"status": "explicit", "value": 128000}
+        assert variant["id"] == run["configuration_sha256"]
+        assert variant["reasoning"]["api_parameters"] == {
+            "thinking.type": "adaptive",
+            "output_config.effort": native,
+        }
+        cost = (
+            run["input_tokens"] * model.pricing.input_per_million_tokens
+            + run["output_tokens"] * model.pricing.output_per_million_tokens
+        ) / 1_000_000
+        assert run["standard_rate_usd"] == pytest.approx(cost)
+
+    statuses = runs["detection"]["response_status"]
+    assert statuses.get("empty", 0) == runs["detection"]["finish_reasons"].get(
+        "refusal", 0
+    )
+    failures = statuses.get("invalid_json", 0) + statuses.get("empty", 0)
+    assert row["tasks"]["detection"]["failed_sample_count"] == failures
+
+
+@pytest.mark.parametrize("reason", ["refusal", "max_tokens"])
+def test_empty_detection_counts_as_evaluated(reason: str) -> None:
+    """Include returned empty predictions regardless of the stop reason."""
+    path = _ROOT / "reports/claude-opus-5-6-v2.json"
+    report = json.loads(path.read_text())
+    run = report["arms"]["high"]["detection"]
+    assert run["response_status"] == {"returned": 599, "empty": 1}
+    run["finish_reasons"] = {"end_turn": 599, reason: 1}
+    result = _task_result(report, "detection", "high", "", path.name)
+    assert result.evaluated_sample_count == result.sample_count == 600
+    assert result.failed_sample_count == 1
+
+
+def test_missing_detection_is_not_an_empty_prediction() -> None:
+    """Reject a missing detection even when all other responses are scored."""
+    path = _ROOT / "reports/claude-opus-5-6-v2.json"
+    report = json.loads(path.read_text())
+    run = report["arms"]["high"]["detection"]
+    run["response_status"] = {"returned": 598, "empty": 1, "missing": 1}
+    with pytest.raises(ValueError, match="Incomplete detection run"):
+        _task_result(report, "detection", "high", "", path.name)

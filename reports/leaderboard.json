@@ -124,6 +124,54 @@
     }
   },
   {
+    "key": "claude-opus-5-6",
+    "name": "Claude Opus 5.6",
+    "lab": "anthropic",
+    "report": "claude-opus-5-6-v2.json",
+    "lanes": {
+      "low": {
+        "text": {
+          "timestamp": "2026-12-21T21:28:10Z"
+        },
+        "detection": {
+          "timestamp": "2026-12-21T21:31:35Z"
+        }
+      },
+      "high": {
+        "text": {
+          "timestamp": "2026-12-21T21:28:10Z"
+        },
+        "detection": {
+          "timestamp": "2026-12-21T21:31:43Z"
+        }
+      }
+    }
+  },
+  {
+    "key": "claude-sonnet-5-6",
+    "name": "Claude Sonnet 5.6",
+    "lab": "anthropic",
+    "report": "claude-sonnet-5-6-v2.json",
+    "lanes": {
+      "low": {
+        "text": {
+          "timestamp": "2026-12-21T21:28:10Z"
+        },
+        "detection": {
+          "timestamp": "2026-12-21T21:31:33Z"
+        }
+      },
+      "high": {
+        "text": {
+          "timestamp": "2026-12-21T21:28:10Z"
+        },
+        "detection": {
+          "timestamp": "2026-12-21T21:31:40Z"
+        }
+      }
+    }
+  },
+  {
     "key": "mistral-5-nano",
     "name": "Mistral 5 Nano",
     "lab": "mistral",

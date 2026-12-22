@@ -15,11 +15,13 @@
 import base64
 import io
 import math
+from typing import Any
 
 import anthropic
 from PIL import Image
 
 from vlm_exam.providers.base import (
+    EMPTY_RESPONSE_TEXT,
     REQUEST_TIMEOUT_SECONDS,
     Provider,
     RetryStats,
@@ -127,7 +129,21 @@ class AnthropicProvider(Provider):
         api_key: str | None = None,
         provider_model_id: str | None = None,
         resolution_tier: str = DEFAULT_RESOLUTION_TIER,
+        options: dict[str, Any] | None = None,
     ) -> None:
+        settings = dict(options or {})
+        self._stream = settings.pop("stream", False)
+        if not isinstance(self._stream, bool) or settings.keys() - {
+            "max_tokens",
+            "thinking",
+        }:
+            raise ValueError("Unsupported Anthropic request options")
+        if "thinking" in settings and settings["thinking"] != {"type": "adaptive"}:
+            raise ValueError("Unsupported Anthropic thinking setting")
+        self._options = {"max_tokens": 16384, **settings}
+        limit = self._options["max_tokens"]
+        if type(limit) is not int or limit < 1:
+            raise ValueError("Invalid Anthropic max_tokens")
         self._model = model
         self._wire_model_id = provider_model_id or model
         self._max_edge, self._max_tokens = resolution_tier_limits(resolution_tier)
@@ -153,6 +169,12 @@ class AnthropicProvider(Provider):
         image.save(buffer, format="PNG")
         return base64.standard_b64encode(buffer.getvalue()).decode("utf-8")
 
+    def _request(self, **params: Any) -> anthropic.types.Message:
+        if self._stream:
+            with self._client.messages.stream(**params) as stream:
+                return stream.get_final_message()
+        return self._client.messages.create(**params)
+
     def predict(
         self,
         image: Image.Image,
@@ -162,9 +184,9 @@ class AnthropicProvider(Provider):
         base64_data = self._prepare_image(image)
 
         message, retry_stats = call_with_retries(
-            lambda: self._client.messages.create(
+            lambda: self._request(
                 model=self._wire_model_id,
-                max_tokens=16384,
+                **self._options,
                 output_config={"effort": effort},
                 messages=[
                     {
@@ -189,13 +211,22 @@ class AnthropicProvider(Provider):
         # Claude answers refusals with stop_reason "refusal" and no content
         # blocks; record that as a wrong answer instead of a run error so
         # resume logic does not retry it forever.
-        answer = text_blocks[0].strip() if text_blocks else _REFUSAL_TEXT
+        if self._stream:
+            empty = (
+                _REFUSAL_TEXT
+                if message.stop_reason == "refusal"
+                else EMPTY_RESPONSE_TEXT
+            )
+            answer = "".join(text_blocks).strip() or empty
+        else:
+            answer = text_blocks[0].strip() if text_blocks else _REFUSAL_TEXT
 
         return (
             answer,
             Usage(
                 input_tokens=message.usage.input_tokens,
                 output_tokens=message.usage.output_tokens,
+                metadata={"stop_reason": message.stop_reason} if self._stream else {},
             ),
             retry_stats,
         )
