@@ -643,3 +643,42 @@ At High, 155 text responses and seven detection responses reached the limit.
 The report lists API finish reasons separately from scoring outcomes.
 We retained all returned responses and retried one request per task at Low
 after a transport error left it without a response.
+
+### Claude Opus 5.6 and Sonnet 5.6
+
+The [Opus report](reports/claude-opus-5-6-v2.json) and
+[Sonnet report](reports/claude-sonnet-5-6-v2.json) cover 600 RF-OCRv2 pairs
+and 600 RF-ODv2 images at each effort. We scored every first response,
+including invalid outputs and refusals.
+
+| Model | Native OCR / detection effort | RF-OCRv2 overall | RF-ODv2 mAP@50 |
+| --- | --- | ---: | ---: |
+| Claude Opus 5.6 | Low / Low | 89.52% | 70.76% |
+| Claude Opus 5.6 | High / Max | 90.16% | 75.59% |
+| Claude Sonnet 5.6 | Low / Low | 86.72% | 68.82% |
+| Claude Sonnet 5.6 | High / Max | 89.47% | 72.76% |
+
+Both tasks used Anthropic's streaming Messages API with adaptive thinking.
+The [128,000-token output budget includes thinking tokens](https://platform.claude.com/docs/en/build-with-claude/effort).
+Detection and OCR localization use `box_2d` with
+[absolute XYXY pixel coordinates](https://platform.claude.com/docs/en/build-with-claude/vision-coordinates)
+on the image after resizing for upload.
+
+Use the [standalone profile](src/vlm_exam/configs/claude-5-6.yaml) for new runs.
+The original OCR runner recorded the effort in each configuration hash.
+The standard CLI hashes the shared profile, so it cannot resume those archives.
+Set `ANTHROPIC_API_KEY` for the direct Anthropic API. To check one sample per
+task without publishing results, run these commands from the repository root.
+
+```bash
+config=src/vlm_exam/configs/claude-5-6.yaml
+model=claude-opus-5-6
+vlm-exam text-benchmark --models "$model" --efforts low --config "$config" \
+  --output-directory working-runs/claude-5-6/text --max-samples 1
+vlm-exam run --task detection --models "$model" --effort low --config "$config" \
+  --output-directory working-runs/claude-5-6/detection --max-samples 1
+```
+
+For Sonnet, set `model=claude-sonnet-5-6`. For High, use `--efforts high` for
+text and `--effort high` for detection. These select native `high` and `max`,
+respectively. Keep new OCR runs outside the frozen `results/` inventory.

@@ -8202,7 +8202,7 @@
       }
     }
   },
-  "generated_at": "2026-12-18T14:37:50Z",
+  "generated_at": "2026-12-21T21:31:43Z",
   "overview_tasks": [
     "text",
     "counting",
@@ -73360,6 +73360,822 @@
         "speed": {
           "total_seconds": 83614.688,
           "average_seconds_per_sample": 69.679
+        }
+      },
+      "protocol": {
+        "name": "full",
+        "status": "incomplete",
+        "runs_present": 4,
+        "runs_required": 22
+      }
+    },
+    {
+      "id": "claude-opus-5-6:low",
+      "key": "claude-opus-5-6",
+      "name": "Claude Opus 5.6",
+      "lab": "anthropic",
+      "effort": "low",
+      "tasks": {
+        "text": {
+          "primary_metric": {
+            "name": "overall",
+            "value": 89.52
+          },
+          "metrics": {
+            "overall": 89.52,
+            "localization_recognition": 83.89,
+            "single_string": 85.22,
+            "structured": 94.13,
+            "transcription": 98.24
+          },
+          "metric_runs": {
+            "overall": [
+              89.52
+            ],
+            "localization_recognition": [
+              83.89
+            ],
+            "single_string": [
+              85.22
+            ],
+            "structured": [
+              94.13
+            ],
+            "transcription": [
+              98.24
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-21T21:28:10Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 0,
+          "tokens": {
+            "input": 1459295,
+            "output": 196314,
+            "total": 1655609,
+            "average_per_sample": 2759.3
+          },
+          "cost": {
+            "total_usd": 9.76346,
+            "average_per_sample_usd": 0.016272
+          },
+          "speed": {
+            "total_seconds": 2082.593,
+            "average_seconds_per_sample": 3.471
+          },
+          "timestamp": "2026-12-21T21:28:10Z",
+          "provenance": {
+            "report": "reports/claude-opus-5-6-v2.json",
+            "dataset_sha256": "6a6cbeadcbf0966327cc19aacd165e9b6335d0cf4ee3584f3e0cc18e400141c7",
+            "archive_sha256": "fedee9f003f394849cfcbedcbeefc46e472fa478208967265444d3240c1e864e",
+            "configurations": [
+              "3707013698f3e2fe950b170a6f684e9b0d3f40430354b2576393dd6bb8d5e300"
+            ],
+            "selection_sha256": "3c7e4856c5e6312bbc441cb18b894467062687c27852cf78ccc230f8f8c80832"
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "3707013698f3e2fe950b170a6f684e9b0d3f40430354b2576393dd6bb8d5e300",
+                "record_count": 600,
+                "provider": "anthropic",
+                "model_id": "claude-opus-5-6",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "low",
+                  "api_parameters": {
+                    "thinking.type": "adaptive",
+                    "output_config.effort": "low"
+                  }
+                },
+                "evidence": "recorded_request_profile"
+              }
+            ]
+          }
+        },
+        "detection": {
+          "primary_metric": {
+            "name": "map50",
+            "value": 70.76
+          },
+          "metrics": {
+            "map50": 70.76,
+            "f1": 78.36,
+            "precision": 89.35,
+            "recall": 69.79
+          },
+          "metric_runs": {
+            "map50": [
+              70.76
+            ],
+            "f1": [
+              78.36
+            ],
+            "precision": [
+              89.35
+            ],
+            "recall": [
+              69.79
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-21T21:31:35Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 1,
+          "tokens": {
+            "input": 1682804,
+            "output": 1003093,
+            "total": 2685897,
+            "average_per_sample": 4476.5
+          },
+          "cost": {
+            "total_usd": 26.793076,
+            "average_per_sample_usd": 0.044655
+          },
+          "speed": {
+            "total_seconds": 7525.849,
+            "average_seconds_per_sample": 12.543
+          },
+          "timestamp": "2026-12-21T21:31:35Z",
+          "provenance": {
+            "report": "reports/claude-opus-5-6-v2.json",
+            "dataset_sha256": "366cb4e49552a6fa9640bbe1c94737e5c7c586d2f9b43ce78a6c35d8c8060c83",
+            "archive_sha256": "785e4246111567d883b7b61a102ccb70ece7ab936b9d1c0ef3405473cc77876f",
+            "configurations": [
+              "6968677afe778a2c781a883d7ee7ee69ca8a41308659cf60c7f69db0c4210f05"
+            ],
+            "protocol": "detection-v2",
+            "native_effort": "minimum",
+            "complete": true,
+            "accepted_failure_count": 0
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "6968677afe778a2c781a883d7ee7ee69ca8a41308659cf60c7f69db0c4210f05",
+                "record_count": 600,
+                "provider": "anthropic",
+                "model_id": "claude-opus-5-6",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "low",
+                  "api_parameters": {
+                    "thinking.type": "adaptive",
+                    "output_config.effort": "low"
+                  }
+                },
+                "evidence": "recorded_request_profile"
+              }
+            ]
+          }
+        }
+      },
+      "overall": {
+        "task_count": 2,
+        "sample_count": 1200,
+        "tokens": {
+          "input": 3142099,
+          "output": 1199407,
+          "total": 4341506,
+          "average_per_sample": 3617.9
+        },
+        "cost": {
+          "total_usd": 36.556536,
+          "average_per_sample_usd": 0.030464
+        },
+        "speed": {
+          "total_seconds": 9608.442,
+          "average_seconds_per_sample": 8.007
+        }
+      },
+      "protocol": {
+        "name": "full",
+        "status": "incomplete",
+        "runs_present": 4,
+        "runs_required": 22
+      }
+    },
+    {
+      "id": "claude-opus-5-6:high",
+      "key": "claude-opus-5-6",
+      "name": "Claude Opus 5.6",
+      "lab": "anthropic",
+      "effort": "high",
+      "tasks": {
+        "text": {
+          "primary_metric": {
+            "name": "overall",
+            "value": 90.16
+          },
+          "metrics": {
+            "overall": 90.16,
+            "localization_recognition": 84.09,
+            "single_string": 86.09,
+            "structured": 94.87,
+            "transcription": 98.22
+          },
+          "metric_runs": {
+            "overall": [
+              90.16
+            ],
+            "localization_recognition": [
+              84.09
+            ],
+            "single_string": [
+              86.09
+            ],
+            "structured": [
+              94.87
+            ],
+            "transcription": [
+              98.22
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-21T21:28:10Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 0,
+          "tokens": {
+            "input": 1459295,
+            "output": 284377,
+            "total": 1743672,
+            "average_per_sample": 2906.1
+          },
+          "cost": {
+            "total_usd": 11.52472,
+            "average_per_sample_usd": 0.019208
+          },
+          "speed": {
+            "total_seconds": 2763.526,
+            "average_seconds_per_sample": 4.606
+          },
+          "timestamp": "2026-12-21T21:28:10Z",
+          "provenance": {
+            "report": "reports/claude-opus-5-6-v2.json",
+            "dataset_sha256": "6a6cbeadcbf0966327cc19aacd165e9b6335d0cf4ee3584f3e0cc18e400141c7",
+            "archive_sha256": "f0276c60016362b93e2b21b646ce490bb946644585eef9eb1e58946f2ff45aa3",
+            "configurations": [
+              "f02ee6616e524d8717a6791f0808d29dd901ab841e070ae4a7d1186c1258cf1e"
+            ],
+            "selection_sha256": "3c7e4856c5e6312bbc441cb18b894467062687c27852cf78ccc230f8f8c80832"
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "f02ee6616e524d8717a6791f0808d29dd901ab841e070ae4a7d1186c1258cf1e",
+                "record_count": 600,
+                "provider": "anthropic",
+                "model_id": "claude-opus-5-6",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "high",
+                  "api_parameters": {
+                    "thinking.type": "adaptive",
+                    "output_config.effort": "high"
+                  }
+                },
+                "evidence": "recorded_request_profile"
+              }
+            ]
+          }
+        },
+        "detection": {
+          "primary_metric": {
+            "name": "map50",
+            "value": 75.59
+          },
+          "metrics": {
+            "map50": 75.59,
+            "f1": 85.26,
+            "precision": 87.63,
+            "recall": 83.02
+          },
+          "metric_runs": {
+            "map50": [
+              75.59
+            ],
+            "f1": [
+              85.26
+            ],
+            "precision": [
+              87.63
+            ],
+            "recall": [
+              83.02
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-21T21:31:43Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 1,
+          "tokens": {
+            "input": 1682804,
+            "output": 3852649,
+            "total": 5535453,
+            "average_per_sample": 9225.8
+          },
+          "cost": {
+            "total_usd": 83.784196,
+            "average_per_sample_usd": 0.13964
+          },
+          "speed": {
+            "total_seconds": 27986.719,
+            "average_seconds_per_sample": 46.645
+          },
+          "timestamp": "2026-12-21T21:31:43Z",
+          "provenance": {
+            "report": "reports/claude-opus-5-6-v2.json",
+            "dataset_sha256": "366cb4e49552a6fa9640bbe1c94737e5c7c586d2f9b43ce78a6c35d8c8060c83",
+            "archive_sha256": "ffaaaccc51933b1698997b896f3144ab7064dd48002ce59f34fe45089dd53cd1",
+            "configurations": [
+              "6968677afe778a2c781a883d7ee7ee69ca8a41308659cf60c7f69db0c4210f05"
+            ],
+            "protocol": "detection-v2",
+            "native_effort": "maximum",
+            "complete": true,
+            "accepted_failure_count": 0
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "6968677afe778a2c781a883d7ee7ee69ca8a41308659cf60c7f69db0c4210f05",
+                "record_count": 600,
+                "provider": "anthropic",
+                "model_id": "claude-opus-5-6",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "max",
+                  "api_parameters": {
+                    "thinking.type": "adaptive",
+                    "output_config.effort": "max"
+                  }
+                },
+                "evidence": "recorded_request_profile"
+              }
+            ]
+          }
+        }
+      },
+      "overall": {
+        "task_count": 2,
+        "sample_count": 1200,
+        "tokens": {
+          "input": 3142099,
+          "output": 4137026,
+          "total": 7279125,
+          "average_per_sample": 6065.9
+        },
+        "cost": {
+          "total_usd": 95.308916,
+          "average_per_sample_usd": 0.079424
+        },
+        "speed": {
+          "total_seconds": 30750.245,
+          "average_seconds_per_sample": 25.625
+        }
+      },
+      "protocol": {
+        "name": "full",
+        "status": "incomplete",
+        "runs_present": 4,
+        "runs_required": 22
+      }
+    },
+    {
+      "id": "claude-sonnet-5-6:low",
+      "key": "claude-sonnet-5-6",
+      "name": "Claude Sonnet 5.6",
+      "lab": "anthropic",
+      "effort": "low",
+      "tasks": {
+        "text": {
+          "primary_metric": {
+            "name": "overall",
+            "value": 86.72
+          },
+          "metrics": {
+            "overall": 86.72,
+            "localization_recognition": 81.38,
+            "single_string": 78.7,
+            "structured": 94.56,
+            "transcription": 97.1
+          },
+          "metric_runs": {
+            "overall": [
+              86.72
+            ],
+            "localization_recognition": [
+              81.38
+            ],
+            "single_string": [
+              78.7
+            ],
+            "structured": [
+              94.56
+            ],
+            "transcription": [
+              97.1
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-21T21:28:10Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 0,
+          "tokens": {
+            "input": 1459295,
+            "output": 228971,
+            "total": 1688266,
+            "average_per_sample": 2813.8
+          },
+          "cost": {
+            "total_usd": 5.2083,
+            "average_per_sample_usd": 0.008681
+          },
+          "speed": {
+            "total_seconds": 1971.105,
+            "average_seconds_per_sample": 3.285
+          },
+          "timestamp": "2026-12-21T21:28:10Z",
+          "provenance": {
+            "report": "reports/claude-sonnet-5-6-v2.json",
+            "dataset_sha256": "6a6cbeadcbf0966327cc19aacd165e9b6335d0cf4ee3584f3e0cc18e400141c7",
+            "archive_sha256": "476ef397960f1e38c12f94e6a68a15cf5444db429a470fd34937ca8cc846f798",
+            "configurations": [
+              "a31406afc1b2c4b6f8a6baaf60217f5deaa006a427c3c3acab461f85e048c76d"
+            ],
+            "selection_sha256": "3c7e4856c5e6312bbc441cb18b894467062687c27852cf78ccc230f8f8c80832"
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "a31406afc1b2c4b6f8a6baaf60217f5deaa006a427c3c3acab461f85e048c76d",
+                "record_count": 600,
+                "provider": "anthropic",
+                "model_id": "claude-sonnet-5-6",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "low",
+                  "api_parameters": {
+                    "thinking.type": "adaptive",
+                    "output_config.effort": "low"
+                  }
+                },
+                "evidence": "recorded_request_profile"
+              }
+            ]
+          }
+        },
+        "detection": {
+          "primary_metric": {
+            "name": "map50",
+            "value": 68.82
+          },
+          "metrics": {
+            "map50": 68.82,
+            "f1": 73.73,
+            "precision": 89.46,
+            "recall": 62.71
+          },
+          "metric_runs": {
+            "map50": [
+              68.82
+            ],
+            "f1": [
+              73.73
+            ],
+            "precision": [
+              89.46
+            ],
+            "recall": [
+              62.71
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-21T21:31:33Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 4,
+          "tokens": {
+            "input": 1682804,
+            "output": 927068,
+            "total": 2609872,
+            "average_per_sample": 4349.8
+          },
+          "cost": {
+            "total_usd": 12.636288,
+            "average_per_sample_usd": 0.02106
+          },
+          "speed": {
+            "total_seconds": 5506.333,
+            "average_seconds_per_sample": 9.177
+          },
+          "timestamp": "2026-12-21T21:31:33Z",
+          "provenance": {
+            "report": "reports/claude-sonnet-5-6-v2.json",
+            "dataset_sha256": "366cb4e49552a6fa9640bbe1c94737e5c7c586d2f9b43ce78a6c35d8c8060c83",
+            "archive_sha256": "4ff5e3d4903a88daea28c68589ad7dba8984477c49740195c67d86cb39bc3775",
+            "configurations": [
+              "a2448a74a5c9723f609621880acb004eeaa5b6467766f63ff475f34861d3db43"
+            ],
+            "protocol": "detection-v2",
+            "native_effort": "minimum",
+            "complete": true,
+            "accepted_failure_count": 0
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "a2448a74a5c9723f609621880acb004eeaa5b6467766f63ff475f34861d3db43",
+                "record_count": 600,
+                "provider": "anthropic",
+                "model_id": "claude-sonnet-5-6",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "low",
+                  "api_parameters": {
+                    "thinking.type": "adaptive",
+                    "output_config.effort": "low"
+                  }
+                },
+                "evidence": "recorded_request_profile"
+              }
+            ]
+          }
+        }
+      },
+      "overall": {
+        "task_count": 2,
+        "sample_count": 1200,
+        "tokens": {
+          "input": 3142099,
+          "output": 1156039,
+          "total": 4298138,
+          "average_per_sample": 3581.8
+        },
+        "cost": {
+          "total_usd": 17.844588,
+          "average_per_sample_usd": 0.01487
+        },
+        "speed": {
+          "total_seconds": 7477.438,
+          "average_seconds_per_sample": 6.231
+        }
+      },
+      "protocol": {
+        "name": "full",
+        "status": "incomplete",
+        "runs_present": 4,
+        "runs_required": 22
+      }
+    },
+    {
+      "id": "claude-sonnet-5-6:high",
+      "key": "claude-sonnet-5-6",
+      "name": "Claude Sonnet 5.6",
+      "lab": "anthropic",
+      "effort": "high",
+      "tasks": {
+        "text": {
+          "primary_metric": {
+            "name": "overall",
+            "value": 89.47
+          },
+          "metrics": {
+            "overall": 89.47,
+            "localization_recognition": 83.13,
+            "single_string": 84.78,
+            "structured": 94.87,
+            "transcription": 97.61
+          },
+          "metric_runs": {
+            "overall": [
+              89.47
+            ],
+            "localization_recognition": [
+              83.13
+            ],
+            "single_string": [
+              84.78
+            ],
+            "structured": [
+              94.87
+            ],
+            "transcription": [
+              97.61
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-21T21:28:10Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 0,
+          "tokens": {
+            "input": 1459295,
+            "output": 451442,
+            "total": 1910737,
+            "average_per_sample": 3184.6
+          },
+          "cost": {
+            "total_usd": 7.43301,
+            "average_per_sample_usd": 0.012388
+          },
+          "speed": {
+            "total_seconds": 3338.784,
+            "average_seconds_per_sample": 5.565
+          },
+          "timestamp": "2026-12-21T21:28:10Z",
+          "provenance": {
+            "report": "reports/claude-sonnet-5-6-v2.json",
+            "dataset_sha256": "6a6cbeadcbf0966327cc19aacd165e9b6335d0cf4ee3584f3e0cc18e400141c7",
+            "archive_sha256": "bdb48531457f1ad4792e07ba31077fde90da551e40f6c815fdd5c049994d221c",
+            "configurations": [
+              "f68c80160174848ebe8af1fa9ccd310809d4ae135aea03d4cffbee87f7c728d9"
+            ],
+            "selection_sha256": "3c7e4856c5e6312bbc441cb18b894467062687c27852cf78ccc230f8f8c80832"
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "f68c80160174848ebe8af1fa9ccd310809d4ae135aea03d4cffbee87f7c728d9",
+                "record_count": 600,
+                "provider": "anthropic",
+                "model_id": "claude-sonnet-5-6",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "high",
+                  "api_parameters": {
+                    "thinking.type": "adaptive",
+                    "output_config.effort": "high"
+                  }
+                },
+                "evidence": "recorded_request_profile"
+              }
+            ]
+          }
+        },
+        "detection": {
+          "primary_metric": {
+            "name": "map50",
+            "value": 72.76
+          },
+          "metrics": {
+            "map50": 72.76,
+            "f1": 83.04,
+            "precision": 86.23,
+            "recall": 80.08
+          },
+          "metric_runs": {
+            "map50": [
+              72.76
+            ],
+            "f1": [
+              83.04
+            ],
+            "precision": [
+              86.23
+            ],
+            "recall": [
+              80.08
+            ]
+          },
+          "run_count": 1,
+          "timestamps": [
+            "2026-12-21T21:31:40Z"
+          ],
+          "sample_count": 600,
+          "evaluated_sample_count": 600,
+          "failed_sample_count": 1,
+          "tokens": {
+            "input": 1682804,
+            "output": 3699254,
+            "total": 5382058,
+            "average_per_sample": 8970.1
+          },
+          "cost": {
+            "total_usd": 40.358148,
+            "average_per_sample_usd": 0.067264
+          },
+          "speed": {
+            "total_seconds": 20644.633,
+            "average_seconds_per_sample": 34.408
+          },
+          "timestamp": "2026-12-21T21:31:40Z",
+          "provenance": {
+            "report": "reports/claude-sonnet-5-6-v2.json",
+            "dataset_sha256": "366cb4e49552a6fa9640bbe1c94737e5c7c586d2f9b43ce78a6c35d8c8060c83",
+            "archive_sha256": "05fc5e683e830ae299198b9eea613280554e0353631468235a92b035c5ea6f00",
+            "configurations": [
+              "a2448a74a5c9723f609621880acb004eeaa5b6467766f63ff475f34861d3db43"
+            ],
+            "protocol": "detection-v2",
+            "native_effort": "maximum",
+            "complete": true,
+            "accepted_failure_count": 0
+          },
+          "configuration_details": {
+            "status": "uniform",
+            "record_count": 600,
+            "variants": [
+              {
+                "id": "a2448a74a5c9723f609621880acb004eeaa5b6467766f63ff475f34861d3db43",
+                "record_count": 600,
+                "provider": "anthropic",
+                "model_id": "claude-sonnet-5-6",
+                "max_output_tokens": {
+                  "status": "explicit",
+                  "value": 128000
+                },
+                "reasoning": {
+                  "kind": "level",
+                  "value": "max",
+                  "api_parameters": {
+                    "thinking.type": "adaptive",
+                    "output_config.effort": "max"
+                  }
+                },
+                "evidence": "recorded_request_profile"
+              }
+            ]
+          }
+        }
+      },
+      "overall": {
+        "task_count": 2,
+        "sample_count": 1200,
+        "tokens": {
+          "input": 3142099,
+          "output": 4150696,
+          "total": 7292795,
+          "average_per_sample": 6077.3
+        },
+        "cost": {
+          "total_usd": 47.791158,
+          "average_per_sample_usd": 0.039826
+        },
+        "speed": {
+          "total_seconds": 23983.417,
+          "average_seconds_per_sample": 19.986
         }
       },
       "protocol": {

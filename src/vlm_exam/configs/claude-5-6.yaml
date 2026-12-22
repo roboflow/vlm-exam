@@ -1,0 +1,47 @@
+labs:
+  anthropic:
+    name: Anthropic
+    color: "#D97757"
+    logo_url: https://svgl.app/library/anthropic_black.svg
+models:
+  claude-opus-5-6:
+    name: Claude Opus 5.6
+    lab: anthropic
+    routes:
+      - provider: anthropic
+        provider_model_id: claude-opus-5-6
+        options: &text_options
+          max_tokens: 128000
+          thinking: {type: adaptive}
+          stream: true
+    resolution_tier: high
+    detection_coordinate_format: xyxy_absolute_resized_image
+    pricing:
+      input_per_million_tokens: 4.0
+      output_per_million_tokens: 20.0
+    detection_v2:
+      provider: anthropic
+      wire: claude-opus-5-6
+      format: xyxy_absolute_resized_image
+      minimum: low
+      maximum: max
+      max_output_tokens: 128000
+  claude-sonnet-5-6:
+    name: Claude Sonnet 5.6
+    lab: anthropic
+    routes:
+      - provider: anthropic
+        provider_model_id: claude-sonnet-5-6
+        options: *text_options
+    resolution_tier: high
+    detection_coordinate_format: xyxy_absolute_resized_image
+    pricing:
+      input_per_million_tokens: 2.0
+      output_per_million_tokens: 10.0
+    detection_v2:
+      provider: anthropic
+      wire: claude-sonnet-5-6
+      format: xyxy_absolute_resized_image
+      minimum: low
+      maximum: max
+      max_output_tokens: 128000
