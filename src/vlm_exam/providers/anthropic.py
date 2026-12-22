@@ -15,11 +15,9 @@
 import base64
 import io
 import math
-from collections.abc import Callable
 from typing import Any
 
 import anthropic
-import httpx
 from PIL import Image
 
 from vlm_exam.providers.base import (
@@ -32,8 +30,6 @@ from vlm_exam.providers.base import (
 )
 
 _REFUSAL_TEXT = "[model refused to answer]"
-_DIRECT_URL = "https://api.anthropic.com"
-_DIRECT_MODELS = {"claude-opus-5-6", "claude-sonnet-5-6"}
 
 RESOLUTION_TIERS: dict[str, tuple[int, int]] = {
     "standard": (1568, 1568),
@@ -45,45 +41,6 @@ DEFAULT_RESOLUTION_TIER = "high"
 """Tier assumed when a model does not declare one."""
 
 _MAX_EDGE, _MAX_TOKENS = RESOLUTION_TIERS[DEFAULT_RESOLUTION_TIER]
-
-
-def streaming_profile(
-    options: dict[str, Any], resolution_tier: str, effort: str
-) -> dict[str, Any]:
-    """Resolve the request settings recorded by the streaming text runner."""
-    settings = options.copy()
-    settings.pop("stream")
-    return {
-        **settings,
-        "base_url": _DIRECT_URL,
-        "endpoint": "messages.stream",
-        "upload": f"anthropic_{resolution_tier}_lossless",
-        "output_config": {"effort": effort},
-    }
-
-
-def stream_message(
-    client: anthropic.Anthropic,
-    *,
-    heartbeat: Callable[[], None] | None = None,
-    **params: Any,
-) -> anthropic.types.Message:
-    """Read a complete Messages response, rejecting interrupted streams."""
-    if (
-        params["model"] in _DIRECT_MODELS
-        and str(client.base_url).rstrip("/") != _DIRECT_URL
-    ):
-        raise ValueError(
-            "Claude 5.6 requires the direct API. Check ANTHROPIC_BASE_URL."
-        )
-    with client.messages.stream(**params) as stream:
-        if heartbeat is not None:
-            for _ in stream:
-                heartbeat()
-        message = stream.get_final_message()
-    if message.stop_reason is None:
-        raise httpx.RemoteProtocolError("Anthropic stream ended without a stop reason")
-    return message
 
 
 def resolution_tier_limits(tier: str) -> tuple[int, int]:
@@ -214,7 +171,8 @@ class AnthropicProvider(Provider):
 
     def _request(self, **params: Any) -> anthropic.types.Message:
         if self._stream:
-            return stream_message(self._client, **params)
+            with self._client.messages.stream(**params) as stream:
+                return stream.get_final_message()
         return self._client.messages.create(**params)
 
     def predict(

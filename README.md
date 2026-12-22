@@ -664,9 +664,11 @@ Detection and OCR localization use `box_2d` with
 [absolute XYXY pixel coordinates](https://platform.claude.com/docs/en/build-with-claude/vision-coordinates)
 on the image after resizing for upload.
 
-Use the [standalone profile](src/vlm_exam/configs/claude-5-6.yaml) with
-`ANTHROPIC_API_KEY` set for the direct Anthropic API. To check one sample
-per task without publishing results, run these commands from the repository root.
+Use the [standalone profile](src/vlm_exam/configs/claude-5-6.yaml) for new runs.
+The original OCR runner recorded the effort in each configuration hash.
+The standard CLI hashes the shared profile, so it cannot resume those archives.
+Set `ANTHROPIC_API_KEY` for the direct Anthropic API. To check one sample per
+task without publishing results, run these commands from the repository root.
 
 ```bash
 config=src/vlm_exam/configs/claude-5-6.yaml

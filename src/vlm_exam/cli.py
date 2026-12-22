@@ -414,7 +414,7 @@ def run(
         if task_name in ("detection", "text"):
             model_task_args = dict(task_args)
             if task_name == "text":
-                model_task_args["inference_hash"] = inference_hash(model_config, effort)
+                model_task_args["inference_hash"] = inference_hash(model_config)
             model_task = create_task(
                 task_name,
                 coordinate_format=model_config.detection_coordinate_format,

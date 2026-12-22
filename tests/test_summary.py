@@ -15,6 +15,7 @@
 import hashlib
 import json
 from collections import Counter
+from dataclasses import replace
 from pathlib import Path
 from statistics import mean
 from typing import Any
@@ -32,7 +33,6 @@ from vlm_exam.config import (
 from vlm_exam.detection_v2 import load_release
 from vlm_exam.detection_v2_runner import validate_request_profile
 from vlm_exam.metrics import BENCHMARK_TASK_NAMES
-from vlm_exam.providers.anthropic import streaming_profile
 from vlm_exam.report_results import _task_result, with_report_results
 from vlm_exam.results import RunResult, SampleResult, save_results
 from vlm_exam.summary import (
@@ -1059,13 +1059,22 @@ def test_claude_56_profiles_and_export(key: str, lane: str, arm: str) -> None:
     assert model.detection_v2 is not None
     validate_request_profile(model.detection_v2, arm)
     runs = report["arms"][lane]
-    options = runs["text"]["route_options"]
-    assert options["output_config"] == {"effort": lane}
-    assert options["max_tokens"] == model.detection_v2["max_output_tokens"] == 128000
-    assert options == streaming_profile(
-        model.routes[0].options, model.resolution_tier, lane
+    (route,) = model.routes
+    assert route.options["stream"] is True
+    assert (
+        route.options["max_tokens"] == model.detection_v2["max_output_tokens"] == 128000
     )
-    assert runs["text"]["configuration_sha256"] == inference_hash(model, lane)
+    recorded = {
+        "base_url": "https://api.anthropic.com",
+        "endpoint": "messages.stream",
+        "max_tokens": route.options["max_tokens"],
+        "thinking": route.options["thinking"],
+        "output_config": {"effort": lane},
+        "upload": f"anthropic_{model.resolution_tier}_lossless",
+    }
+    assert runs["text"]["route_options"] == recorded
+    measured = replace(model, routes=(replace(route, options=recorded),))
+    assert runs["text"]["configuration_sha256"] == inference_hash(measured)
     assert (
         model.detection_coordinate_format.value
         == model.detection_v2["format"]
@@ -1110,27 +1119,31 @@ def test_claude_56_profiles_and_export(key: str, lane: str, arm: str) -> None:
         assert run["standard_rate_usd"] == pytest.approx(cost)
 
     statuses = runs["detection"]["response_status"]
+    assert statuses.get("empty", 0) == runs["detection"]["finish_reasons"].get(
+        "refusal", 0
+    )
     failures = statuses.get("invalid_json", 0) + statuses.get("empty", 0)
     assert row["tasks"]["detection"]["failed_sample_count"] == failures
 
 
-@pytest.mark.parametrize("problem", ["missing", "no_refusal", "incomplete_reasons"])
-def test_claude_56_detection_refusals(problem: str) -> None:
-    """Reject missing cases and empty outputs without corresponding refusals."""
+@pytest.mark.parametrize("reason", ["refusal", "max_tokens"])
+def test_empty_detection_counts_as_evaluated(reason: str) -> None:
+    """Include returned empty predictions regardless of the stop reason."""
     path = _ROOT / "reports/claude-opus-5-6-v2.json"
     report = json.loads(path.read_text())
     run = report["arms"]["high"]["detection"]
-    assert run["finish_reasons"] == {"end_turn": 599, "refusal": 1}
-    if problem == "missing":
-        run["response_status"] = {"returned": 598, "empty": 1, "missing": 1}
-    elif problem == "no_refusal":
-        run["finish_reasons"] = {"end_turn": 600}
-    else:
-        run["finish_reasons"]["end_turn"] -= 1
-    error = (
-        "Incomplete detection run"
-        if problem == "missing"
-        else "Inconsistent finish reasons"
-    )
-    with pytest.raises(ValueError, match=error):
+    assert run["response_status"] == {"returned": 599, "empty": 1}
+    run["finish_reasons"] = {"end_turn": 599, reason: 1}
+    result = _task_result(report, "detection", "high", "", path.name)
+    assert result.evaluated_sample_count == result.sample_count == 600
+    assert result.failed_sample_count == 1
+
+
+def test_missing_detection_is_not_an_empty_prediction() -> None:
+    """Reject a missing detection even when all other responses are scored."""
+    path = _ROOT / "reports/claude-opus-5-6-v2.json"
+    report = json.loads(path.read_text())
+    run = report["arms"]["high"]["detection"]
+    run["response_status"] = {"returned": 598, "empty": 1, "missing": 1}
+    with pytest.raises(ValueError, match="Incomplete detection run"):
         _task_result(report, "detection", "high", "", path.name)
