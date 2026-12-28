@@ -22,26 +22,25 @@
     "low": {
       "text": {
         "responses": 600,
-        "input_tokens": 987599,
-        "output_tokens": 1969905,
-        "reasoning_tokens": 1843385,
+        "input_tokens": 989162,
+        "output_tokens": 1973820,
+        "reasoning_tokens": 1845294,
         "cached_tokens": 2304,
-        "standard_rate_usd": 0.3473346975,
+        "standard_rate_usd": 0.348004005,
         "responses_with_reported_cost": 600,
-        "reported_cost_usd": 0.345347325,
-        "mean_seconds": 12.899660788738098,
+        "reported_cost_usd": 0.347897445,
+        "mean_seconds": 12.916775821376431,
         "median_seconds": 3.1122643329981656,
         "p95_seconds": 73.9826202562508,
         "finish_reasons": {
-          "stop": 599,
-          "error": 1
+          "stop": 600
         },
         "attempts": 600,
         "images": 576,
         "native_effort": "low",
         "metrics": {
-          "overall": 0.5278505,
-          "localization_recognition": 0.3615366666666667,
+          "overall": 0.5284456666666667,
+          "localization_recognition": 0.36550444444444447,
           "single_string": 0.3217391304347826,
           "structured": 0.7402539130434782,
           "transcription": 0.7982720000000001
@@ -149,7 +148,7 @@
           },
           "6594bb1ef85ebb84": {
             "pairs": 10,
-            "score": 0.14242
+            "score": 0.17812999999999998
           },
           "65c332a8b2270f58": {
             "pairs": 10,
@@ -285,14 +284,25 @@
           }
         },
         "response_status": {
-          "ok": 599,
-          "invalid_response": 1
+          "ok": 600
         },
         "dataset_sha256": "6a6cbeadcbf0966327cc19aacd165e9b6335d0cf4ee3584f3e0cc18e400141c7",
         "selection_sha256": "3c7e4856c5e6312bbc441cb18b894467062687c27852cf78ccc230f8f8c80832",
         "configuration_sha256": "21e01d3a2f728072267bf627ca001291e5cfa5968164474e9e6303557c18d645",
-        "archive_sha256": "0fbe39b9fe3d3873c4c05337e76dda60a26a690a6a22f9b59dbbcbf6f0a1213b",
-        "timestamp": "2026-12-21T12:33:01Z"
+        "archive_sha256": "97df411c1ca5d4fc8f300cb4c8933ad5f384596997dc09887f8a5548bf6e8cef",
+        "timestamp": "2026-12-21T12:33:01Z",
+        "recovery": {
+          "case_id": "ad521f1a601cb563b0699fd99fda5027a5ce18bc4968c2ad9522d8fa661376b4",
+          "original_archive_sha256": "0fbe39b9fe3d3873c4c05337e76dda60a26a690a6a22f9b59dbbcbf6f0a1213b",
+          "original_finish_reason": "error",
+          "original_http_status": 502,
+          "retried_at": "2026-12-28T13:52:04Z",
+          "retry_attempts": 1,
+          "retry_finish_reason": "stop",
+          "retry_http_status": 200,
+          "retry_record_sha256": "2fb5a8ed56cb46f2263d6165fad5ed1f7e1f1e866f312032609a521b05982b77",
+          "sample_index": 119
+        }
       },
       "detection": {
         "responses": 600,
@@ -1833,33 +1843,31 @@
       "detection": {
         "responses": 600,
         "input_tokens": 1177743,
-        "output_tokens": 16731843,
-        "reasoning_tokens": 16067519,
+        "output_tokens": 16755591,
+        "reasoning_tokens": 16090123,
         "cached_tokens": 3072,
-        "standard_rate_usd": 2.5716079574999995,
+        "standard_rate_usd": 2.5751701574999997,
         "responses_with_reported_cost": 600,
-        "reported_cost_usd": 2.5690624575,
-        "mean_seconds": 105.80880156993867,
-        "median_seconds": 87.5948144197464,
+        "reported_cost_usd": 2.5750280775,
+        "mean_seconds": 105.98102101842562,
+        "median_seconds": 87.93667507171631,
         "p95_seconds": 271.42945228815057,
         "finish_reasons": {
-          "stop": 597,
-          "error": 1,
+          "stop": 598,
           "length": 2
         },
         "attempts": 600,
         "native_effort": "max",
         "response_status": {
-          "returned": 579,
+          "returned": 580,
           "invalid_json": 18,
-          "error": 1,
           "truncated": 2
         },
         "metrics": {
-          "map50": 0.3294375754383509,
-          "f1": 0.3005567556055858,
-          "precision": 0.3900426405559065,
-          "recall": 0.24446919079435783
+          "map50": 0.3311182605214223,
+          "f1": 0.30164183642444514,
+          "precision": 0.3910524241229799,
+          "recall": 0.24550853749072013
         },
         "subsets": {
           "OLD001": {
@@ -2044,12 +2052,12 @@
           },
           "OLD023": {
             "images": 5,
-            "map50": 0.6307364106178284,
-            "map50_capped100": 0.6307364106178284,
-            "tp": 139,
+            "map50": 0.8324186205863953,
+            "map50_capped100": 0.8324186205863953,
+            "tp": 181,
             "fp": 21,
-            "fn": 63,
-            "f1": 0.7679558011049724,
+            "fn": 21,
+            "f1": 0.8960396039603961,
             "missing": 0
           },
           "OLD024": {
@@ -3065,7 +3073,7 @@
         },
         "dataset_sha256": "366cb4e49552a6fa9640bbe1c94737e5c7c586d2f9b43ce78a6c35d8c8060c83",
         "configuration_sha256": "c1d93c79ae30290b2e1043ee29b3aba6e18e5ced5735c7195012774eaee7adae",
-        "archive_sha256": "01f88b13734d1511cac8b7da1071d01e79267c9248f7d14294edd2166269d0b4",
+        "archive_sha256": "a01008e6f9cadec53d7be2c0bcaff40deb58695e64734696fe9717870b49dcef",
         "timestamp": "2026-12-21T13:47:15Z",
         "request_profile": {
           "provider": "openrouter",
@@ -3092,6 +3100,17 @@
           "format": "xyxy_normalized_0_to_1000",
           "commit": "9c717a33a37c286e0f081dac550d62a5e3059f8c",
           "notebook": "https://github.com/mistralai/cookbook/blob/34edeec9f83c1e8ee155a7c2f7d8878c7f0d002b/mistral/image_understanding/bbox_getstarted.ipynb"
+        },
+        "recovery": {
+          "case_id": "OLD023-003",
+          "original_archive_sha256": "01f88b13734d1511cac8b7da1071d01e79267c9248f7d14294edd2166269d0b4",
+          "original_finish_reason": "error",
+          "original_http_status": 200,
+          "retried_at": "2026-12-28T13:52:04Z",
+          "retry_attempts": 1,
+          "retry_finish_reason": "stop",
+          "retry_http_status": 200,
+          "retry_record_sha256": "2ae89c247062910033183f88234fd3f151b094a11368b089d411c93e8cac3635"
         }
       }
     }

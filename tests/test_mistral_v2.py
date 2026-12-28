@@ -35,6 +35,11 @@ _ROOT = Path(__file__).resolve().parents[1]
 _CONFIGS = _ROOT / "src/vlm_exam/configs"
 _LARGE = "mistral-large-4"
 _MODELS = ("mistral-5-nano", "mistral-5-flash", _LARGE)
+_RETRIED = {
+    ("mistral-5-nano", "low", "text"): 119,
+    ("mistral-5-flash", "high", "text"): 51,
+    ("mistral-5-nano", "high", "detection"): "OLD023-003",
+}
 _BOX = '{"box_2d":[100,250,900,1000],"label":"unknown"}'
 _FORMAT = "xyxy_normalized_0_to_1000"
 
@@ -199,8 +204,19 @@ def test_mistral_reports(key: str) -> None:
             assert result["metrics"] == {
                 k: round(v * 100, 2) for k, v in run["metrics"].items()
             }
-            if run["finish_reasons"].get("error"):
-                assert result["provenance"]["finish_reasons"] == run["finish_reasons"]
+            assert not run["finish_reasons"].get("error")
+            recovery = run.get("recovery")
+            assert result["provenance"].get("recovery") == recovery
+            expected = _RETRIED.get((key, lane, task))
+            assert (recovery is not None) == (expected is not None)
+            if recovery:
+                field = "sample_index" if task == "text" else "case_id"
+                assert recovery[field] == expected
+                assert recovery["original_archive_sha256"] != run["archive_sha256"]
+                assert recovery["original_finish_reason"] == "error"
+                assert recovery["retry_attempts"] == 1
+                assert recovery["retry_finish_reason"] == "stop"
+                assert recovery["retry_http_status"] == 200
             if task == "detection":
                 assert (
                     result["failed_sample_count"]
@@ -213,7 +229,12 @@ def test_error_is_distinct_from_missing() -> None:
     name = "mistral-5-nano-v2.json"
     report = json.loads((_ROOT / "reports" / name).read_text())
     run = report["arms"]["high"]["detection"]
-    assert run["response_status"]["error"] == run["finish_reasons"]["error"] == 1
+    run.pop("recovery")
+    run["response_status"]["returned"] -= 1
+    run["finish_reasons"]["stop"] -= 1
+    run["response_status"]["error"] = run["finish_reasons"]["error"] = 1
+    result = _task_result(report, "detection", "high", "", name)
+    assert result.provenance["finish_reasons"] == run["finish_reasons"]
     run["response_status"]["missing"] = run["response_status"].pop("error")
     with pytest.raises(ValueError, match="finish reasons"):
         _task_result(report, "detection", "high", "", name)

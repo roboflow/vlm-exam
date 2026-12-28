@@ -1556,26 +1556,25 @@
     "high": {
       "text": {
         "responses": 600,
-        "input_tokens": 990244,
-        "output_tokens": 3050601,
-        "reasoning_tokens": 2926924,
+        "input_tokens": 989162,
+        "output_tokens": 3054497,
+        "reasoning_tokens": 2930285,
         "cached_tokens": 0,
-        "standard_rate_usd": 1.01915592,
+        "standard_rate_usd": 1.02021111,
         "responses_with_reported_cost": 600,
-        "reported_cost_usd": 1.01570853,
-        "mean_seconds": 39.421557203001456,
+        "reported_cost_usd": 1.02021111,
+        "mean_seconds": 39.362456958001424,
         "median_seconds": 8.43152472949805,
         "p95_seconds": 199.1944637972492,
         "finish_reasons": {
-          "stop": 599,
-          "error": 1
+          "stop": 600
         },
         "attempts": 600,
         "images": 576,
         "native_effort": "high",
         "metrics": {
-          "overall": 0.6420973333333333,
-          "localization_recognition": 0.5068788888888889,
+          "overall": 0.642764,
+          "localization_recognition": 0.5113233333333334,
           "single_string": 0.44782608695652176,
           "structured": 0.8276182608695652,
           "transcription": 0.9257420000000001
@@ -1587,7 +1586,7 @@
           },
           "066a130d25134fbf": {
             "pairs": 10,
-            "score": 0.25216
+            "score": 0.29216000000000003
           },
           "0749a0105d22d9d4": {
             "pairs": 10,
@@ -1819,14 +1818,25 @@
           }
         },
         "response_status": {
-          "ok": 599,
-          "invalid_response": 1
+          "ok": 600
         },
         "dataset_sha256": "6a6cbeadcbf0966327cc19aacd165e9b6335d0cf4ee3584f3e0cc18e400141c7",
         "selection_sha256": "3c7e4856c5e6312bbc441cb18b894467062687c27852cf78ccc230f8f8c80832",
         "configuration_sha256": "0a8e85f28645568aef1a14c7989d457001224c7ff20468ec4137835174b9bffa",
-        "archive_sha256": "cccd85da6ceede1481a272719e8370733d45a5c03b3f789180b19f8905374e09",
-        "timestamp": "2026-12-21T12:45:14Z"
+        "archive_sha256": "b226a6dbe0a491ceff95b9b9145fb14c6648ed4c17a9e052a1c86bbcc56e9dca",
+        "timestamp": "2026-12-21T12:45:14Z",
+        "recovery": {
+          "case_id": "973d786bc19dfeaa31e26501d9cf2923ab2db8260043fa8964a58eb04b5863c0",
+          "original_archive_sha256": "cccd85da6ceede1481a272719e8370733d45a5c03b3f789180b19f8905374e09",
+          "original_finish_reason": "error",
+          "original_http_status": 502,
+          "retried_at": "2026-12-28T13:52:04Z",
+          "retry_attempts": 1,
+          "retry_finish_reason": "stop",
+          "retry_http_status": 200,
+          "retry_record_sha256": "d70aab06d728937e5af12099b3e4f45355d50c1ef11e6720acf5c38d26478235",
+          "sample_index": 51
+        }
       },
       "detection": {
         "responses": 600,

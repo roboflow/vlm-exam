@@ -74171,21 +74171,21 @@
         "text": {
           "primary_metric": {
             "name": "overall",
-            "value": 52.79
+            "value": 52.84
           },
           "metrics": {
-            "overall": 52.79,
-            "localization_recognition": 36.15,
+            "overall": 52.84,
+            "localization_recognition": 36.55,
             "single_string": 32.17,
             "structured": 74.03,
             "transcription": 79.83
           },
           "metric_runs": {
             "overall": [
-              52.79
+              52.84
             ],
             "localization_recognition": [
-              36.15
+              36.55
             ],
             "single_string": [
               32.17
@@ -74205,31 +74205,39 @@
           "evaluated_sample_count": 600,
           "failed_sample_count": 0,
           "tokens": {
-            "input": 987599,
-            "output": 1969905,
-            "total": 2957504,
-            "average_per_sample": 4929.2
+            "input": 989162,
+            "output": 1973820,
+            "total": 2962982,
+            "average_per_sample": 4938.3
           },
           "cost": {
-            "total_usd": 0.347335,
-            "average_per_sample_usd": 0.000579
+            "total_usd": 0.348004,
+            "average_per_sample_usd": 0.00058
           },
           "speed": {
-            "total_seconds": 7739.796,
-            "average_seconds_per_sample": 12.9
+            "total_seconds": 7750.065,
+            "average_seconds_per_sample": 12.917
           },
           "timestamp": "2026-12-21T12:33:01Z",
           "provenance": {
             "report": "reports/mistral-5-nano-v2.json",
             "dataset_sha256": "6a6cbeadcbf0966327cc19aacd165e9b6335d0cf4ee3584f3e0cc18e400141c7",
-            "archive_sha256": "0fbe39b9fe3d3873c4c05337e76dda60a26a690a6a22f9b59dbbcbf6f0a1213b",
+            "archive_sha256": "97df411c1ca5d4fc8f300cb4c8933ad5f384596997dc09887f8a5548bf6e8cef",
             "configurations": [
               "21e01d3a2f728072267bf627ca001291e5cfa5968164474e9e6303557c18d645"
             ],
             "upstream_provider": "Mistral",
-            "finish_reasons": {
-              "stop": 599,
-              "error": 1
+            "recovery": {
+              "case_id": "ad521f1a601cb563b0699fd99fda5027a5ce18bc4968c2ad9522d8fa661376b4",
+              "original_archive_sha256": "0fbe39b9fe3d3873c4c05337e76dda60a26a690a6a22f9b59dbbcbf6f0a1213b",
+              "original_finish_reason": "error",
+              "original_http_status": 502,
+              "retried_at": "2026-12-28T13:52:04Z",
+              "retry_attempts": 1,
+              "retry_finish_reason": "stop",
+              "retry_http_status": 200,
+              "retry_record_sha256": "2fb5a8ed56cb46f2263d6165fad5ed1f7e1f1e866f312032609a521b05982b77",
+              "sample_index": 119
             },
             "selection_sha256": "3c7e4856c5e6312bbc441cb18b894467062687c27852cf78ccc230f8f8c80832"
           },
@@ -74364,18 +74372,18 @@
         "task_count": 2,
         "sample_count": 1200,
         "tokens": {
-          "input": 2165342,
-          "output": 4516665,
-          "total": 6682007,
-          "average_per_sample": 5568.3
+          "input": 2166905,
+          "output": 4520580,
+          "total": 6687485,
+          "average_per_sample": 5572.9
         },
         "cost": {
-          "total_usd": 0.79118,
-          "average_per_sample_usd": 0.000659
+          "total_usd": 0.79185,
+          "average_per_sample_usd": 0.00066
         },
         "speed": {
-          "total_seconds": 17785.902,
-          "average_seconds_per_sample": 14.822
+          "total_seconds": 17796.171,
+          "average_seconds_per_sample": 14.83
         }
       },
       "protocol": {
@@ -74488,26 +74496,26 @@
         "detection": {
           "primary_metric": {
             "name": "map50",
-            "value": 32.94
+            "value": 33.11
           },
           "metrics": {
-            "map50": 32.94,
-            "f1": 30.06,
-            "precision": 39.0,
-            "recall": 24.45
+            "map50": 33.11,
+            "f1": 30.16,
+            "precision": 39.11,
+            "recall": 24.55
           },
           "metric_runs": {
             "map50": [
-              32.94
+              33.11
             ],
             "f1": [
-              30.06
+              30.16
             ],
             "precision": [
-              39.0
+              39.11
             ],
             "recall": [
-              24.45
+              24.55
             ]
           },
           "run_count": 1,
@@ -74516,34 +74524,40 @@
           ],
           "sample_count": 600,
           "evaluated_sample_count": 600,
-          "failed_sample_count": 21,
+          "failed_sample_count": 20,
           "tokens": {
             "input": 1177743,
-            "output": 16731843,
-            "total": 17909586,
-            "average_per_sample": 29849.3
+            "output": 16755591,
+            "total": 17933334,
+            "average_per_sample": 29888.9
           },
           "cost": {
-            "total_usd": 2.571608,
-            "average_per_sample_usd": 0.004286
+            "total_usd": 2.57517,
+            "average_per_sample_usd": 0.004292
           },
           "speed": {
-            "total_seconds": 63485.281,
-            "average_seconds_per_sample": 105.809
+            "total_seconds": 63588.613,
+            "average_seconds_per_sample": 105.981
           },
           "timestamp": "2026-12-21T13:47:15Z",
           "provenance": {
             "report": "reports/mistral-5-nano-v2.json",
             "dataset_sha256": "366cb4e49552a6fa9640bbe1c94737e5c7c586d2f9b43ce78a6c35d8c8060c83",
-            "archive_sha256": "01f88b13734d1511cac8b7da1071d01e79267c9248f7d14294edd2166269d0b4",
+            "archive_sha256": "a01008e6f9cadec53d7be2c0bcaff40deb58695e64734696fe9717870b49dcef",
             "configurations": [
               "c1d93c79ae30290b2e1043ee29b3aba6e18e5ced5735c7195012774eaee7adae"
             ],
             "upstream_provider": "Mistral",
-            "finish_reasons": {
-              "stop": 597,
-              "error": 1,
-              "length": 2
+            "recovery": {
+              "case_id": "OLD023-003",
+              "original_archive_sha256": "01f88b13734d1511cac8b7da1071d01e79267c9248f7d14294edd2166269d0b4",
+              "original_finish_reason": "error",
+              "original_http_status": 200,
+              "retried_at": "2026-12-28T13:52:04Z",
+              "retry_attempts": 1,
+              "retry_finish_reason": "stop",
+              "retry_http_status": 200,
+              "retry_record_sha256": "2ae89c247062910033183f88234fd3f151b094a11368b089d411c93e8cac3635"
             },
             "prompt_style": "mistral_cookbook_v1",
             "coordinate_format": "xyxy_normalized_0_to_1000",
@@ -74590,17 +74604,17 @@
         "sample_count": 1200,
         "tokens": {
           "input": 2166905,
-          "output": 20860174,
-          "total": 23027079,
-          "average_per_sample": 19189.2
+          "output": 20883922,
+          "total": 23050827,
+          "average_per_sample": 19209.0
         },
         "cost": {
-          "total_usd": 3.242789,
-          "average_per_sample_usd": 0.002702
+          "total_usd": 3.246351,
+          "average_per_sample_usd": 0.002705
         },
         "speed": {
-          "total_seconds": 78302.256,
-          "average_seconds_per_sample": 65.252
+          "total_seconds": 78405.587,
+          "average_seconds_per_sample": 65.338
         }
       },
       "protocol": {
@@ -74840,21 +74854,21 @@
         "text": {
           "primary_metric": {
             "name": "overall",
-            "value": 64.21
+            "value": 64.28
           },
           "metrics": {
-            "overall": 64.21,
-            "localization_recognition": 50.69,
+            "overall": 64.28,
+            "localization_recognition": 51.13,
             "single_string": 44.78,
             "structured": 82.76,
             "transcription": 92.57
           },
           "metric_runs": {
             "overall": [
-              64.21
+              64.28
             ],
             "localization_recognition": [
-              50.69
+              51.13
             ],
             "single_string": [
               44.78
@@ -74874,31 +74888,39 @@
           "evaluated_sample_count": 600,
           "failed_sample_count": 0,
           "tokens": {
-            "input": 990244,
-            "output": 3050601,
-            "total": 4040845,
-            "average_per_sample": 6734.7
+            "input": 989162,
+            "output": 3054497,
+            "total": 4043659,
+            "average_per_sample": 6739.4
           },
           "cost": {
-            "total_usd": 1.019156,
-            "average_per_sample_usd": 0.001699
+            "total_usd": 1.020211,
+            "average_per_sample_usd": 0.0017
           },
           "speed": {
-            "total_seconds": 23652.934,
-            "average_seconds_per_sample": 39.422
+            "total_seconds": 23617.474,
+            "average_seconds_per_sample": 39.362
           },
           "timestamp": "2026-12-21T12:45:14Z",
           "provenance": {
             "report": "reports/mistral-5-flash-v2.json",
             "dataset_sha256": "6a6cbeadcbf0966327cc19aacd165e9b6335d0cf4ee3584f3e0cc18e400141c7",
-            "archive_sha256": "cccd85da6ceede1481a272719e8370733d45a5c03b3f789180b19f8905374e09",
+            "archive_sha256": "b226a6dbe0a491ceff95b9b9145fb14c6648ed4c17a9e052a1c86bbcc56e9dca",
             "configurations": [
               "0a8e85f28645568aef1a14c7989d457001224c7ff20468ec4137835174b9bffa"
             ],
             "upstream_provider": "Mistral",
-            "finish_reasons": {
-              "stop": 599,
-              "error": 1
+            "recovery": {
+              "case_id": "973d786bc19dfeaa31e26501d9cf2923ab2db8260043fa8964a58eb04b5863c0",
+              "original_archive_sha256": "cccd85da6ceede1481a272719e8370733d45a5c03b3f789180b19f8905374e09",
+              "original_finish_reason": "error",
+              "original_http_status": 502,
+              "retried_at": "2026-12-28T13:52:04Z",
+              "retry_attempts": 1,
+              "retry_finish_reason": "stop",
+              "retry_http_status": 200,
+              "retry_record_sha256": "d70aab06d728937e5af12099b3e4f45355d50c1ef11e6720acf5c38d26478235",
+              "sample_index": 51
             },
             "selection_sha256": "3c7e4856c5e6312bbc441cb18b894467062687c27852cf78ccc230f8f8c80832"
           },
@@ -75033,18 +75055,18 @@
         "task_count": 2,
         "sample_count": 1200,
         "tokens": {
-          "input": 2167987,
-          "output": 17732561,
-          "total": 19900548,
-          "average_per_sample": 16583.8
+          "input": 2166905,
+          "output": 17736457,
+          "total": 19903362,
+          "average_per_sample": 16586.1
         },
         "cost": {
-          "total_usd": 5.547407,
-          "average_per_sample_usd": 0.004623
+          "total_usd": 5.548462,
+          "average_per_sample_usd": 0.004624
         },
         "speed": {
-          "total_seconds": 136754.418,
-          "average_seconds_per_sample": 113.962
+          "total_seconds": 136718.957,
+          "average_seconds_per_sample": 113.932
         }
       },
       "protocol": {

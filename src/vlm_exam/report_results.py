@@ -81,6 +81,8 @@ def _task_result(
     }
     if "upstream_provider" in report:
         provenance["upstream_provider"] = report["upstream_provider"]
+    if "recovery" in row:
+        provenance["recovery"] = row["recovery"]
     if row.get("finish_reasons", {}).get("error"):
         provenance["finish_reasons"] = row["finish_reasons"]
     if task == "detection":
