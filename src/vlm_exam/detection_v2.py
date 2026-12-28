@@ -33,6 +33,7 @@ from supervision import Detections, box_iou_batch
 from supervision.metrics import MeanAveragePrecision
 from supervision.metrics.mean_average_precision import COCOEvaluator, EvaluationDataset
 
+from vlm_exam import detection_v2_mistral as mistral
 from vlm_exam.detection_v2_identity import release_model_id
 
 DETECTION_V2_PROTOCOL = "detection-v2"
@@ -80,9 +81,17 @@ def _record_problems(
             image_width=case["width"],
             image_height=case["height"],
         )
-        prompt = DetectionTask(
-            prompt_classes="image", coordinate_format=row["coordinate_format"]
-        ).build_prompt(sample, uploaded_size=tuple(row["uploaded_size"]))
+        if row.get("prompt_style") != profile.get("prompt_style"):
+            problems.append("Response/profile mismatch: prompt_style")
+        if profile.get("prompt_style") == mistral.STYLE:
+            mistral.validate_profile(profile)
+            prompt = mistral.prompt(sample.classes)
+            if row.get("system_prompt") != mistral.SYSTEM:
+                problems.append("Mistral system prompt mismatch")
+        else:
+            prompt = DetectionTask(
+                prompt_classes="image", coordinate_format=row["coordinate_format"]
+            ).build_prompt(sample, uploaded_size=tuple(row["uploaded_size"]))
         if row.get("prompt") != prompt:
             problems.append("Prompt differs from current manifest")
         digest = hashlib.sha256(
@@ -223,6 +232,18 @@ def _detections(objects: list[dict[str, Any]], labels: list[str]) -> Detections:
 def response_status(result: dict[str, Any]) -> str:
     """Describe generation completeness and strict JSON syntax without repair."""
     text = result.get("predicted", "").strip()
+    if result.get("prompt_style") == mistral.STYLE:
+        if result.get("finish_reason") == "error":
+            return "error"
+        if result.get("truncated"):
+            return "truncated"
+        if text:
+            from vlm_exam.detection_v2_parsing import strict_format_error
+
+            error = strict_format_error(
+                mistral.parser_input(text, strict=True), mistral.FORMAT
+            )
+            return "returned" if error is None else "invalid_json"
     if not text:
         return "empty"
     if result.get("truncated"):
@@ -388,15 +409,20 @@ def _compare_parser_run(
     variants: dict[str, Any] = {}
     audit: dict[str, list[dict[str, Any]]] = {}
     modes = ("strict", "recovery") if mode == "both" else (mode,)
+    noncompliant = set()
     for row in records:
         if row["status"] == "missing":
             reasons["missing_response"] += 1
             continue
+        prediction = row["predicted"]
+        if row.get("prompt_style") == mistral.STYLE:
+            prediction = mistral.parser_input(prediction, strict=True)
         error = strict_format_error(
-            row["predicted"],
+            prediction,
             effective_format(row["coordinate_format"], row.get("prompt", "")),
         )
         if error:
+            noncompliant.add(row["case"])
             reasons[error] += 1
         else:
             compliant += 1
@@ -417,14 +443,7 @@ def _compare_parser_run(
             )
             if details.get("operations") or details.get("rejected"):
                 audit[variant].append(dict(case=row["case"], **details))
-            if (
-                variant == "recovery"
-                and detections
-                and strict_format_error(
-                    row["predicted"],
-                    effective_format(row["coordinate_format"], row.get("prompt", "")),
-                )
-            ):
+            if variant == "recovery" and detections and row["case"] in noncompliant:
                 recovered += 1
             parsed_records.append(dict(row, detections=detections))
         variants[variant] = _summarize_records(entry, cases, parsed_records)
